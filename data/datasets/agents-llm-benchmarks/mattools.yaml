@@ -1,0 +1,38 @@
+id: mattools
+name: MatTools
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: Evaluates whether LLMs can answer pymatgen questions and write executable materials-simulation
+  code verified by automatic checkers, a direct test of materials-coding competence.
+physics_method:
+- LLM-Evaluation
+observables:
+- domain-qa
+size:
+  display: ~69k QA pairs + 138 tasks
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- JSON
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/SiyuLiu/MatTools
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-05
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

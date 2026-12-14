@@ -1,0 +1,40 @@
+id: material-fracturing-failure
+name: Material Fracturing & Failure (LANL)
+category: microstructure-phase-field
+scale: mesoscale
+modality: computational
+summary: Scientific Data release of time-resolved crack evolution from randomized initial fracture patterns
+  under uniaxial and biaxial tension, intended for foundation or surrogate models of material failure.
+  By far the largest open fracture simulation corpus.
+physics_method:
+- Phase-Field
+observables:
+- fracture
+- crack-path
+size:
+  display: 400k phase-field cases × 5 materials + 90k FDEM (~5.3 TB)
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- HDF5
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/smartFRACs/material_fracturing
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-12
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

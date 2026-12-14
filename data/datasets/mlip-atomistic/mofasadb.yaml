@@ -1,0 +1,40 @@
+id: mofasadb
+name: MofasaDB (Orbital Materials)
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: Orbital Materials' public release of structures from its Mofasa generative model with Zeo++,
+  MOFid and MOFChecker descriptors; a large resource for MOF generative modeling and screening. Geometries
+  are relaxed with the ORB MLIP rather than DFT.
+physics_method:
+- DFT
+observables:
+- structures
+size:
+  display: 200k+ generated MOFs
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- ASE-DB
+- SQLite
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/Orbital-Materials/MofasaDB
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-11
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

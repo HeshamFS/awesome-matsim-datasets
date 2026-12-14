@@ -1,0 +1,45 @@
+id: md17-revised-md17
+name: MD17 / revised MD17 (rMD17)
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: The most widely reported MLIP energy/force benchmark; rMD17 recomputes MD17 structures at tight-convergence
+  PBE/def2-SVP to remove numerical noise. Original MD17 is hosted at sgdml.org; named in the quantum-machine.org
+  TODO.
+physics_method:
+- DFT-PBE
+- Molecular-Dynamics
+- CFD-LES
+- Benchmark
+observables:
+- energy
+- forces
+- structures
+size:
+  display: 10 molecules (100k frames each in rMD17)
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- EXTXYZ
+- NPY-NPZ
+access: open-direct
+license: Not-Stated
+data_url: https://doi.org/10.6084/m9.figshare.12672038
+paper_url: null
+code_url: null
+doi: 10.6084/m9.figshare.12672038
+release_date: 2020-07
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: figshare
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

@@ -1,0 +1,40 @@
+id: drivaernet
+name: DrivAerNet++
+category: multiphysics-cfd-process
+scale: continuum
+modality: computational
+summary: NeurIPS 2024 D&B dataset covering fastback, notchback and estateback car designs with 26 shape
+  parameters, surface and volume fields, part annotations and renders. The largest open multimodal car
+  CFD set and a standard benchmark for 3D aerodynamic.
+physics_method:
+- CFD
+- Benchmark
+observables:
+- pde-fields
+size:
+  display: 8,000+ designs / ~39 TB
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Other
+access: open-direct
+license: Not-Stated
+data_url: https://dataverse.harvard.edu/dataverse/DrivAerNet
+paper_url: null
+code_url: null
+doi: null
+release_date: 2024-06
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

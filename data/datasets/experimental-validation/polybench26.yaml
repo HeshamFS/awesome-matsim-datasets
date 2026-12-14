@@ -1,0 +1,42 @@
+id: polybench26
+name: PolyBench26
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: Unified open benchmark mixing experimental glass transition temperatures (PolyMetriX) with DFT
+  and MD properties, with tasks for data scaling, repeat-unit complexity and transfer to unseen copolymer
+  architectures.
+physics_method:
+- DFT
+- CFD-RANS
+- CFD-LES
+- TEM
+observables:
+- experimental-properties
+size:
+  display: ~250k datapoints / 8 properties
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://github.com/rlearsch/PolymerBenchmark2026
+paper_url: null
+code_url: https://github.com/rlearsch/PolymerBenchmark2026
+doi: null
+release_date: 2026-09
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

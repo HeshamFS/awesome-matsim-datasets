@@ -1,0 +1,41 @@
+id: precursor-genome
+name: Precursor Genome (A-Lab)
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: Pairwise solid-state reactions run autonomously by the Berkeley A-Lab, each with raw XRD, thermal
+  profiles, recovered masses and expert-graded automated Rietveld phase fractions; a rare open record
+  of failed and partial outcomes for learning reaction.
+physics_method:
+- CFD-LES
+- XRD
+observables:
+- thermal-properties
+- synthesis
+size:
+  display: 1,035 reactions / 1,351 XRD scans
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- JSON
+access: open-direct
+license: Not-Stated
+data_url: https://doi.org/10.5281/zenodo.21285546
+paper_url: null
+code_url: null
+doi: 10.5281/zenodo.21285546
+release_date: 2026-07
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

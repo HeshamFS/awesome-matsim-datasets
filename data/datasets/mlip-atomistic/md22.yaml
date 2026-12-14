@@ -1,0 +1,43 @@
+id: md22
+name: MD22
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: Large-system successor to MD17 (peptide, DHA, stachyose, DNA base pairs, buckyball catcher, double-walled
+  nanotube) at PBE+MBD; standard test of MLIP accuracy and long-range interactions. Named in the quantum-machine.org
+  TODO.
+physics_method:
+- DFT-PBE
+- CFD-LES
+- TEM
+observables:
+- energy
+- forces
+size:
+  display: 7 systems (42 to 370 atoms)
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- EXTXYZ
+- NPY-NPZ
+access: open-direct
+license: Not-Stated
+data_url: https://www.sgdml.org/
+paper_url: null
+code_url: null
+doi: null
+release_date: 2022-09
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

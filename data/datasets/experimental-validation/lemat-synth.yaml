@@ -1,0 +1,41 @@
+id: lemat-synth
+name: LeMat-Synth
+category: experimental-validation
+scale: experimental
+modality: hybrid
+summary: LLM/VLM-extracted synthesis protocols (text and figures) from arXiv, ChemRxiv and OMG papers,
+  structured with an ontology covering 35 synthesis methods and 16 material classes; the authors call
+  it the largest structured inorganic synthesis set. The HF.
+physics_method:
+- LLM-Evaluation
+observables:
+- structures
+- synthesis
+size:
+  display: 58k procedures / 81k papers
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Parquet
+access: open-registration
+license: Not-Stated
+data_url: https://huggingface.co/datasets/LeMaterial/LeMat-Synth
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-10
+authors_or_org: See primary paper / repository
+caveats:
+- Gated Hugging Face dataset; requires free account approval to download.
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

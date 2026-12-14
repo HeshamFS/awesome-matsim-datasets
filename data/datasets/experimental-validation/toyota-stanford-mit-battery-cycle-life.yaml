@@ -1,0 +1,40 @@
+id: toyota-stanford-mit-battery-cycle-life
+name: Toyota-Stanford-MIT Battery Cycle Life
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: 'The canonical early-prediction battery lifetime benchmark: full voltage, current and temperature
+  traces for fast-charged LFP cells cycled to failure, the basis for most cycle-life ML papers and included
+  as MATR in BatteryLife and BatteryML.'
+physics_method:
+- TEM
+- Benchmark
+observables:
+- battery-cycling
+size:
+  display: 124+ LFP cells cycled to failure
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- CSV
+access: open-direct
+license: MIT
+data_url: https://data.matr.io/1/
+paper_url: null
+code_url: null
+doi: null
+release_date: 2019-03
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: other
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

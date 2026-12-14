@@ -1,0 +1,39 @@
+id: mpts-52
+name: MPTS-52
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: Harder companion to MP-20 that splits by first-report date, so models must generate materials
+  discovered after their training data; reported by DiffCSP, FlowMM and later CSP papers (now maintained
+  in matbench-genmetrics).
+physics_method:
+- Benchmark
+observables:
+- crystal-structure
+size:
+  display: MP compounds ≤52 sites, time-split
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- JSON
+access: open-direct
+license: Not-Stated
+data_url: https://figshare.com/articles/dataset/Materials_Project_Time_Split_Data/19991516
+paper_url: null
+code_url: null
+doi: null
+release_date: 2022-06
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: figshare
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

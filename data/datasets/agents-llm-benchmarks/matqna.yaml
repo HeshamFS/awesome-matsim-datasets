@@ -1,0 +1,40 @@
+id: matqna
+name: MatQnA
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: Multiple-choice and open questions on interpreting real characterization data across ten techniques,
+  complementing MaCBench for vision-language evaluation in materials.
+physics_method:
+- XRD
+- TEM
+- SEM
+observables:
+- domain-qa
+size:
+  display: 4,968 QA pairs
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Parquet
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/richardhzgg/matQnA
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-09
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

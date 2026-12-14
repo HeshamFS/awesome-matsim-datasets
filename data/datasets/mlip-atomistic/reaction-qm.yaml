@@ -1,0 +1,42 @@
+id: reaction-qm
+name: Reaction-QM
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: Million-scale reaction dataset that extends TS-level data beyond CHNO to second- and third-row
+  elements, with full IRC trajectories for reactive MLIP training and barrier prediction (Scientific Data,
+  Apr 2026). Complements Transition1x and RGD1 in.
+physics_method:
+- DFT-B3LYP
+- CFD-RANS
+observables:
+- energy
+- forces
+size:
+  display: 2.3M xTB + 200k B3LYP reactions / 23M IRC frames
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- HDF5
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://zenodo.org/records/18551029
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-05
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: zenodo
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

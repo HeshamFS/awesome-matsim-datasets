@@ -1,0 +1,42 @@
+id: labbench2
+name: LABBench2
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: Successor to the already listed LAB-Bench from Edison Scientific (FutureHouse spin-out) with
+  new LitQA3, ProtocolQA2, FigQA2/TableQA2 (image and PDF variants), PatentQA and cloning tasks; biology-centred;
+  listed as the LAB-Bench update.
+physics_method:
+- CFD-LES
+- Literature-Mining
+observables:
+- domain-qa
+size:
+  display: ~1,900 tasks
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Parquet
+- PNG-TIFF
+access: open-registration
+license: Not-Stated
+data_url: https://huggingface.co/datasets/EdisonScientific/labbench2
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-02
+authors_or_org: See primary paper / repository
+caveats:
+- Requires registration, login, or an API key to download or query.
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

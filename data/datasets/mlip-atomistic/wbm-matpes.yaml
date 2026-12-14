@@ -1,0 +1,42 @@
+id: wbm-matpes
+name: WBM-MatPES
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: Recomputes the WBM discovery test set with uniform MatPES PBE settings (no Hubbard U, no empirical
+  corrections) so MatPES-trained potentials can be scored against a consistent reference; ships two hulls
+  to expose false 'discoveries' and six pressure.
+physics_method:
+- DFT-PBE
+- Benchmark
+observables:
+- structures
+- pressure
+size:
+  display: 182,427 test structures + 47,792 high-pressure (to 150 GPa)
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- JSON
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://alexandria.icams.rub.de/data/matpes/wbm/
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-09
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

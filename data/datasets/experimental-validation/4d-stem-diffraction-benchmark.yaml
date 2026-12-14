@@ -1,0 +1,42 @@
+id: 4d-stem-diffraction-benchmark
+name: 4D-STEM Diffraction Benchmark
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: First large labelled benchmark of experimental 4D-STEM diffraction patterns with Bragg-disk annotations
+  and acquisition metadata, plus baselines for disk detection and pattern analysis; code at github.com/Gaiya69-rgb/4D-ImageNet.
+  Hosted on Science.
+physics_method:
+- CFD-LES
+- 4D-STEM
+- Diffraction
+- TEM
+observables:
+- diffraction
+size:
+  display: 145k experimental + 29k simulated patterns
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- JSON
+access: open-direct
+license: Not-Stated
+data_url: https://doi.org/10.57760/sciencedb.nbsdc.00281
+paper_url: null
+code_url: null
+doi: 10.57760/sciencedb.nbsdc.00281
+release_date: 2026-09
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

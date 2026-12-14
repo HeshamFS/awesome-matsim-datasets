@@ -1,0 +1,41 @@
+id: runs-n-poses
+name: Runs N' Poses
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: Time-split, similarity-stratified benchmark showing that AF3-class co-folding models degrade
+  on ligands and pockets unlike their training data; includes predictions and PoseBusters checks for major
+  co-folding methods (Zenodo v6, Jan 2026). Standard.
+physics_method:
+- TEM
+- Benchmark
+observables:
+- structures
+size:
+  display: 2,600 PLI systems
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Parquet
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://zenodo.org/records/14794785
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-02
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: zenodo
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

@@ -1,0 +1,39 @@
+id: mpcontribs
+name: MPContribs
+category: apis-platforms-standards
+scale: platform
+modality: platform
+summary: Materials Project's platform where groups publish tabular, structure and attachment data keyed
+  to MP materials, with DOIs and a Python client; a source of many smaller curated ML datasets not otherwise
+  listed.
+physics_method:
+- Web-API
+observables:
+- structures
+size:
+  display: Not stated
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Web-API
+access: open-direct
+license: Not-Stated
+data_url: https://contribs.materialsproject.org/
+paper_url: null
+code_url: null
+doi: null
+release_date: 2019-05
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

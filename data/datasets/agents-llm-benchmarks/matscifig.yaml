@@ -1,0 +1,41 @@
+id: matscifig
+name: MatSciFig
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: Large multimodal corpus of figure sub-panels with sub-captions, a 19-class visualization taxonomy
+  and LLM-written scientific summaries, built for training and evaluating vision-language models on materials
+  literature; a companion MaterialScope.
+physics_method:
+- Literature-Mining
+- LLM-Evaluation
+observables:
+- benchmark-tasks
+size:
+  display: 391,606 panel image-text pairs / 14,810 papers
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Parquet
+access: open-registration
+license: Not-Stated
+data_url: https://huggingface.co/datasets/CMEG-IITR/MatSciFig
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-06
+authors_or_org: See primary paper / repository
+caveats:
+- Requires registration, login, or an API key to download or query.
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

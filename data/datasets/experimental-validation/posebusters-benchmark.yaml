@@ -1,0 +1,38 @@
+id: posebusters-benchmark
+name: PoseBusters Benchmark
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: De facto benchmark and validity test suite for ML docking and co-folding (AF3, Boltz, Chai all
+  report PoseBusters success rates), checking physical plausibility in addition to RMSD.
+physics_method:
+- Benchmark
+observables:
+- experimental-properties
+size:
+  display: 428 + 85 complexes
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Other
+access: open-direct
+license: Not-Stated
+data_url: https://zenodo.org/records/8278563
+paper_url: null
+code_url: null
+doi: null
+release_date: 2023-08
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: zenodo
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

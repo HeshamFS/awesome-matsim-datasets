@@ -1,0 +1,41 @@
+id: ani-2x
+name: ANI-2x
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: Active-learned off-equilibrium conformers extending ANI-1x to S, F and Cl; the 2023 Zenodo release
+  adds relabelings at ωB97X/def2-TZVPP, ωB97M-D3BJ, ωB97M-V and B97-3c, making it a multi-fidelity benchmark.
+  Repo lists ANI-1x/1ccx but not ANI-2x.
+physics_method:
+- CFD-LES
+- Benchmark
+observables:
+- energy
+- forces
+size:
+  display: ~4.6M conformers
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- HDF5
+access: open-direct
+license: Not-Stated
+data_url: https://zenodo.org/records/10108942
+paper_url: null
+code_url: null
+doi: null
+release_date: 2023-11
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: zenodo
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

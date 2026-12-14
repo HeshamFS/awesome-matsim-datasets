@@ -1,0 +1,41 @@
+id: surechembl-bulk-data
+name: SureChEMBL Bulk Data
+category: experimental-validation
+scale: experimental
+modality: hybrid
+summary: 'EMBL-EBI''s open patent chemistry resource: compounds text- and image-mined from WIPO, USPTO,
+  EPO, JPO and CNIPA full texts, linked to patents, sections and LeadMine gene/disease annotations. It
+  now ships only as bulk snapshots (weekly since Aug 2026.'
+physics_method:
+- Experimental
+observables:
+- experimental-properties
+size:
+  display: Weekly snapshots (~17 GB Parquet + HDF5)
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- HDF5
+- Parquet
+- PNG-TIFF
+access: open-direct
+license: Not-Stated
+data_url: https://ftp.ebi.ac.uk/pub/databases/chembl/SureChEMBL/bulk_data/
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-10
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

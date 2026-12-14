@@ -1,0 +1,44 @@
+id: luminary-shift-datasets
+name: Luminary SHIFT datasets
+category: continuum-fem-mechanics
+scale: continuum
+modality: computational
+summary: Luminary Cloud's growing family of parametric simulation datasets for 'physics AI'; the 2026
+  additions cover frontal crash of a morphed vehicle (time-resolved stress, strain and energy) and battery
+  thermal management, both rare in open data. Access is.
+physics_method:
+- FEM
+observables:
+- energy
+- stress
+- stress-strain
+- thermal-properties
+- battery-cycling
+size:
+  display: ~5,200 crash + 1,300+ battery cases (multi-TB)
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- VTK-VTU
+- Other
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/luminary-shift
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-04
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

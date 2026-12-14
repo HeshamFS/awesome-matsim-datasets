@@ -1,0 +1,42 @@
+id: colabfit-exchange
+name: ColabFit Exchange
+category: apis-platforms-standards
+scale: platform
+modality: platform
+summary: Largest open hub of DFT/CC datasets for fitting interatomic potentials (OpenKIM project), with
+  a uniform schema and Hugging Face mirrors that include OC20/OC22, ODAC25 and MSR-ACC collections plus
+  hundreds of smaller sets. An official colabfit-mcp.
+physics_method:
+- DFT
+- CFD-LES
+observables:
+- materials-properties
+size:
+  display: 500+ MLIP datasets
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- EXTXYZ
+- Parquet
+- Web-API
+access: open-direct
+license: Not-Stated
+data_url: https://materials.colabfit.org/
+paper_url: null
+code_url: null
+doi: null
+release_date: 2023-10
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

@@ -1,0 +1,40 @@
+id: therapeutics-data-commons
+name: Therapeutics Data Commons (TDC)
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: Most widely used unified loader and leaderboard for molecular ADMET and drug-discovery tasks;
+  its ADMET Benchmark Group is the standard comparison point for molecular property models.
+physics_method:
+- Benchmark
+- Web-API
+observables:
+- synthesis
+- materials-properties
+size:
+  display: 66 datasets / 22 ADMET benchmarks
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Web-API
+access: open-direct
+license: Not-Stated
+data_url: https://tdcommons.ai/
+paper_url: null
+code_url: null
+doi: null
+release_date: 2021-02
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: other
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

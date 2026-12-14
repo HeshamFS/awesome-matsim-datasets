@@ -1,0 +1,42 @@
+id: orgreact
+name: OrgReact
+category: md-polymers-soft-matter
+scale: atomistic
+modality: computational
+summary: New low-barrier organic reactions enumerated from Transition1x reactants (about 90% not in Transition1x),
+  with IRC-verified TSs at ωB97X-D/def2-TZVP plus DeePHF-extrapolated CCSD(T)-level energies (Scientific
+  Data, Jul 2026). Useful as an.
+physics_method:
+- CCSD(T)
+- CFD-RANS
+observables:
+- trajectories
+- materials-properties
+size:
+  display: 9,649 reactions with reactant, product and TS geometries
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- EXTXYZ
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://doi.org/10.6084/m9.figshare.31668682
+paper_url: null
+code_url: null
+doi: 10.6084/m9.figshare.31668682
+release_date: 2026-07
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: figshare
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

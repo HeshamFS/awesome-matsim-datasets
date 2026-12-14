@@ -1,0 +1,39 @@
+id: plinder
+name: PLINDER
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: Largest annotated protein-ligand dataset with leakage-controlled splits (PL50, TIME, ECOD) and
+  linked apo/predicted structures; now the standard training and evaluation resource for ML docking and
+  co-folding models.
+physics_method:
+- TEM
+observables:
+- structures
+size:
+  display: 1.34M PLI systems
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Other
+access: open-direct
+license: Not-Stated
+data_url: https://www.plinder.sh/
+paper_url: null
+code_url: null
+doi: null
+release_date: 2024-07
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: other
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

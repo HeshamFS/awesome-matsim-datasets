@@ -1,0 +1,41 @@
+id: tmqmg
+name: tmQMg*
+category: electronic-dft
+scale: electronic
+modality: computational
+summary: TD-DFT (ωB97xd/def2SVP) excitation energies, oscillator strengths, NTO charge-transfer character
+  and solvatochromic shifts for TMCs from the CSD, the largest open excited-state set for inorganic complexes
+  (JCIM, Oct 2025). Supports ML for.
+physics_method:
+- DFT
+- CFD-RANS
+observables:
+- energy
+- crystal-structure
+size:
+  display: 74,281 TMCs × 30 excited states
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://zenodo.org/records/17209767
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-10
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: zenodo
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

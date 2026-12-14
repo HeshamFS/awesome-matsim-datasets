@@ -1,0 +1,40 @@
+id: oc20neb
+name: OC20NEB
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: Converged nudged-elastic-band trajectories on OC20 surfaces from the CatTSunami work; the main
+  open benchmark for MLIP-accelerated transition-state searches in heterogeneous catalysis.
+physics_method:
+- CFD-RANS
+- Benchmark
+observables:
+- elastic-properties
+- catalysis
+size:
+  display: 932 NEB trajectories
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- ASE-DB
+access: open-direct
+license: Not-Stated
+data_url: https://github.com/facebookresearch/fairchem/blob/main/docs/catalysts/datasets/oc20neb.md
+paper_url: null
+code_url: https://github.com/facebookresearch/fairchem/blob/main/docs/catalysts/datasets/oc20neb.md
+doi: null
+release_date: 2024-05
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

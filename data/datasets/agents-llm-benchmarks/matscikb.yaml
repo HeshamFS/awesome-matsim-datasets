@@ -1,0 +1,39 @@
+id: matscikb
+name: MatSciKB
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: Resolves the MatSciKB TODO. The knowledge base behind the HoneyComb agent (EMNLP 2024 Findings)
+  is shipped as a 50 MB JSON in the BangLab repo; the public file holds about 28,000 entries across 15
+  categories (arXiv abstracts, textbook passages, QA.
+physics_method:
+- AI-Benchmark
+observables:
+- domain-qa
+size:
+  display: ~28k entries
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- JSON
+access: open-direct
+license: Not-Stated
+data_url: https://github.com/BangLab-UdeM-Mila/NLP4MatSci-HoneyComb/blob/main/honeycomb_framework/recall_layer/databases/knowledge_base.json
+paper_url: null
+code_url: https://github.com/BangLab-UdeM-Mila/NLP4MatSci-HoneyComb/blob/main/honeycomb_framework/recall_layer/databases/knowledge_base.json
+doi: null
+release_date: 2024-10
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

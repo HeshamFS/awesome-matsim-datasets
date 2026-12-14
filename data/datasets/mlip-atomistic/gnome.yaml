@@ -1,0 +1,43 @@
+id: gnome
+name: GNoME (DeepMind)
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: Google DeepMind's DFT-verified expansion of the convex hull, with summary energies, r2SCAN checks
+  for binaries/ternaries and structures by composition; widely used as a reference hull and generative-model
+  novelty set. Only the near-stable subset is.
+physics_method:
+- DFT-r2SCAN
+- DFT
+observables:
+- crystal-structure
+- structures
+size:
+  display: ~381k new stable crystals (520k+ near hull)
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- CSV
+- CIF
+access: subset-open
+license: Not-Stated
+data_url: https://github.com/google-deepmind/materials_discovery
+paper_url: null
+code_url: https://github.com/google-deepmind/materials_discovery
+doi: null
+release_date: 2023-11
+authors_or_org: See primary paper / repository
+caveats:
+- Only a public subset is openly downloadable.
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

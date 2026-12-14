@@ -1,0 +1,42 @@
+id: springermaterials
+name: SpringerMaterials
+category: apis-platforms-standards
+scale: platform
+modality: platform
+summary: Expert-curated reference platform covering crystal structures, property values and binary/ternary
+  phase diagrams, including the Landolt-Boernstein series and MSI Eureka collections; a common source
+  of curated experimental values for alloy and.
+physics_method:
+- Materials-Platform
+observables:
+- crystal-structure
+- structures
+- materials-properties
+size:
+  display: Not stated
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Web-API
+access: proprietary
+license: Proprietary
+data_url: https://materials.springer.com
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-01
+authors_or_org: See primary paper / repository
+caveats:
+- Proprietary or commercial-tier resource; check provider terms for academic or free-subset access.
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: other
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

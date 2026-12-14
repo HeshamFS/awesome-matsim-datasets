@@ -1,0 +1,42 @@
+id: lifepo4-phase-field-benchmark
+name: LiFePO4 Phase-Field Benchmark (DTU)
+category: microstructure-phase-field
+scale: mesoscale
+modality: computational
+summary: Scientific Data benchmark of 2D spinodal decomposition trajectories over 10 domain sizes, 11
+  lithium concentrations and 10 random initializations, with baseline metrics and an out-of-distribution
+  split. Links phase-field ML benchmarking to battery.
+physics_method:
+- Phase-Field
+- Cahn-Hilliard
+- CFD-LES
+- Benchmark
+observables:
+- battery-cycling
+size:
+  display: 1,100 trajectories / ~96 GB
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- HDF5
+access: open-direct
+license: Not-Stated
+data_url: https://doi.org/10.11583/DTU.25562364
+paper_url: null
+code_url: null
+doi: 10.11583/DTU.25562364
+release_date: 2024-11
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

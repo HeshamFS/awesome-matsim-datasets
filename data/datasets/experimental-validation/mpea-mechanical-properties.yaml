@@ -1,0 +1,40 @@
+id: mpea-mechanical-properties
+name: MPEA Mechanical Properties
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: The standard curated table of experimentally measured HEA/MPEA hardness, yield and ultimate strength,
+  elongation and observed phases, with test temperature and processing; the usual benchmark for alloy
+  property ML (GitHub mirror.
+physics_method:
+- TEM
+- Benchmark
+observables:
+- materials-properties
+size:
+  display: 1,545 records / 630 alloys
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://doi.org/10.6084/m9.figshare.12642953
+paper_url: null
+code_url: null
+doi: 10.6084/m9.figshare.12642953
+release_date: 2020-12
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: figshare
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

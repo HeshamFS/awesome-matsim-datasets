@@ -1,0 +1,43 @@
+id: sifbench
+name: SIFBench
+category: continuum-fem-mechanics
+scale: continuum
+modality: computational
+summary: Large tabular benchmark of FE-computed stress intensity factors for surface, corner and through
+  cracks in plates and holes, with random forest, MLP and FNO baselines and a unified loader. Gives fracture-mechanics
+  ML a standard regression benchmark at.
+physics_method:
+- CFD-LES
+- Benchmark
+observables:
+- stress
+- fracture
+- crack-path
+size:
+  display: 5M+ geometries / 37 scenarios
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Parquet
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/tgautam03/SIFBench
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-06
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

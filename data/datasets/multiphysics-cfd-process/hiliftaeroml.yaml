@@ -1,0 +1,44 @@
+id: hiliftaeroml
+name: HiLiftAeroML
+category: multiphysics-cfd-process
+scale: continuum
+modality: computational
+summary: NVIDIA, Cadence and Boeing release of scale-resolving LES on 300M to 500M cell adapted grids
+  for a high-lift transport configuration, positioned as the first open high-fidelity high-lift CFD dataset
+  for surrogate training. Complements the.
+physics_method:
+- CFD
+- CFD-RANS
+- CFD-LES
+observables:
+- pde-fields
+size:
+  display: 1,800 LES runs / ~67 TB
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- CSV
+- VTK-VTU
+- Other
+- NPY-NPZ
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/nvidia/HiLiftAeroML
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-05
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

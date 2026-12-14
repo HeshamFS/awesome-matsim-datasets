@@ -1,0 +1,41 @@
+id: alex-mp-20
+name: Alex-MP-20 (MatterGen)
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: Union of MP-20 and Alexandria re-relaxed with consistent PBE settings, released with MatterGen
+  and now the de facto large training set for crystal generative models (DiffCSP, OMatG, etc.); the reference
+  set enables stability/novelty (SUN) scoring.
+physics_method:
+- DFT-PBE
+- CFD-LES
+observables:
+- crystal-structure
+- structures
+size:
+  display: ~600k train + 846k reference structures
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://github.com/microsoft/mattergen/tree/main/data-release
+paper_url: null
+code_url: https://github.com/microsoft/mattergen/tree/main/data-release
+doi: null
+release_date: 2025-01
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

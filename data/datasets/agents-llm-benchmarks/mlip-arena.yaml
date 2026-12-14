@@ -1,0 +1,40 @@
+id: mlip-arena
+name: MLIP Arena
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: Open benchmark that tests foundation MLIPs on physical behaviour (reactivity, stability under
+  extreme conditions, thermodynamic properties) rather than DFT error alone; NeurIPS 2025 Datasets and
+  Benchmarks spotlight, package v0.2.0 in Mar 2026.
+physics_method:
+- DFT
+- Benchmark
+observables:
+- benchmark-tasks
+size:
+  display: 7 task types
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Web-API
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/spaces/atomind/mlip-arena
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-09
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

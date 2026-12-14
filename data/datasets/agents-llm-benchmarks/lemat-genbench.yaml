@@ -1,0 +1,38 @@
+id: lemat-genbench
+name: LeMat-GenBench
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: Standardized metrics (stability, novelty, diversity and related measures) and a public leaderboard
+  for inorganic crystal generators; public leaderboard launched Feb 2026 (paper Dec 2025, v2 Jan 2026).
+physics_method:
+- AI-Benchmark
+observables:
+- crystal-structure
+size:
+  display: 12+ generative models
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Web-API
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/spaces/LeMaterial/LeMat-GenBench
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-02
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

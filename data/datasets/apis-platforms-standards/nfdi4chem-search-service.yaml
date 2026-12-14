@@ -1,0 +1,38 @@
+id: nfdi4chem-search-service
+name: NFDI4Chem Search Service
+category: apis-platforms-standards
+scale: platform
+modality: platform
+summary: Single entry point to MassBank spectra, Chemotion reactions, nmrXiv NMR and other NFDI chemistry
+  repositories, useful for discovering experimental spectral data at scale.
+physics_method:
+- NMR
+observables:
+- spectra
+size:
+  display: ~152k datasets
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Web-API
+access: open-direct
+license: Not-Stated
+data_url: https://search.nfdi4chem.de/
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-01
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

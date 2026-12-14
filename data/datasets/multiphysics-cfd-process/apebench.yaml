@@ -1,0 +1,40 @@
+id: apebench
+name: APEBench
+category: multiphysics-cfd-process
+scale: continuum
+modality: computational
+summary: NeurIPS 2024 benchmark that couples a differentiable spectral reference solver with emulator
+  training, so arbitrarily large datasets are generated on the fly rather than downloaded. Useful for
+  controlled studies of rollout stability and.
+physics_method:
+- CFD-LES
+- Benchmark
+observables:
+- spectra
+size:
+  display: 46+ PDEs (procedural)
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Other
+access: open-direct
+license: Not-Stated
+data_url: https://github.com/tum-pbs/apebench
+paper_url: null
+code_url: https://github.com/tum-pbs/apebench
+doi: null
+release_date: 2024-11
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

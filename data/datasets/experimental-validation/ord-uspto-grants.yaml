@@ -1,0 +1,39 @@
+id: ord-uspto-grants
+name: ORD USPTO Grants (uspto-grants)
+category: experimental-validation
+scale: experimental
+modality: hybrid
+summary: Resolves the USPTO-Reactions TODO. The Open Reaction Database merged its 489 monthly USPTO grant
+  shards into one dataset (ord_dataset-1158e351757f315b93cbcbe7bc55f38e) in June 2026 and serves it from
+  a Hugging Face mirror with per-reaction patent.
+physics_method:
+- Experimental
+observables:
+- experimental-properties
+size:
+  display: 1.77M reactions
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Parquet
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/open-reaction-database/ord-data/viewer/uspto-grants
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-06
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

@@ -1,0 +1,40 @@
+id: flowbench
+name: FlowBench
+category: multiphysics-cfd-process
+scale: continuum
+modality: computational
+summary: Fully resolved simulations over procedurally generated shapes (harmonics, NURBS, skeleton) at
+  up to 512x512 in 2D and 128^3 in 3D, aimed at geometry-aware neural operators. Complements car- and
+  airfoil-specific sets with diverse generic geometries.
+physics_method:
+- DNS
+- CFD-LES
+observables:
+- pde-fields
+size:
+  display: 10k+ samples / ~1.72 TB
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- NPY-NPZ
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/BGLab/FlowBench
+paper_url: null
+code_url: null
+doi: null
+release_date: 2024-09
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

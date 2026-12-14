@@ -1,0 +1,42 @@
+id: band-gap-db
+name: Band Gap DB (ChemDataExtractor)
+category: experimental-validation
+scale: experimental
+modality: hybrid
+summary: Largest literature-mined band gap set, a common experimental complement to DFT band gaps for
+  ML; records keep the measurement temperature and source DOI. Code at github.com/QingyangDong-qd220/BandgapDatabase1.
+physics_method:
+- DFT
+- TEM
+- SEM
+- Literature-Mining
+observables:
+- band-gap
+size:
+  display: 100,236 records
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- JSON
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://doi.org/10.6084/m9.figshare.14079863
+paper_url: null
+code_url: null
+doi: 10.6084/m9.figshare.14079863
+release_date: 2022-05
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: figshare
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

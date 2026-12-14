@@ -1,0 +1,38 @@
+id: iochem-bd
+name: ioChem-BD
+category: apis-platforms-standards
+scale: platform
+modality: platform
+summary: ICIQ/URV platform where groups publish full quantum chemistry outputs converted to CML alongside
+  papers, exposed through REST and OAI-PMH; a large source of published reaction and catalysis calculations.
+physics_method:
+- Materials-Platform
+observables:
+- catalysis
+size:
+  display: Not stated
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Web-API
+access: open-direct
+license: Not-Stated
+data_url: https://www.iochem-bd.org/
+paper_url: null
+code_url: null
+doi: null
+release_date: 2014-12
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

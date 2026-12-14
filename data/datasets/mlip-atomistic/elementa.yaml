@@ -1,0 +1,40 @@
+id: elementa
+name: ELEMENTA (Kairos Materials)
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: Composition-complete DFT corpus built by random structure search over enumerated unary, binary
+  and ternary formulas, so it is not tied to known prototypes; the public release covers all unary/binary
+  chemistries plus small ternaries and the full.
+physics_method:
+- DFT
+observables:
+- crystal-structure
+- structures
+size:
+  display: ~39M public frames + 4.7M spin frames (full corpus ~210M)
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- EXTXYZ
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/kairosmaterial/ELEMENTA
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-07
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

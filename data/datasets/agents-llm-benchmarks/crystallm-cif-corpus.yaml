@@ -1,0 +1,40 @@
+id: crystallm-cif-corpus
+name: CrystaLLM CIF Corpus
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: Ready-to-use text corpus and benchmark splits for training autoregressive LLMs on the CIF format
+  (CrystaLLM, Nature Communications 2024); a common baseline for LLM crystal-generation benchmarks.
+physics_method:
+- Benchmark
+- LLM-Evaluation
+observables:
+- crystal-structure
+- structures
+size:
+  display: 2.28M CIFs
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- CIF
+access: open-direct
+license: Not-Stated
+data_url: https://zenodo.org/records/10642388
+paper_url: null
+code_url: null
+doi: null
+release_date: 2024-02
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: zenodo
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

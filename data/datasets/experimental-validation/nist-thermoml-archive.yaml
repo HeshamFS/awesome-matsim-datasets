@@ -1,0 +1,40 @@
+id: nist-thermoml-archive
+name: NIST ThermoML Archive
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: NIST TRC archive of experimentally measured densities, vapor pressures, phase equilibria, heat
+  capacities and related properties in a standard machine-readable XML schema; a primary source for force-field
+  fitting (e.g. OpenFF) and thermophysical.
+physics_method:
+- Experimental
+observables:
+- forces
+- pressure
+size:
+  display: Journal-wide thermophysical data
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- XML
+access: open-direct
+license: Not-Stated
+data_url: https://trc.nist.gov/ThermoML/
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-01
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: nist
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

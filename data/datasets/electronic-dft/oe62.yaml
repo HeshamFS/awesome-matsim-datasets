@@ -1,0 +1,41 @@
+id: oe62
+name: OE62
+category: electronic-dft
+scale: electronic
+modality: computational
+summary: Benchmark for orbital-energy and ionization-level prediction of realistic, larger organic molecules,
+  including GW quasiparticle energies; widely used for organic semiconductor screening.
+physics_method:
+- CFD-LES
+- SEM
+- Benchmark
+observables:
+- energy
+- crystal-structure
+size:
+  display: 61,489 molecules
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- EXTXYZ
+access: open-direct
+license: Not-Stated
+data_url: https://doi.org/10.14459/2019mp1507656
+paper_url: null
+code_url: null
+doi: 10.14459/2019mp1507656
+release_date: 2020-02
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

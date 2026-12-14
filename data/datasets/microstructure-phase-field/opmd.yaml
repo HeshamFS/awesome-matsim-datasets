@@ -1,0 +1,41 @@
+id: opmd
+name: OPMD (Open Phase-field Microstructure Dataset)
+category: microstructure-phase-field
+scale: mesoscale
+modality: computational
+summary: Latin-hypercube sweep of four phase-field model parameters with fixed train/test/validation splits,
+  released with a community study benchmarking ML strategies for phase-field problems (Dingreville, Voorhees
+  et al., MSMSE 2024). A standard test bed for.
+physics_method:
+- Phase-Field
+- Benchmark
+observables:
+- structures
+- microstructure
+size:
+  display: 1,000 simulations × 200 frames
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Other
+access: open-direct
+license: Not-Stated
+data_url: https://zenodo.org/records/16756795
+paper_url: null
+code_url: null
+doi: null
+release_date: 2024-01
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: zenodo
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

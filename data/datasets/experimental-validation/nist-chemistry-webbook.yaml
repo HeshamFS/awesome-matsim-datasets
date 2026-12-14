@@ -1,0 +1,40 @@
+id: nist-chemistry-webbook
+name: NIST Chemistry WebBook
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: Long-standing evaluated reference for gas-phase thermochemistry, reaction energetics, ion energetics
+  and reference IR/EI-MS/UV-Vis spectra; widely scraped as ground truth for spectrum-to-structure and
+  thermochemistry ML. Data last updated 2025.
+physics_method:
+- Experimental
+observables:
+- structures
+- spectra
+size:
+  display: 40,000+ compounds
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Web-API
+access: open-direct
+license: Not-Stated
+data_url: https://webbook.nist.gov/chemistry/
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-01
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: nist
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

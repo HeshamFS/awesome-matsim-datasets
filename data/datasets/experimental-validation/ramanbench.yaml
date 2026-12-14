@@ -1,0 +1,39 @@
+id: ramanbench
+name: RamanBench
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: Aggregates 74 public experimentally measured Raman datasets (16 released for the first time)
+  behind one loader with standardized splits and a Hugging Face leaderboard; the companion raman-data
+  package had grown to 93 datasets by its Sep 2026 release.
+physics_method:
+- Spectroscopy
+observables:
+- spectra
+size:
+  display: 74 datasets / 325,668 spectra
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Parquet
+access: open-direct
+license: Not-Stated
+data_url: https://github.com/ml-lab-htw/RamanBench
+paper_url: null
+code_url: https://github.com/ml-lab-htw/RamanBench
+doi: null
+release_date: 2026-05
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

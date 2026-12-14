@@ -1,0 +1,43 @@
+id: tide
+name: TIDE
+category: multiphysics-cfd-process
+scale: continuum
+modality: computational
+summary: 'DNS corpus that varies one Navier-Stokes system along eight physics axes (15 configurations,
+  8 to 16 independent realizations each) with five benchmark tasks: forecasting, super-resolution, sparse
+  reconstruction, pressure recovery and subgrid-stress.'
+physics_method:
+- DNS
+- TEM
+- Benchmark
+observables:
+- stress
+- pressure
+- turbulence
+size:
+  display: 134 trajectories / ~2.6 TB
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Zarr
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/ydai17/TIDE
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-08
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

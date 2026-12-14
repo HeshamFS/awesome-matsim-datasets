@@ -1,0 +1,43 @@
+id: am26
+name: AM26 (Amorphous Materials)
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: Deringer group benchmark showing that current foundation MLIPs transfer poorly to disordered
+  phases; provides melt-quench reference structures, DFT labels and leaderboard scripts. Fills a gap since
+  most uMLIP benchmarks are crystalline.
+physics_method:
+- DFT
+- CFD-RANS
+- TEM
+- Benchmark
+observables:
+- crystal-structure
+- structures
+size:
+  display: 5 amorphous systems
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Other
+access: open-direct
+license: Not-Stated
+data_url: https://github.com/vldgroup/AM26
+paper_url: null
+code_url: https://github.com/vldgroup/AM26
+doi: null
+release_date: 2026-07
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

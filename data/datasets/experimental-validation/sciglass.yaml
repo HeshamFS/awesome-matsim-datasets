@@ -1,0 +1,39 @@
+id: sciglass
+name: SciGlass
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: The largest compilation of measured glass properties (formerly a commercial product) now openly
+  released; the standard training source for glass property models such as GlassNet and Tg/density/refractive
+  index predictors.
+physics_method:
+- Experimental
+observables:
+- materials-properties
+size:
+  display: ~422k glass compositions
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Other
+access: open-direct
+license: Not-Stated
+data_url: https://github.com/epam/SciGlass
+paper_url: null
+code_url: https://github.com/epam/SciGlass
+doi: null
+release_date: 2025-01
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

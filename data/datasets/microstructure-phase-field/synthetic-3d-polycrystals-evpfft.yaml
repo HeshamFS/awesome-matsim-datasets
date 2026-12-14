@@ -1,0 +1,43 @@
+id: synthetic-3d-polycrystals-evpfft
+name: Synthetic 3D Polycrystals + EVPFFT (Mangal & Holm)
+category: microstructure-phase-field
+scale: mesoscale
+modality: computational
+summary: Grain-wise microstructural descriptors paired with grain-averaged stress from elasto-viscoplastic
+  FFT simulations of uniaxial tension (Data in Brief 2018; part two at 10.17632/nsfn6tw295.1). A small
+  but frequently reused starting point for polycrystal.
+physics_method:
+- Phase-Field
+observables:
+- stress
+- crystal-structure
+- structures
+- microstructure
+- grain-structure
+size:
+  display: 54 microstructures (128³ voxels)
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Other
+access: open-direct
+license: Not-Stated
+data_url: https://data.mendeley.com/datasets/kt8hfg4t2p/1
+paper_url: null
+code_url: null
+doi: null
+release_date: 2018-06
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: other
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

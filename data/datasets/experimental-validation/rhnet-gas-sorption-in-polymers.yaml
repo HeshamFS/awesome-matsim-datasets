@@ -1,0 +1,41 @@
+id: rhnet-gas-sorption-in-polymers
+name: RhNet Gas Sorption in Polymers
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: Literature-compiled experimental uptake of gases and vapors in polymers over wide pressure and
+  temperature ranges, each row traceable to a source DOI and with predefined validation/test pairs; previously
+  on the TODO list; fills the gap of experimental.
+physics_method:
+- TEM
+- Literature-Mining
+observables:
+- pressure
+size:
+  display: ~16k measurements / 107 polymers / 81 gases
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- EXTXYZ
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://github.com/Shorku/rhnet/tree/main/data
+paper_url: null
+code_url: https://github.com/Shorku/rhnet/tree/main/data
+doi: null
+release_date: 2024-02
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

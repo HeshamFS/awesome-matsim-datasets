@@ -1,0 +1,39 @@
+id: polyie
+name: PolyIE
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: First expert-annotated SciIE benchmark for polymers (materials, properties, values, conditions
+  plus relations), used to evaluate LLM extractors that build databases like Polymer Scholar.
+physics_method:
+- Benchmark
+- LLM-Evaluation
+observables:
+- benchmark-tasks
+size:
+  display: 146 annotated papers
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- JSONL
+access: open-direct
+license: Not-Stated
+data_url: https://github.com/jerry3027/PolyIE
+paper_url: null
+code_url: https://github.com/jerry3027/PolyIE
+doi: null
+release_date: 2024-06
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

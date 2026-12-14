@@ -1,0 +1,43 @@
+id: jarvis-leaderboard
+name: JARVIS-Leaderboard
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: NIST community benchmark covering ML property prediction, electronic structure, force fields,
+  quantum computing and experiments in one place. JARVIS-DFT and Matbench Discovery are listed, but this
+  broader leaderboard is not.
+physics_method:
+- DFT
+- Benchmark
+observables:
+- forces
+- structures
+- materials-properties
+size:
+  display: 322 benchmarks
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- JSON
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://pages.nist.gov/jarvis_leaderboard/
+paper_url: null
+code_url: null
+doi: null
+release_date: 2024-05
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: nist
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked
