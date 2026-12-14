@@ -1,0 +1,49 @@
+id: chembench
+name: ChemBench
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: Automated evaluation benchmark of 2,700+ curated question-answer tasks across chemistry, materials
+  science, spectroscopy, and computational modeling designed to evaluate LLMs and scientific agents.
+physics_method:
+- LLM-Evaluation
+- Chemistry
+- Materials-Science
+observables:
+- reasoning-accuracy
+- calibration
+- domain-qa
+domain_tags:
+- llm-benchmark
+- scientific-agents
+- evaluation
+size:
+  display: 2,788 curated QA tasks
+  records: 2788
+  unit: tasks
+  disk_gb: null
+formats:
+- JSON
+- Parquet
+access: open-direct
+license: MIT
+data_url: https://huggingface.co/datasets/jablonkagroup/ChemBench
+paper_url: https://arxiv.org/abs/2404.01475
+code_url: https://github.com/lamalab-org/chembench
+doi: null
+release_date: 2024-04
+authors_or_org: LamaLab, University of Jena (Adrian Mirza, Kevin Maik Jablonka et al.)
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - host-api-match
+  - paper-cross-checked
+  - license-checked
+  - format-checked

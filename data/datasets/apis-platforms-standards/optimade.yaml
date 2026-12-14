@@ -1,0 +1,49 @@
+id: optimade
+name: OPTIMADE Federated Materials API
+category: apis-platforms-standards
+scale: platform
+modality: platform
+summary: Open REST API specification and live provider registry unifying queries across 20+ major materials
+  databases (Materials Project, NOMAD, Materials Cloud, AFLOW, OQMD, COD, Alexandria, JARVIS).
+physics_method:
+- Federated-API
+- DFT
+- Experimental
+observables:
+- crystal-structure
+- composition
+- lattice-parameters
+domain_tags:
+- optimade
+- fair-data
+- interoperability
+size:
+  display: 20+ federated providers / 10M+ structures
+  records: 10000000
+  unit: structures
+  disk_gb: null
+formats:
+- Web-API
+- JSON
+access: open-direct
+license: MIT
+data_url: https://www.optimade.org/
+paper_url: https://doi.org/10.1038/s41597-021-00974-z
+code_url: https://github.com/Materials-Consortia/OPTIMADE
+doi: 10.1038/s41597-021-00974-z
+release_date: 2021-08
+authors_or_org: Materials Consortia / OPTIMADE
+caveats:
+- Individual upstream providers apply their own data licenses and rate limits.
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - paper-cross-checked
+  - license-checked
+  - format-checked

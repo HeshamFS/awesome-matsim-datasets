@@ -1,0 +1,50 @@
+id: cod
+name: Crystallography Open Database (COD)
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: Open-access experimental crystal structure archive of inorganic, metal-organic, organometallic,
+  and organic compounds in standardized CIF format for validating simulated crystal structures.
+physics_method:
+- XRD
+- Neutron-Diffraction
+observables:
+- crystal-structure
+- lattice-parameters
+- space-group
+domain_tags:
+- crystallography
+- experimental
+- cif
+size:
+  display: 520,000+ experimental CIF structures
+  records: 520000
+  unit: structures
+  disk_gb: null
+formats:
+- CIF
+- SQLite
+- Web-API
+access: open-direct
+license: CC0-1.0
+data_url: https://www.crystallography.net/cod/
+paper_url: https://doi.org/10.1093/nar/gkr900
+code_url: null
+doi: 10.1093/nar/gkr900
+release_date: 2003-01
+authors_or_org: COD Advisory Board (Saulius Grazulis et al.)
+caveats:
+- Excludes biopolymers; structures can contain partial occupancies or disorder requiring preprocessing
+  for DFT.
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - paper-cross-checked
+  - license-checked
+  - format-checked

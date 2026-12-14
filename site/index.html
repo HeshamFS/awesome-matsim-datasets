@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>awesome-matsim-datasets | Verified Multiscale Materials Simulation Catalog</title>
+  <meta name="description" content="Continuously verified multiscale datasets for computational materials science: DFT, MLIPs, molecular dynamics, phase-field, continuum FEM, multiphysics, and experimental validation benchmarks." />
+  <meta property="og:title" content="awesome-matsim-datasets" />
+  <meta property="og:description" content="Verified multiscale datasets for materials simulation engineers and researchers." />
+  <meta property="og:image" content="og-card.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Lexend+Deca:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/app.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <img class="brand-mark brand-mark-light" src="mark.svg" alt="" />
+        <img class="brand-mark brand-mark-dark" src="mark-dark.svg" alt="" />
+        <span>awesome-matsim-datasets</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#scales">Scales</a>
+        <a href="#catalog">Catalog</a>
+        <a href="#verification">Verification</a>
+        <a href="https://github.com/HeshamFS/awesome-matsim-datasets" target="_blank" rel="noopener">GitHub</a>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle color theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Multiscale Materials Simulation Catalog</p>
+          <h1>Materials simulation.<br /><em>Datasets, verified.</em></h1>
+          <p class="hero-lead">
+            A machine-readable, multi-pass verified index of datasets spanning DFT and universal MLIPs through molecular dynamics, phase-field microstructures, continuum FEM mechanics, multiphysics PDEs, and experimental validation benchmarks.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#catalog">Explore catalog</a>
+            <a class="link-arrow" href="data/datasets.json" target="_blank" rel="noopener">Download JSON &rarr;</a>
+            <a class="link-arrow" href="https://github.com/HeshamFS/materials-simulation-skills" target="_blank" rel="noopener">Simulation Skills &rarr;</a>
+          </div>
+        </div>
+        <figure class="hero-art-frame" style="margin:0">
+          <img class="hero-art-light" src="art/hero-multiscale-light.jpg" alt="Illustrative multiscale schematic from atomic crystal lattice to grain boundaries to finite-element mesh" />
+          <img class="hero-art-dark" src="art/hero-multiscale-dark.jpg" alt="Illustrative multiscale schematic in dark palette from atomic crystal lattice to grain boundaries to finite-element mesh" />
+          <figcaption class="art-caption">
+            <span>ILLUSTRATIVE SCHEMATIC: ATOMISTIC &rarr; MESOSCALE &rarr; CONTINUUM</span>
+            <span>9 SCALES</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="proof-strip" aria-label="Catalog metrics">
+      <div class="wrap proof-grid">
+        <div class="proof-cell">
+          <div id="statTotal" class="proof-num">0</div>
+          <div class="proof-label">Verified Datasets</div>
+        </div>
+        <div class="proof-cell">
+          <div id="statScales" class="proof-num">9</div>
+          <div class="proof-label">Simulation Categories</div>
+        </div>
+        <div class="proof-cell">
+          <div id="statOpen" class="proof-num">0</div>
+          <div class="proof-label">Open Direct Download</div>
+        </div>
+        <div class="proof-cell">
+          <div id="statChecked" class="proof-num">100%</div>
+          <div class="proof-label">Live Host + Paper Checked</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scales" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span>01 / Browse by Physics Scale</p>
+            <h2>From electrons to continuum meshes.</h2>
+          </div>
+        </div>
+        <div class="scale-grid">
+          <button class="scale-card" type="button" data-scale-filter="electronic,atomistic" aria-pressed="false">
+            <div class="scale-card-art"><img src="art/scale-atomistic.jpg" alt="" loading="lazy" /></div>
+            <div class="scale-card-body">
+              <div class="scale-card-kicker">Electronic &amp; Atomistic</div>
+              <h3>DFT, MLIPs &amp; MD</h3>
+              <p>First-principles crystals, universal potential trajectories, polymers, and force-field corpora.</p>
+            </div>
+          </button>
+          <button class="scale-card" type="button" data-scale-filter="mesoscale" aria-pressed="false">
+            <div class="scale-card-art"><img src="art/scale-mesoscale.jpg" alt="" loading="lazy" /></div>
+            <div class="scale-card-body">
+              <div class="scale-card-kicker">Mesoscale</div>
+              <h3>Phase-Field &amp; Microstructure</h3>
+              <p>Cahn-Hilliard, solidification, grain boundaries, PFHub benchmarks, and microstructure-property maps.</p>
+            </div>
+          </button>
+          <button class="scale-card" type="button" data-scale-filter="continuum,multiscale" aria-pressed="false">
+            <div class="scale-card-art"><img src="art/scale-continuum.jpg" alt="" loading="lazy" /></div>
+            <div class="scale-card-body">
+              <div class="scale-card-kicker">Continuum &amp; Multiphysics</div>
+              <h3>FEM, Mechanics &amp; CFD</h3>
+              <p>Hyperelastic and constitutive FEM suites, neural-operator PDE benchmarks, and turbulent flows.</p>
+            </div>
+          </button>
+          <button class="scale-card" type="button" data-scale-filter="experimental,platform" aria-pressed="false">
+            <div class="scale-card-art"><img src="art/scale-experimental.svg" alt="" loading="lazy" /></div>
+            <div class="scale-card-body">
+              <div class="scale-card-kicker">Validation &amp; APIs</div>
+              <h3>Experimental &amp; Live Hubs</h3>
+              <p>Crystallography, thermophysical archives, OPTIMADE federated APIs, and NOMAD repositories.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="section" style="padding-top:16px">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span>02 / Verified Catalog Explorer</p>
+            <h2>Filter by scale, format, method, and license.</h2>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="controls-row">
+            <div class="field">
+              <label for="searchInput">Search</label>
+              <input id="searchInput" type="search" placeholder="DFT, r2SCAN, EXTXYZ, phase-field, FEM, phonons..." />
+            </div>
+            <div class="field">
+              <label for="categorySelect">Category</label>
+              <select id="categorySelect"><option value="">All 9 categories</option></select>
+            </div>
+            <div class="field">
+              <label for="formatSelect">Format</label>
+              <select id="formatSelect"><option value="">All formats</option></select>
+            </div>
+            <div class="field">
+              <label for="accessSelect">Access</label>
+              <select id="accessSelect">
+                <option value="">All access modes</option>
+                <option value="open-direct">Open (direct download)</option>
+                <option value="open-registration">Open (registration)</option>
+                <option value="non-commercial">Non-commercial</option>
+                <option value="subset-open">Public subset</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sortSelect">Sort</label>
+              <select id="sortSelect">
+                <option value="name">Name (A-Z)</option>
+                <option value="newest">Release date (newest)</option>
+                <option value="tier">Verification tier</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="chip-bar">
+            <div class="chips" id="scaleChips" role="group" aria-label="Filter by scale">
+              <button class="chip" type="button" data-scale="" aria-pressed="true">All scales</button>
+              <button class="chip" type="button" data-scale="electronic" aria-pressed="false">Electronic</button>
+              <button class="chip" type="button" data-scale="atomistic" aria-pressed="false">Atomistic</button>
+              <button class="chip" type="button" data-scale="mesoscale" aria-pressed="false">Mesoscale</button>
+              <button class="chip" type="button" data-scale="continuum" aria-pressed="false">Continuum</button>
+              <button class="chip" type="button" data-scale="multiscale" aria-pressed="false">Multiscale</button>
+              <button class="chip" type="button" data-scale="experimental" aria-pressed="false">Experimental</button>
+              <button class="chip" type="button" data-scale="platform" aria-pressed="false">Platform</button>
+            </div>
+            <div id="resultsMeta" class="results-meta">Loading datasets...</div>
+          </div>
+        </div>
+
+        <div id="tableContainer" class="table-wrap" tabindex="0" role="region" aria-label="Verified materials simulation datasets">
+          <table class="ds-table">
+            <thead>
+              <tr>
+                <th>Dataset</th>
+                <th>Methods &amp; Observables</th>
+                <th>Size &amp; Formats</th>
+                <th>Access &amp; License</th>
+                <th>Verification</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="datasetRows"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyState" class="empty-state" hidden>
+          <img src="art/empty-search.jpg" alt="" />
+          <h3>No matching datasets.</h3>
+          <p>Try widening your search query or clearing the scale, format, or access filters.</p>
+          <button id="resetFiltersBtn" class="btn-primary" type="button">Reset all filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="verification" class="band">
+      <div class="wrap band-grid">
+        <div>
+          <p class="eyebrow" style="color:var(--band-muted)"><span class="eyebrow-dot" style="background:var(--band-muted)"></span>03 / Verification Standard</p>
+          <h2>Every record is checked three ways before merge.</h2>
+          <p class="band-lead">
+            No hand-edited Markdown rot, no vague sizes, and no broken Zenodo or Figshare mirrors. Pull requests add one YAML file per dataset and are validated automatically in CI.
+          </p>
+        </div>
+        <ol class="pass-list">
+          <li class="pass-item">
+            <span class="pass-idx">PASS 01</span>
+            <div>
+              <div class="pass-title">JSON Schema, Deduplication &amp; Hygiene</div>
+              <p class="pass-desc">Enforces concrete sizes, formats, SPDX licenses, explicit caveats, HTTPS-only URLs, and blocks duplicate DOIs, arXiv IDs, Zenodo/Figshare/Hugging Face records, or homoglyphs.</p>
+            </div>
+          </li>
+          <li class="pass-item">
+            <span class="pass-idx">PASS 02</span>
+            <div>
+              <div class="pass-title">Live Host API &amp; DOI Provenance</div>
+              <p class="pass-desc">Queries Zenodo, Figshare, Hugging Face Hub, GitHub, Crossref, DataCite, and arXiv live to confirm every data link and primary paper resolves cleanly.</p>
+            </div>
+          </li>
+          <li class="pass-item">
+            <span class="pass-idx">PASS 03</span>
+            <div>
+              <div class="pass-title">Independent Scientific Cross-Check</div>
+              <p class="pass-desc">Confirms physics methods, observables, license restrictions, and caveats directly against the primary paper and manifest before promotion to Tier 2 or Tier 3 on main.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Maintained by Hesham Salama &middot; Code: Apache-2.0 &middot; Metadata: CC-BY-4.0</span>
+      <span>
+        <a href="https://github.com/HeshamFS/awesome-matsim-datasets" target="_blank" rel="noopener">GitHub</a> &middot;
+        <a href="https://github.com/HeshamFS/awesome-matsim-datasets/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute</a> &middot;
+        <a href="https://github.com/HeshamFS/materials-simulation-skills" target="_blank" rel="noopener">materials-simulation-skills</a>
+      </span>
+    </div>
+  </footer>
+
+  <dialog id="detailModal" class="detail-modal" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <div>
+        <div id="modalKicker" class="scale-card-kicker"></div>
+        <h3 id="modalTitle"></h3>
+      </div>
+      <button id="closeModalBtn" class="mini-btn" type="button">Close</button>
+    </div>
+    <div id="modalBody" style="margin-top:16px"></div>
+  </dialog>
+
+  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

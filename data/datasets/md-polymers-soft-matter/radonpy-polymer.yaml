@@ -1,0 +1,49 @@
+id: radonpy-polymer
+name: RadonPy Polymer Properties Dataset
+category: md-polymers-soft-matter
+scale: atomistic
+modality: computational
+summary: All-atom classical molecular dynamics dataset of amorphous homopolymers calculated with LAMMPS/GAFF2
+  covering thermal conductivity, density, heat capacity, and refractive index.
+physics_method:
+- MD-LAMMPS
+- GAFF2
+observables:
+- thermal-conductivity
+- density
+- heat-capacity
+- refractive-index
+domain_tags:
+- polymers
+- soft-matter
+- transport-properties
+size:
+  display: 1,077 amorphous homopolymers
+  records: 1077
+  unit: polymers
+  disk_gb: null
+formats:
+- CSV
+- LAMMPS
+access: open-direct
+license: BSD-3-Clause
+data_url: https://github.com/RadonPy/RadonPy
+paper_url: https://doi.org/10.1038/s41524-022-00906-4
+code_url: https://github.com/RadonPy/RadonPy
+doi: 10.1038/s41524-022-00906-4
+release_date: 2022-11
+authors_or_org: ISM / RadonPy Consortium (Yoshihiro Hayashi et al.)
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - host-api-match
+  - paper-cross-checked
+  - license-checked
+  - format-checked

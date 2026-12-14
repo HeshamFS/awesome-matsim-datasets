@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "awesome-matsim-datasets: Verified Multiscale Datasets for Materials Simulation"
+message: "If you use this catalog or its verification tooling in your research, please cite it using the metadata below."
+type: dataset
+authors:
+  - family-names: "Salama"
+    given-names: "Hesham"
+    email: "info@heshamsalama.dev"
+repository-code: "https://github.com/HeshamFS/awesome-matsim-datasets"
+url: "https://heshamfs.github.io/awesome-matsim-datasets/"
+license: "Apache-2.0"
+version: "0.1.0"
+date-released: "2026-12-14"
+keywords:
+  - materials-science
+  - materials-simulation
+  - computational-materials-science
+  - datasets
+  - dft
+  - mlip
+  - phase-field
+  - finite-element
+  - multiscale-modeling
+  - fair-data

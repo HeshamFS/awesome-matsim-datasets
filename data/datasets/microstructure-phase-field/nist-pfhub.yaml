@@ -1,0 +1,50 @@
+id: nist-pfhub
+name: NIST PFHub Phase-Field Benchmarks
+category: microstructure-phase-field
+scale: mesoscale
+modality: benchmark
+summary: Community-verified benchmark problem definitions and reference simulation outputs for Cahn-Hilliard
+  spinodal decomposition, Ostwald ripening, dendritic solidification, and grain growth.
+physics_method:
+- Phase-Field
+- Cahn-Hilliard
+- Allen-Cahn
+observables:
+- free-energy
+- phase-fraction
+- interface-velocity
+- microstructure-2d
+domain_tags:
+- phase-field
+- solidification
+- verification
+size:
+  display: 8 benchmark suites / 60+ solver submissions
+  records: 60
+  unit: submissions
+  disk_gb: null
+formats:
+- CSV
+- JSON
+- Other
+access: open-direct
+license: NIST-PD
+data_url: https://pages.nist.gov/pfhub/
+paper_url: https://doi.org/10.1016/j.commatsci.2016.09.022
+code_url: https://github.com/usnistgov/pfhub
+doi: 10.1016/j.commatsci.2016.09.022
+release_date: 2017-01
+authors_or_org: NIST / CHiMaD Phase-Field Community
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: nist
+  checks:
+  - schema-pass
+  - url-live
+  - paper-cross-checked
+  - license-checked
+  - format-checked

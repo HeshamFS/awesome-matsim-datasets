@@ -1,0 +1,50 @@
+id: mechanical-mnist
+name: Mechanical MNIST
+category: continuum-fem-mechanics
+scale: continuum
+modality: computational
+summary: Benchmark finite-element dataset of heterogeneous Neo-Hookean materials subjected to uniaxial,
+  equibiaxial, shear, and confined-compression loading with full-field displacements and strain energy.
+physics_method:
+- FEM-FEniCS
+- Hyperelasticity
+observables:
+- displacement-field
+- strain-energy
+- reaction-force
+- stiffness-map
+domain_tags:
+- fem
+- hyperelasticity
+- continuum-mechanics
+size:
+  display: 70,000 heterogeneous FEM samples
+  records: 70000
+  unit: samples
+  disk_gb: null
+formats:
+- CSV
+- PNG-TIFF
+access: open-direct
+license: MIT
+data_url: https://github.com/elejeune11/Mechanical-MNIST
+paper_url: https://doi.org/10.1016/j.eml.2020.100659
+code_url: https://github.com/elejeune11/Mechanical-MNIST
+doi: 10.1016/j.eml.2020.100659
+release_date: 2020-03
+authors_or_org: Lejeune Lab, Boston University (Emma Lejeune)
+caveats:
+- Raw archives are distributed via OpenBU links documented in the repository.
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - host-api-match
+  - paper-cross-checked
+  - license-checked
+  - format-checked

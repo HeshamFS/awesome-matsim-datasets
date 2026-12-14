@@ -1,0 +1,55 @@
+id: materials-project-api
+name: Materials Project API
+category: apis-platforms-standards
+scale: platform
+modality: platform
+summary: Programmatic REST and Python client (`mp-api`) for Materials Project covering 154k+ inorganic
+  crystals, electronic band structures, elastic tensors, piezoelectricity, surfaces, and battery intercalation
+  data.
+physics_method:
+- DFT-PBE
+- DFT-r2SCAN
+- VASP
+observables:
+- energy
+- band-gap
+- elastic-tensor
+- phonons
+- phase-diagram
+domain_tags:
+- api
+- inorganic-crystals
+- platform
+size:
+  display: 154,000+ inorganic materials (live database)
+  records: 154000
+  unit: materials
+  disk_gb: null
+formats:
+- Web-API
+- JSON
+- CIF
+access: open-registration
+license: CC-BY-4.0
+data_url: https://github.com/materialsproject/api
+paper_url: https://doi.org/10.1063/1.4812323
+code_url: https://github.com/materialsproject/api
+doi: 10.1063/1.4812323
+release_date: 2013-07
+authors_or_org: Materials Project, LBNL (Anubhav Jain et al.)
+caveats:
+- Requires a free Materials Project account and API key for programmatic queries.
+loader_snippet: "from mp_api.client import MPRester\nwith MPRester() as mpr:\n    docs = mpr.materials.summary.search(chemsys='Si',\
+  \ fields=['material_id', 'band_gap'])"
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - host-api-match
+  - paper-cross-checked
+  - license-checked
+  - format-checked

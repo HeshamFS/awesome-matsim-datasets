@@ -1,0 +1,57 @@
+# awesome-matsim-datasets
+
+> Continuously verified multiscale datasets for computational materials science and simulation.
+
+Total verified datasets: 22
+Repository: https://github.com/HeshamFS/awesome-matsim-datasets
+Explorer: https://heshamfs.github.io/awesome-matsim-datasets/
+Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim-datasets/main/catalog/datasets.json
+
+## Electronic Structure & DFT
+
+- [Alexandria DFT Database](https://alexandria.icams.rub.de/): Large-scale open DFT database of 3D, 2D, and 1D inorganic crystals calculated with PBE, PBEsol, and SCAN functionals, widely used for crystal stability screening and MLIP pretraining. [DFT-PBE, DFT-PBEsol, DFT-SCAN; JSON, Web-API; CC-BY-4.0; Tier 2]
+- [JARVIS-DFT](https://github.com/usnistgov/jarvis): NIST high-throughput DFT database of 3D and 2D inorganic materials with OptB88vdW and TBmBJ band gaps, elastic tensors, phonons, dielectric, and exfoliation properties. [DFT-OptB88vdW, DFT-TBmBJ, DFPT; JSON, POSCAR, Web-API; NIST-PD; Tier 2]
+- [Materials Cloud 3D Crystals Database (MC3D)](https://mc3d.materialscloud.org/): Curated AiiDA-managed database of relaxed 3D inorganic crystal structures computed with Quantum ESPRESSO using SSSP efficiency/precision pseudopotentials and full provenance graphs. [DFT-PBEsol, Quantum-ESPRESSO; CIF, JSON, Web-API; CC-BY-4.0; Tier 2]
+
+## MLIP Training Corpora & Atomistic Benchmarks
+
+- [MatPES (Materials Potential Energy Surface)](https://matpes.ai/): Foundational potential energy surface dataset sampled via D-optimality across diverse inorganic chemistries with consistent PBE and r2SCAN energies, forces, and stresses. [DFT-PBE, DFT-r2SCAN, VASP; JSON, EXTXYZ; BSD-3-Clause; Tier 2]
+- [MPtrj (Materials Project Trajectories)](https://figshare.com/articles/dataset/Materials_Project_Trjectory_MPtrj_Dataset/23713842): Complete DFT relaxation trajectories extracted from Materials Project (VASP PBE/PBE+U) with energies, forces, stresses, and magnetic moments; canonical training corpus for universal MLIPs. [DFT-PBE, DFT-PBE+U, VASP; JSON; CC-BY-4.0; Tier 2]
+- [OMat24 (Open Materials 2024)](https://huggingface.co/datasets/fairchem/OMAT24): Large-scale inorganic materials DFT dataset from Meta FAIR Chemistry containing rattled, AIMD, and relaxation structures across compositional and non-equilibrium space for training universal MLIPs. [DFT-PBE, DFT-PBE+U, AIMD, VASP; ASE-DB, LMDB; CC-BY-4.0; Tier 2]
+
+## Molecular Dynamics, Polymers & Soft Matter
+
+- [RadonPy Polymer Properties Dataset](https://github.com/RadonPy/RadonPy): All-atom classical molecular dynamics dataset of amorphous homopolymers calculated with LAMMPS/GAFF2 covering thermal conductivity, density, heat capacity, and refractive index. [MD-LAMMPS, GAFF2; CSV, LAMMPS; BSD-3-Clause; Tier 2]
+- [SPICE v2](https://zenodo.org/records/10975225): Quantum-mechanical reference dataset of drug-like small molecules, peptides, solvated systems, and ion pairs at omegaB97M-D3(BJ)/def2-TZVPPD for training biomolecular and soft-matter MLIPs. [DFT-wB97M-D3BJ; HDF5; CC0-1.0; Tier 2]
+
+## Microstructure, Phase-Field & Crystal Plasticity
+
+- [Mechanical MNIST Cahn-Hilliard](https://github.com/elejeune11/Mechanical-MNIST-Cahn-Hilliard): Coupled Cahn-Hilliard phase-separation microstructure trajectories paired with finite-element large-deformation mechanical responses for training microstructure-to-property surrogates. [Phase-Field, Cahn-Hilliard, FEM-FEniCS; CSV, NPY-NPZ, PNG-TIFF; MIT; Tier 2]
+- [NIST PFHub Phase-Field Benchmarks](https://pages.nist.gov/pfhub/): Community-verified benchmark problem definitions and reference simulation outputs for Cahn-Hilliard spinodal decomposition, Ostwald ripening, dendritic solidification, and grain growth. [Phase-Field, Cahn-Hilliard, Allen-Cahn; CSV, JSON, Other; NIST-PD; Tier 2]
+
+## Continuum Mechanics, FEM, Constitutive Models & Fracture
+
+- [FEM-bench](https://github.com/elejeune11/FEM-bench): Benchmark suite of heterogeneous continuum-mechanics finite-element problems designed for evaluating neural operators and surrogate models under out-of-distribution geometry and loading shifts. [FEM, Continuum-Mechanics; NPY-NPZ, CSV, Other; MIT; Tier 2]
+- [Mechanical MNIST](https://github.com/elejeune11/Mechanical-MNIST): Benchmark finite-element dataset of heterogeneous Neo-Hookean materials subjected to uniaxial, equibiaxial, shear, and confined-compression loading with full-field displacements and strain energy. [FEM-FEniCS, Hyperelasticity; CSV, PNG-TIFF; MIT; Tier 2]
+
+## Multiphysics, CFD, Heat/Mass Transfer & Process Simulation
+
+- [AirfRANS](https://github.com/Extrality/AirfRANS): High-Reynolds-number 2D incompressible RANS CFD simulations around NACA airfoils solved with OpenFOAM on unstructured meshes for testing mesh-based GNN and operator surrogates. [CFD-RANS, OpenFOAM; VTK-VTU; ODbL-1.0; Tier 2]
+- [PDEBench](https://github.com/pdebench/PDEBench): Standardized scientific ML benchmark covering 11 time-dependent and steady PDEs including compressible/incompressible Navier-Stokes, diffusion-reaction, Burgers, and Darcy flow. [Finite-Volume, Finite-Difference, CFD; HDF5; MIT; Tier 2]
+- [The Well](https://github.com/PolymathicAI/the_well): Large-scale standardized collection of 16 multiphysics PDE simulation datasets spanning Rayleigh-Benard convection, turbulent radiative layers, viscoelastic fluids, acoustic scattering, and MHD. [Spectral-DNS, Finite-Volume, Multiphysics-PDE; HDF5; CC-BY-4.0; Tier 2]
+
+## Experimental Validation & Characterization Benchmarks
+
+- [Crystallography Open Database (COD)](https://www.crystallography.net/cod/): Open-access experimental crystal structure archive of inorganic, metal-organic, organometallic, and organic compounds in standardized CIF format for validating simulated crystal structures. [XRD, Neutron-Diffraction; CIF, SQLite, Web-API; CC0-1.0; Tier 2]
+- [NIST TRC ThermoML Archive](https://trc.nist.gov/ThermoML.html): IUPAC-standardized XML archive of critically evaluated experimental thermophysical and thermochemical property measurements (densities, enthalpies, phase equilibria, transport) for force-field validation. [Calorimetry, Phase-Equilibria, Thermophysics; XML; NIST-PD; Tier 2]
+
+## Programmatic APIs, Federation Standards & Live Databases
+
+- [Materials Project API](https://github.com/materialsproject/api): Programmatic REST and Python client (`mp-api`) for Materials Project covering 154k+ inorganic crystals, electronic band structures, elastic tensors, piezoelectricity, surfaces, and battery intercalation data. [DFT-PBE, DFT-r2SCAN, VASP; Web-API, JSON, CIF; CC-BY-4.0; Tier 2]
+- [NOMAD Repository & Archive](https://about.nomad-lab.eu/): FAIRmat open repository and normalized schema archive hosting raw input/output files from 60+ atomistic and electronic-structure simulation codes (VASP, QE, FHI-aims, CP2K, LAMMPS) plus experimental ELN records. [DFT, MD, Electronic-Structure, FAIR-Archive; Web-API, JSON, HDF5, Other; CC-BY-4.0; Tier 2]
+- [OPTIMADE Federated Materials API](https://www.optimade.org/): Open REST API specification and live provider registry unifying queries across 20+ major materials databases (Materials Project, NOMAD, Materials Cloud, AFLOW, OQMD, COD, Alexandria, JARVIS). [Federated-API, DFT, Experimental; Web-API, JSON; MIT; Tier 2]
+
+## AI Agents, Scientific LLM & Multimodal Simulation Benchmarks
+
+- [ChemBench](https://huggingface.co/datasets/jablonkagroup/ChemBench): Automated evaluation benchmark of 2,700+ curated question-answer tasks across chemistry, materials science, spectroscopy, and computational modeling designed to evaluate LLMs and scientific agents. [LLM-Evaluation, Chemistry, Materials-Science; JSON, Parquet; MIT; Tier 2]
+- [Matbench Discovery](https://github.com/janosh/matbench-discovery): Standardized evaluation framework and WBM test benchmark assessing universal MLIPs on high-throughput crystal stability discovery, geometry relaxation, and phonon thermal conductivity. [MLIP-Benchmark, DFT-PBE, Phonons; JSON, CSV, EXTXYZ; MIT; Tier 2]

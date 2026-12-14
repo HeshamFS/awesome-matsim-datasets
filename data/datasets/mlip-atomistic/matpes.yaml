@@ -1,0 +1,48 @@
+id: matpes
+name: MatPES (Materials Potential Energy Surface)
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: Foundational potential energy surface dataset sampled via D-optimality across diverse inorganic
+  chemistries with consistent PBE and r2SCAN energies, forces, and stresses.
+physics_method:
+- DFT-PBE
+- DFT-r2SCAN
+- VASP
+observables:
+- energy
+- forces
+- stress
+domain_tags:
+- mlip
+- r2scan
+- potential-energy-surface
+size:
+  display: 434,712 PBE + 387,897 r2SCAN structures
+  records: 822609
+  unit: structures
+  disk_gb: null
+formats:
+- JSON
+- EXTXYZ
+access: open-direct
+license: BSD-3-Clause
+data_url: https://matpes.ai/
+paper_url: https://arxiv.org/abs/2503.04070
+code_url: https://github.com/materialsvirtuallab/matpes
+doi: null
+release_date: 2025-03
+authors_or_org: Materials Virtual Lab, UC San Diego (Aaron D. Kaplan et al.)
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - paper-cross-checked
+  - license-checked
+  - format-checked

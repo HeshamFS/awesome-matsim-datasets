@@ -1,0 +1,48 @@
+id: spice-v2
+name: SPICE v2
+category: md-polymers-soft-matter
+scale: atomistic
+modality: computational
+summary: Quantum-mechanical reference dataset of drug-like small molecules, peptides, solvated systems,
+  and ion pairs at omegaB97M-D3(BJ)/def2-TZVPPD for training biomolecular and soft-matter MLIPs.
+physics_method:
+- DFT-wB97M-D3BJ
+observables:
+- energy
+- forces
+- dipole
+- quadrupole
+- partial-charges
+domain_tags:
+- soft-matter
+- molecules
+- force-fields
+size:
+  display: 2.0M+ conformations
+  records: 2000000
+  unit: conformations
+  disk_gb: 41.0
+formats:
+- HDF5
+access: open-direct
+license: CC0-1.0
+data_url: https://zenodo.org/records/10975225
+paper_url: https://doi.org/10.1038/s41597-022-01882-6
+code_url: https://github.com/openmm/spice-dataset
+doi: 10.1038/s41597-022-01882-6
+release_date: 2024-04
+authors_or_org: OpenMM / Stanford (Peter Eastman et al.)
+caveats: []
+loader_snippet: "import h5py\nwith h5py.File('SPICE-2.0.1.hdf5', 'r') as f:\n    print('Groups:', len(f))"
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: zenodo
+  checks:
+  - schema-pass
+  - url-live
+  - host-api-match
+  - paper-cross-checked
+  - license-checked
+  - format-checked

@@ -1,0 +1,57 @@
+id: jarvis-dft
+name: JARVIS-DFT
+category: electronic-dft
+scale: electronic
+modality: computational
+summary: NIST high-throughput DFT database of 3D and 2D inorganic materials with OptB88vdW and TBmBJ band
+  gaps, elastic tensors, phonons, dielectric, and exfoliation properties.
+physics_method:
+- DFT-OptB88vdW
+- DFT-TBmBJ
+- DFPT
+observables:
+- energy
+- band-gap
+- elastic-tensor
+- phonons
+- dielectric
+- exfoliation-energy
+domain_tags:
+- crystals
+- 2d-materials
+- electronic-properties
+size:
+  display: 75,993 3D + 1,103 2D materials
+  records: 77096
+  unit: materials
+  disk_gb: null
+formats:
+- JSON
+- POSCAR
+- Web-API
+access: open-direct
+license: NIST-PD
+data_url: https://github.com/usnistgov/jarvis
+paper_url: https://doi.org/10.1038/s41524-020-00440-1
+code_url: https://github.com/usnistgov/jarvis
+doi: 10.1038/s41524-020-00440-1
+release_date: 2020-11
+authors_or_org: NIST (Kamal Choudhary et al.)
+caveats: []
+loader_snippet: 'from jarvis.db.figshare import data
+
+  dft_3d = data(''dft_3d'')
+
+  print(len(dft_3d), dft_3d[0][''formula''])'
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - host-api-match
+  - paper-cross-checked
+  - license-checked
+  - format-checked

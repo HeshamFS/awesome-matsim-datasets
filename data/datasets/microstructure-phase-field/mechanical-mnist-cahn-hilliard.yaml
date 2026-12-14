@@ -1,0 +1,52 @@
+id: mechanical-mnist-cahn-hilliard
+name: Mechanical MNIST Cahn-Hilliard
+category: microstructure-phase-field
+scale: mesoscale
+modality: computational
+summary: Coupled Cahn-Hilliard phase-separation microstructure trajectories paired with finite-element
+  large-deformation mechanical responses for training microstructure-to-property surrogates.
+physics_method:
+- Phase-Field
+- Cahn-Hilliard
+- FEM-FEniCS
+observables:
+- microstructure-2d
+- strain-energy
+- displacement-field
+- reaction-force
+domain_tags:
+- phase-field
+- microstructure
+- surrogate-modeling
+size:
+  display: 104,813 phase-field microstructures
+  records: 104813
+  unit: microstructures
+  disk_gb: null
+formats:
+- CSV
+- NPY-NPZ
+- PNG-TIFF
+access: open-direct
+license: MIT
+data_url: https://github.com/elejeune11/Mechanical-MNIST-Cahn-Hilliard
+paper_url: https://doi.org/10.1016/j.commatsci.2021.110668
+code_url: https://github.com/elejeune11/Mechanical-MNIST-Cahn-Hilliard
+doi: 10.1016/j.commatsci.2021.110668
+release_date: 2021-07
+authors_or_org: Lejeune Lab, Boston University (Emma Lejeune et al.)
+caveats:
+- Bulk data archives are hosted on OpenBU and linked from the repository README.
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - host-api-match
+  - paper-cross-checked
+  - license-checked
+  - format-checked

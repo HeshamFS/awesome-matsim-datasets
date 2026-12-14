@@ -1,0 +1,49 @@
+name: Suggest a Dataset
+description: Propose a materials simulation dataset for verification and inclusion in awesome-matsim-datasets.
+title: "[Dataset]: "
+labels: ["dataset-submission"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Dataset Name
+      placeholder: "e.g. OMat24 (Open Materials 2024)"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Simulation Category
+      options:
+        - electronic-dft
+        - mlip-atomistic
+        - md-polymers-soft-matter
+        - microstructure-phase-field
+        - continuum-fem-mechanics
+        - multiphysics-cfd-process
+        - experimental-validation
+        - apis-platforms-standards
+        - agents-llm-benchmarks
+    validations:
+      required: true
+  - type: input
+    id: data_url
+    attributes:
+      label: Primary Data URL (HTTPS)
+      placeholder: "https://zenodo.org/records/... or https://huggingface.co/datasets/..."
+    validations:
+      required: true
+  - type: input
+    id: paper_url
+    attributes:
+      label: Paper / DOI / arXiv URL
+      placeholder: "https://doi.org/10.... or https://arxiv.org/abs/..."
+    validations:
+      required: false
+  - type: textarea
+    id: metadata
+    attributes:
+      label: Method, Size, Formats, License & Caveats
+      description: Briefly list physics method, approximate size, file formats, license, and any caveats (login, NC license, MLIP-relaxed, etc.).
+    validations:
+      required: true

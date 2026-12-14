@@ -1,0 +1,1344 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "https://github.com/HeshamFS/awesome-matsim-datasets",
+  "count": 22,
+  "categories": [
+    {
+      "id": "electronic-dft",
+      "title": "Electronic Structure & DFT",
+      "description": "Bulk crystals, surfaces, defects, 2D materials, phonons, band structures, and catalysis computed from first principles."
+    },
+    {
+      "id": "mlip-atomistic",
+      "title": "MLIP Training Corpora & Atomistic Benchmarks",
+      "description": "Energy, force, and virial stress datasets and benchmarks for training and testing machine-learning interatomic potentials."
+    },
+    {
+      "id": "md-polymers-soft-matter",
+      "title": "Molecular Dynamics, Polymers & Soft Matter",
+      "description": "Atomistic and coarse-grained trajectories, transport and thermal properties, polymers, electrolytes, and force-field benchmarks."
+    },
+    {
+      "id": "microstructure-phase-field",
+      "title": "Microstructure, Phase-Field & Crystal Plasticity",
+      "description": "Grain growth, solidification, spinodal decomposition, phase-field benchmarks, EBSD, and 3D microstructure volumes."
+    },
+    {
+      "id": "continuum-fem-mechanics",
+      "title": "Continuum Mechanics, FEM, Constitutive Models & Fracture",
+      "description": "Stress-strain histories, elastoplasticity, hyperelasticity, RVE homogenization, fracture, and composite mechanics."
+    },
+    {
+      "id": "multiphysics-cfd-process",
+      "title": "Multiphysics, CFD, Heat/Mass Transfer & Process Simulation",
+      "description": "PDE surrogate benchmarks, coupled thermal-fluid simulations, and manufacturing process datasets."
+    },
+    {
+      "id": "experimental-validation",
+      "title": "Experimental Validation & Characterization Benchmarks",
+      "description": "Diffraction, microscopy, spectroscopy, thermochemistry, and mechanical testing benchmarks for validating simulations."
+    },
+    {
+      "id": "apis-platforms-standards",
+      "title": "Programmatic APIs, Federation Standards & Live Databases",
+      "description": "Query APIs, federated standards (OPTIMADE), and continuously updated simulation platforms."
+    },
+    {
+      "id": "agents-llm-benchmarks",
+      "title": "AI Agents, Scientific LLM & Multimodal Simulation Benchmarks",
+      "description": "Evaluations and datasets for scientific reasoning, tool use, and simulation workflows."
+    }
+  ],
+  "datasets": [
+    {
+      "id": "chembench",
+      "name": "ChemBench",
+      "category": "agents-llm-benchmarks",
+      "scale": "multiscale",
+      "modality": "benchmark",
+      "summary": "Automated evaluation benchmark of 2,700+ curated question-answer tasks across chemistry, materials science, spectroscopy, and computational modeling designed to evaluate LLMs and scientific agents.",
+      "physics_method": [
+        "LLM-Evaluation",
+        "Chemistry",
+        "Materials-Science"
+      ],
+      "observables": [
+        "reasoning-accuracy",
+        "calibration",
+        "domain-qa"
+      ],
+      "domain_tags": [
+        "llm-benchmark",
+        "scientific-agents",
+        "evaluation"
+      ],
+      "size": {
+        "display": "2,788 curated QA tasks",
+        "records": 2788,
+        "unit": "tasks",
+        "disk_gb": null
+      },
+      "formats": [
+        "JSON",
+        "Parquet"
+      ],
+      "access": "open-direct",
+      "license": "MIT",
+      "data_url": "https://huggingface.co/datasets/jablonkagroup/ChemBench",
+      "paper_url": "https://arxiv.org/abs/2404.01475",
+      "code_url": "https://github.com/lamalab-org/chembench",
+      "doi": null,
+      "release_date": "2024-04",
+      "authors_or_org": "LamaLab, University of Jena (Adrian Mirza, Kevin Maik Jablonka et al.)",
+      "caveats": [],
+      "loader_snippet": null,
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "huggingface",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "host-api-match",
+          "paper-cross-checked",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    },
+    {
+      "id": "matbench-discovery",
+      "name": "Matbench Discovery",
+      "category": "agents-llm-benchmarks",
+      "scale": "atomistic",
+      "modality": "benchmark",
+      "summary": "Standardized evaluation framework and WBM test benchmark assessing universal MLIPs on high-throughput crystal stability discovery, geometry relaxation, and phonon thermal conductivity.",
+      "physics_method": [
+        "MLIP-Benchmark",
+        "DFT-PBE",
+        "Phonons"
+      ],
+      "observables": [
+        "energy-above-hull",
+        "forces",
+        "thermal-conductivity",
+        "crystal-structure"
+      ],
+      "domain_tags": [
+        "benchmark",
+        "mlip",
+        "leaderboard"
+      ],
+      "size": {
+        "display": "256,963 WBM test structures + phonon suite",
+        "records": 256963,
+        "unit": "structures",
+        "disk_gb": null
+      },
+      "formats": [
+        "JSON",
+        "CSV",
+        "EXTXYZ"
+      ],
+      "access": "open-direct",
+      "license": "MIT",
+      "data_url": "https://github.com/janosh/matbench-discovery",
+      "paper_url": "https://doi.org/10.1038/s42256-025-01055-1",
+      "code_url": "https://github.com/janosh/matbench-discovery",
+      "doi": "10.1038/s42256-025-01055-1",
+      "release_date": "2023-08",
+      "authors_or_org": "Janosh Riebesell et al. (Cambridge / LBNL)",
+      "caveats": [],
+      "loader_snippet": null,
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "github",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "host-api-match",
+          "paper-cross-checked",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    },
+    {
+      "id": "materials-project-api",
+      "name": "Materials Project API",
+      "category": "apis-platforms-standards",
+      "scale": "platform",
+      "modality": "platform",
+      "summary": "Programmatic REST and Python client (`mp-api`) for Materials Project covering 154k+ inorganic crystals, electronic band structures, elastic tensors, piezoelectricity, surfaces, and battery intercalation data.",
+      "physics_method": [
+        "DFT-PBE",
+        "DFT-r2SCAN",
+        "VASP"
+      ],
+      "observables": [
+        "energy",
+        "band-gap",
+        "elastic-tensor",
+        "phonons",
+        "phase-diagram"
+      ],
+      "domain_tags": [
+        "api",
+        "inorganic-crystals",
+        "platform"
+      ],
+      "size": {
+        "display": "154,000+ inorganic materials (live database)",
+        "records": 154000,
+        "unit": "materials",
+        "disk_gb": null
+      },
+      "formats": [
+        "Web-API",
+        "JSON",
+        "CIF"
+      ],
+      "access": "open-registration",
+      "license": "CC-BY-4.0",
+      "data_url": "https://github.com/materialsproject/api",
+      "paper_url": "https://doi.org/10.1063/1.4812323",
+      "code_url": "https://github.com/materialsproject/api",
+      "doi": "10.1063/1.4812323",
+      "release_date": "2013-07",
+      "authors_or_org": "Materials Project, LBNL (Anubhav Jain et al.)",
+      "caveats": [
+        "Requires a free Materials Project account and API key for programmatic queries."
+      ],
+      "loader_snippet": "from mp_api.client import MPRester\nwith MPRester() as mpr:\n    docs = mpr.materials.summary.search(chemsys='Si', fields=['material_id', 'band_gap'])",
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "github",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "host-api-match",
+          "paper-cross-checked",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    },
+    {
+      "id": "nomad",
+      "name": "NOMAD Repository & Archive",
+      "category": "apis-platforms-standards",
+      "scale": "platform",
+      "modality": "platform",
+      "summary": "FAIRmat open repository and normalized schema archive hosting raw input/output files from 60+ atomistic and electronic-structure simulation codes (VASP, QE, FHI-aims, CP2K, LAMMPS) plus experimental ELN records.",
+      "physics_method": [
+        "DFT",
+        "MD",
+        "Electronic-Structure",
+        "FAIR-Archive"
+      ],
+      "observables": [
+        "energy",
+        "forces",
+        "band-structure",
+        "dos",
+        "trajectories"
+      ],
+      "domain_tags": [
+        "nomad",
+        "fair-data",
+        "raw-dft-outputs"
+      ],
+      "size": {
+        "display": "19M+ parsed entries (live archive)",
+        "records": 19000000,
+        "unit": "entries",
+        "disk_gb": null
+      },
+      "formats": [
+        "Web-API",
+        "JSON",
+        "HDF5",
+        "Other"
+      ],
+      "access": "open-direct",
+      "license": "CC-BY-4.0",
+      "data_url": "https://about.nomad-lab.eu/",
+      "paper_url": "https://doi.org/10.21105/joss.05388",
+      "code_url": "https://github.com/nomad-coe/nomad",
+      "doi": "10.21105/joss.05388",
+      "release_date": "2014-01",
+      "authors_or_org": "FAIRmat / Humboldt-Universitat zu Berlin (Markus Scheidgen et al.)",
+      "caveats": [],
+      "loader_snippet": null,
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "nomad",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "paper-cross-checked",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    },
+    {
+      "id": "optimade",
+      "name": "OPTIMADE Federated Materials API",
+      "category": "apis-platforms-standards",
+      "scale": "platform",
+      "modality": "platform",
+      "summary": "Open REST API specification and live provider registry unifying queries across 20+ major materials databases (Materials Project, NOMAD, Materials Cloud, AFLOW, OQMD, COD, Alexandria, JARVIS).",
+      "physics_method": [
+        "Federated-API",
+        "DFT",
+        "Experimental"
+      ],
+      "observables": [
+        "crystal-structure",
+        "composition",
+        "lattice-parameters"
+      ],
+      "domain_tags": [
+        "optimade",
+        "fair-data",
+        "interoperability"
+      ],
+      "size": {
+        "display": "20+ federated providers / 10M+ structures",
+        "records": 10000000,
+        "unit": "structures",
+        "disk_gb": null
+      },
+      "formats": [
+        "Web-API",
+        "JSON"
+      ],
+      "access": "open-direct",
+      "license": "MIT",
+      "data_url": "https://www.optimade.org/",
+      "paper_url": "https://doi.org/10.1038/s41597-021-00974-z",
+      "code_url": "https://github.com/Materials-Consortia/OPTIMADE",
+      "doi": "10.1038/s41597-021-00974-z",
+      "release_date": "2021-08",
+      "authors_or_org": "Materials Consortia / OPTIMADE",
+      "caveats": [
+        "Individual upstream providers apply their own data licenses and rate limits."
+      ],
+      "loader_snippet": null,
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "institutional",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "paper-cross-checked",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    },
+    {
+      "id": "fem-bench",
+      "name": "FEM-bench",
+      "category": "continuum-fem-mechanics",
+      "scale": "continuum",
+      "modality": "benchmark",
+      "summary": "Benchmark suite of heterogeneous continuum-mechanics finite-element problems designed for evaluating neural operators and surrogate models under out-of-distribution geometry and loading shifts.",
+      "physics_method": [
+        "FEM",
+        "Continuum-Mechanics"
+      ],
+      "observables": [
+        "displacement-field",
+        "stress-field",
+        "strain-energy"
+      ],
+      "domain_tags": [
+        "fem",
+        "neural-operators",
+        "benchmark"
+      ],
+      "size": {
+        "display": "Multiple heterogeneous FEM suites (see repo)",
+        "records": null,
+        "unit": "simulations",
+        "disk_gb": null
+      },
+      "formats": [
+        "NPY-NPZ",
+        "CSV",
+        "Other"
+      ],
+      "access": "open-direct",
+      "license": "MIT",
+      "data_url": "https://github.com/elejeune11/FEM-bench",
+      "paper_url": null,
+      "code_url": "https://github.com/elejeune11/FEM-bench",
+      "doi": null,
+      "release_date": "2024-06",
+      "authors_or_org": "Lejeune Lab, Boston University",
+      "caveats": [
+        "Check repository releases for exact dataset archive sizes per sub-benchmark."
+      ],
+      "loader_snippet": null,
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "github",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "host-api-match",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    },
+    {
+      "id": "mechanical-mnist",
+      "name": "Mechanical MNIST",
+      "category": "continuum-fem-mechanics",
+      "scale": "continuum",
+      "modality": "computational",
+      "summary": "Benchmark finite-element dataset of heterogeneous Neo-Hookean materials subjected to uniaxial, equibiaxial, shear, and confined-compression loading with full-field displacements and strain energy.",
+      "physics_method": [
+        "FEM-FEniCS",
+        "Hyperelasticity"
+      ],
+      "observables": [
+        "displacement-field",
+        "strain-energy",
+        "reaction-force",
+        "stiffness-map"
+      ],
+      "domain_tags": [
+        "fem",
+        "hyperelasticity",
+        "continuum-mechanics"
+      ],
+      "size": {
+        "display": "70,000 heterogeneous FEM samples",
+        "records": 70000,
+        "unit": "samples",
+        "disk_gb": null
+      },
+      "formats": [
+        "CSV",
+        "PNG-TIFF"
+      ],
+      "access": "open-direct",
+      "license": "MIT",
+      "data_url": "https://github.com/elejeune11/Mechanical-MNIST",
+      "paper_url": "https://doi.org/10.1016/j.eml.2020.100659",
+      "code_url": "https://github.com/elejeune11/Mechanical-MNIST",
+      "doi": "10.1016/j.eml.2020.100659",
+      "release_date": "2020-03",
+      "authors_or_org": "Lejeune Lab, Boston University (Emma Lejeune)",
+      "caveats": [
+        "Raw archives are distributed via OpenBU links documented in the repository."
+      ],
+      "loader_snippet": null,
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "github",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "host-api-match",
+          "paper-cross-checked",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    },
+    {
+      "id": "alexandria-dft",
+      "name": "Alexandria DFT Database",
+      "category": "electronic-dft",
+      "scale": "electronic",
+      "modality": "computational",
+      "summary": "Large-scale open DFT database of 3D, 2D, and 1D inorganic crystals calculated with PBE, PBEsol, and SCAN functionals, widely used for crystal stability screening and MLIP pretraining.",
+      "physics_method": [
+        "DFT-PBE",
+        "DFT-PBEsol",
+        "DFT-SCAN"
+      ],
+      "observables": [
+        "energy",
+        "forces",
+        "stress",
+        "band-gap",
+        "magnetization"
+      ],
+      "domain_tags": [
+        "crystals",
+        "2d-materials",
+        "stability"
+      ],
+      "size": {
+        "display": "5M+ relaxed crystals (PBE / PBEsol / SCAN)",
+        "records": 5000000,
+        "unit": "crystals",
+        "disk_gb": null
+      },
+      "formats": [
+        "JSON",
+        "Web-API"
+      ],
+      "access": "open-direct",
+      "license": "CC-BY-4.0",
+      "data_url": "https://alexandria.icams.rub.de/",
+      "paper_url": "https://doi.org/10.1002/adma.202210788",
+      "code_url": null,
+      "doi": "10.1002/adma.202210788",
+      "release_date": "2023-03",
+      "authors_or_org": "ICAMS, Ruhr-University Bochum (Jonathan Schmidt et al.)",
+      "caveats": [
+        "Full relaxation trajectories are distributed as sAlex rather than in the static summary files."
+      ],
+      "loader_snippet": null,
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "institutional",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "paper-cross-checked",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    },
+    {
+      "id": "jarvis-dft",
+      "name": "JARVIS-DFT",
+      "category": "electronic-dft",
+      "scale": "electronic",
+      "modality": "computational",
+      "summary": "NIST high-throughput DFT database of 3D and 2D inorganic materials with OptB88vdW and TBmBJ band gaps, elastic tensors, phonons, dielectric, and exfoliation properties.",
+      "physics_method": [
+        "DFT-OptB88vdW",
+        "DFT-TBmBJ",
+        "DFPT"
+      ],
+      "observables": [
+        "energy",
+        "band-gap",
+        "elastic-tensor",
+        "phonons",
+        "dielectric",
+        "exfoliation-energy"
+      ],
+      "domain_tags": [
+        "crystals",
+        "2d-materials",
+        "electronic-properties"
+      ],
+      "size": {
+        "display": "75,993 3D + 1,103 2D materials",
+        "records": 77096,
+        "unit": "materials",
+        "disk_gb": null
+      },
+      "formats": [
+        "JSON",
+        "POSCAR",
+        "Web-API"
+      ],
+      "access": "open-direct",
+      "license": "NIST-PD",
+      "data_url": "https://github.com/usnistgov/jarvis",
+      "paper_url": "https://doi.org/10.1038/s41524-020-00440-1",
+      "code_url": "https://github.com/usnistgov/jarvis",
+      "doi": "10.1038/s41524-020-00440-1",
+      "release_date": "2020-11",
+      "authors_or_org": "NIST (Kamal Choudhary et al.)",
+      "caveats": [],
+      "loader_snippet": "from jarvis.db.figshare import data\ndft_3d = data('dft_3d')\nprint(len(dft_3d), dft_3d[0]['formula'])",
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "github",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "host-api-match",
+          "paper-cross-checked",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    },
+    {
+      "id": "mc3d",
+      "name": "Materials Cloud 3D Crystals Database (MC3D)",
+      "category": "electronic-dft",
+      "scale": "electronic",
+      "modality": "computational",
+      "summary": "Curated AiiDA-managed database of relaxed 3D inorganic crystal structures computed with Quantum ESPRESSO using SSSP efficiency/precision pseudopotentials and full provenance graphs.",
+      "physics_method": [
+        "DFT-PBEsol",
+        "Quantum-ESPRESSO"
+      ],
+      "observables": [
+        "energy",
+        "forces",
+        "stress",
+        "crystal-structure"
+      ],
+      "domain_tags": [
+        "crystals",
+        "provenance",
+        "aiida"
+      ],
+      "size": {
+        "display": "35,000+ unique 3D crystals",
+        "records": 35000,
+        "unit": "crystals",
+        "disk_gb": null
+      },
+      "formats": [
+        "CIF",
+        "JSON",
+        "Web-API"
+      ],
+      "access": "open-direct",
+      "license": "CC-BY-4.0",
+      "data_url": "https://mc3d.materialscloud.org/",
+      "paper_url": "https://doi.org/10.1038/s41597-020-00637-5",
+      "code_url": null,
+      "doi": "10.1038/s41597-020-00637-5",
+      "release_date": "2020-09",
+      "authors_or_org": "MARVEL / EPFL Materials Cloud",
+      "caveats": [],
+      "loader_snippet": null,
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "materials-cloud",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "paper-cross-checked",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    },
+    {
+      "id": "cod",
+      "name": "Crystallography Open Database (COD)",
+      "category": "experimental-validation",
+      "scale": "experimental",
+      "modality": "experimental",
+      "summary": "Open-access experimental crystal structure archive of inorganic, metal-organic, organometallic, and organic compounds in standardized CIF format for validating simulated crystal structures.",
+      "physics_method": [
+        "XRD",
+        "Neutron-Diffraction"
+      ],
+      "observables": [
+        "crystal-structure",
+        "lattice-parameters",
+        "space-group"
+      ],
+      "domain_tags": [
+        "crystallography",
+        "experimental",
+        "cif"
+      ],
+      "size": {
+        "display": "520,000+ experimental CIF structures",
+        "records": 520000,
+        "unit": "structures",
+        "disk_gb": null
+      },
+      "formats": [
+        "CIF",
+        "SQLite",
+        "Web-API"
+      ],
+      "access": "open-direct",
+      "license": "CC0-1.0",
+      "data_url": "https://www.crystallography.net/cod/",
+      "paper_url": "https://doi.org/10.1093/nar/gkr900",
+      "code_url": null,
+      "doi": "10.1093/nar/gkr900",
+      "release_date": "2003-01",
+      "authors_or_org": "COD Advisory Board (Saulius Grazulis et al.)",
+      "caveats": [
+        "Excludes biopolymers; structures can contain partial occupancies or disorder requiring preprocessing for DFT."
+      ],
+      "loader_snippet": null,
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "institutional",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "paper-cross-checked",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    },
+    {
+      "id": "nist-thermoml",
+      "name": "NIST TRC ThermoML Archive",
+      "category": "experimental-validation",
+      "scale": "experimental",
+      "modality": "experimental",
+      "summary": "IUPAC-standardized XML archive of critically evaluated experimental thermophysical and thermochemical property measurements (densities, enthalpies, phase equilibria, transport) for force-field validation.",
+      "physics_method": [
+        "Calorimetry",
+        "Phase-Equilibria",
+        "Thermophysics"
+      ],
+      "observables": [
+        "density",
+        "enthalpy",
+        "heat-capacity",
+        "viscosity",
+        "phase-equilibria"
+      ],
+      "domain_tags": [
+        "thermodynamics",
+        "experimental",
+        "force-field-validation"
+      ],
+      "size": {
+        "display": "Journal-wide curated archive (100k+ XML files)",
+        "records": 100000,
+        "unit": "xml-files",
+        "disk_gb": null
+      },
+      "formats": [
+        "XML"
+      ],
+      "access": "open-direct",
+      "license": "NIST-PD",
+      "data_url": "https://trc.nist.gov/ThermoML.html",
+      "paper_url": "https://doi.org/10.1021/ci050469j",
+      "code_url": null,
+      "doi": "10.1021/ci050469j",
+      "release_date": "2006-05",
+      "authors_or_org": "NIST Thermodynamics Research Center (Michael Frenkel et al.)",
+      "caveats": [],
+      "loader_snippet": null,
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "nist",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "paper-cross-checked",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    },
+    {
+      "id": "radonpy-polymer",
+      "name": "RadonPy Polymer Properties Dataset",
+      "category": "md-polymers-soft-matter",
+      "scale": "atomistic",
+      "modality": "computational",
+      "summary": "All-atom classical molecular dynamics dataset of amorphous homopolymers calculated with LAMMPS/GAFF2 covering thermal conductivity, density, heat capacity, and refractive index.",
+      "physics_method": [
+        "MD-LAMMPS",
+        "GAFF2"
+      ],
+      "observables": [
+        "thermal-conductivity",
+        "density",
+        "heat-capacity",
+        "refractive-index"
+      ],
+      "domain_tags": [
+        "polymers",
+        "soft-matter",
+        "transport-properties"
+      ],
+      "size": {
+        "display": "1,077 amorphous homopolymers",
+        "records": 1077,
+        "unit": "polymers",
+        "disk_gb": null
+      },
+      "formats": [
+        "CSV",
+        "LAMMPS"
+      ],
+      "access": "open-direct",
+      "license": "BSD-3-Clause",
+      "data_url": "https://github.com/RadonPy/RadonPy",
+      "paper_url": "https://doi.org/10.1038/s41524-022-00906-4",
+      "code_url": "https://github.com/RadonPy/RadonPy",
+      "doi": "10.1038/s41524-022-00906-4",
+      "release_date": "2022-11",
+      "authors_or_org": "ISM / RadonPy Consortium (Yoshihiro Hayashi et al.)",
+      "caveats": [],
+      "loader_snippet": null,
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "github",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "host-api-match",
+          "paper-cross-checked",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    },
+    {
+      "id": "spice-v2",
+      "name": "SPICE v2",
+      "category": "md-polymers-soft-matter",
+      "scale": "atomistic",
+      "modality": "computational",
+      "summary": "Quantum-mechanical reference dataset of drug-like small molecules, peptides, solvated systems, and ion pairs at omegaB97M-D3(BJ)/def2-TZVPPD for training biomolecular and soft-matter MLIPs.",
+      "physics_method": [
+        "DFT-wB97M-D3BJ"
+      ],
+      "observables": [
+        "energy",
+        "forces",
+        "dipole",
+        "quadrupole",
+        "partial-charges"
+      ],
+      "domain_tags": [
+        "soft-matter",
+        "molecules",
+        "force-fields"
+      ],
+      "size": {
+        "display": "2.0M+ conformations",
+        "records": 2000000,
+        "unit": "conformations",
+        "disk_gb": 41.0
+      },
+      "formats": [
+        "HDF5"
+      ],
+      "access": "open-direct",
+      "license": "CC0-1.0",
+      "data_url": "https://zenodo.org/records/10975225",
+      "paper_url": "https://doi.org/10.1038/s41597-022-01882-6",
+      "code_url": "https://github.com/openmm/spice-dataset",
+      "doi": "10.1038/s41597-022-01882-6",
+      "release_date": "2024-04",
+      "authors_or_org": "OpenMM / Stanford (Peter Eastman et al.)",
+      "caveats": [],
+      "loader_snippet": "import h5py\nwith h5py.File('SPICE-2.0.1.hdf5', 'r') as f:\n    print('Groups:', len(f))",
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "zenodo",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "host-api-match",
+          "paper-cross-checked",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    },
+    {
+      "id": "mechanical-mnist-cahn-hilliard",
+      "name": "Mechanical MNIST Cahn-Hilliard",
+      "category": "microstructure-phase-field",
+      "scale": "mesoscale",
+      "modality": "computational",
+      "summary": "Coupled Cahn-Hilliard phase-separation microstructure trajectories paired with finite-element large-deformation mechanical responses for training microstructure-to-property surrogates.",
+      "physics_method": [
+        "Phase-Field",
+        "Cahn-Hilliard",
+        "FEM-FEniCS"
+      ],
+      "observables": [
+        "microstructure-2d",
+        "strain-energy",
+        "displacement-field",
+        "reaction-force"
+      ],
+      "domain_tags": [
+        "phase-field",
+        "microstructure",
+        "surrogate-modeling"
+      ],
+      "size": {
+        "display": "104,813 phase-field microstructures",
+        "records": 104813,
+        "unit": "microstructures",
+        "disk_gb": null
+      },
+      "formats": [
+        "CSV",
+        "NPY-NPZ",
+        "PNG-TIFF"
+      ],
+      "access": "open-direct",
+      "license": "MIT",
+      "data_url": "https://github.com/elejeune11/Mechanical-MNIST-Cahn-Hilliard",
+      "paper_url": "https://doi.org/10.1016/j.commatsci.2021.110668",
+      "code_url": "https://github.com/elejeune11/Mechanical-MNIST-Cahn-Hilliard",
+      "doi": "10.1016/j.commatsci.2021.110668",
+      "release_date": "2021-07",
+      "authors_or_org": "Lejeune Lab, Boston University (Emma Lejeune et al.)",
+      "caveats": [
+        "Bulk data archives are hosted on OpenBU and linked from the repository README."
+      ],
+      "loader_snippet": null,
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "github",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "host-api-match",
+          "paper-cross-checked",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    },
+    {
+      "id": "nist-pfhub",
+      "name": "NIST PFHub Phase-Field Benchmarks",
+      "category": "microstructure-phase-field",
+      "scale": "mesoscale",
+      "modality": "benchmark",
+      "summary": "Community-verified benchmark problem definitions and reference simulation outputs for Cahn-Hilliard spinodal decomposition, Ostwald ripening, dendritic solidification, and grain growth.",
+      "physics_method": [
+        "Phase-Field",
+        "Cahn-Hilliard",
+        "Allen-Cahn"
+      ],
+      "observables": [
+        "free-energy",
+        "phase-fraction",
+        "interface-velocity",
+        "microstructure-2d"
+      ],
+      "domain_tags": [
+        "phase-field",
+        "solidification",
+        "verification"
+      ],
+      "size": {
+        "display": "8 benchmark suites / 60+ solver submissions",
+        "records": 60,
+        "unit": "submissions",
+        "disk_gb": null
+      },
+      "formats": [
+        "CSV",
+        "JSON",
+        "Other"
+      ],
+      "access": "open-direct",
+      "license": "NIST-PD",
+      "data_url": "https://pages.nist.gov/pfhub/",
+      "paper_url": "https://doi.org/10.1016/j.commatsci.2016.09.022",
+      "code_url": "https://github.com/usnistgov/pfhub",
+      "doi": "10.1016/j.commatsci.2016.09.022",
+      "release_date": "2017-01",
+      "authors_or_org": "NIST / CHiMaD Phase-Field Community",
+      "caveats": [],
+      "loader_snippet": null,
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "nist",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "paper-cross-checked",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    },
+    {
+      "id": "matpes",
+      "name": "MatPES (Materials Potential Energy Surface)",
+      "category": "mlip-atomistic",
+      "scale": "atomistic",
+      "modality": "computational",
+      "summary": "Foundational potential energy surface dataset sampled via D-optimality across diverse inorganic chemistries with consistent PBE and r2SCAN energies, forces, and stresses.",
+      "physics_method": [
+        "DFT-PBE",
+        "DFT-r2SCAN",
+        "VASP"
+      ],
+      "observables": [
+        "energy",
+        "forces",
+        "stress"
+      ],
+      "domain_tags": [
+        "mlip",
+        "r2scan",
+        "potential-energy-surface"
+      ],
+      "size": {
+        "display": "434,712 PBE + 387,897 r2SCAN structures",
+        "records": 822609,
+        "unit": "structures",
+        "disk_gb": null
+      },
+      "formats": [
+        "JSON",
+        "EXTXYZ"
+      ],
+      "access": "open-direct",
+      "license": "BSD-3-Clause",
+      "data_url": "https://matpes.ai/",
+      "paper_url": "https://arxiv.org/abs/2503.04070",
+      "code_url": "https://github.com/materialsvirtuallab/matpes",
+      "doi": null,
+      "release_date": "2025-03",
+      "authors_or_org": "Materials Virtual Lab, UC San Diego (Aaron D. Kaplan et al.)",
+      "caveats": [],
+      "loader_snippet": null,
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "institutional",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "paper-cross-checked",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    },
+    {
+      "id": "mptrj",
+      "name": "MPtrj (Materials Project Trajectories)",
+      "category": "mlip-atomistic",
+      "scale": "atomistic",
+      "modality": "computational",
+      "summary": "Complete DFT relaxation trajectories extracted from Materials Project (VASP PBE/PBE+U) with energies, forces, stresses, and magnetic moments; canonical training corpus for universal MLIPs.",
+      "physics_method": [
+        "DFT-PBE",
+        "DFT-PBE+U",
+        "VASP"
+      ],
+      "observables": [
+        "energy",
+        "forces",
+        "stress",
+        "magnetic-moments"
+      ],
+      "domain_tags": [
+        "mlip",
+        "universal-potentials",
+        "inorganic-crystals"
+      ],
+      "size": {
+        "display": "1.58M frames / 145,923 crystals",
+        "records": 1580395,
+        "unit": "frames",
+        "disk_gb": 11.4
+      },
+      "formats": [
+        "JSON"
+      ],
+      "access": "open-direct",
+      "license": "CC-BY-4.0",
+      "data_url": "https://figshare.com/articles/dataset/Materials_Project_Trjectory_MPtrj_Dataset/23713842",
+      "paper_url": "https://doi.org/10.1038/s42256-023-00716-3",
+      "code_url": "https://github.com/CederGroupHub/chgnet",
+      "doi": "10.1038/s42256-023-00716-3",
+      "release_date": "2023-09",
+      "authors_or_org": "Ceder Group, UC Berkeley / LBNL (Bowen Deng et al.)",
+      "caveats": [
+        "Mixes PBE and PBE+U settings following Materials Project compatibility corrections."
+      ],
+      "loader_snippet": "import json\nwith open('MPtrj_2022.9_full.json') as f:\n    data = json.load(f)\nprint(len(data), next(iter(data)))",
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "figshare",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "host-api-match",
+          "paper-cross-checked",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    },
+    {
+      "id": "omat24",
+      "name": "OMat24 (Open Materials 2024)",
+      "category": "mlip-atomistic",
+      "scale": "atomistic",
+      "modality": "computational",
+      "summary": "Large-scale inorganic materials DFT dataset from Meta FAIR Chemistry containing rattled, AIMD, and relaxation structures across compositional and non-equilibrium space for training universal MLIPs.",
+      "physics_method": [
+        "DFT-PBE",
+        "DFT-PBE+U",
+        "AIMD",
+        "VASP"
+      ],
+      "observables": [
+        "energy",
+        "forces",
+        "stress"
+      ],
+      "domain_tags": [
+        "mlip",
+        "universal-potentials",
+        "non-equilibrium"
+      ],
+      "size": {
+        "display": "110M+ DFT single-point calculations",
+        "records": 110000000,
+        "unit": "calculations",
+        "disk_gb": null
+      },
+      "formats": [
+        "ASE-DB",
+        "LMDB"
+      ],
+      "access": "open-direct",
+      "license": "CC-BY-4.0",
+      "data_url": "https://huggingface.co/datasets/fairchem/OMAT24",
+      "paper_url": "https://arxiv.org/abs/2410.12771",
+      "code_url": "https://github.com/FAIR-Chem/fairchem",
+      "doi": null,
+      "release_date": "2024-10",
+      "authors_or_org": "Meta FAIR Chemistry (Luis Barroso-Luque et al.)",
+      "caveats": [
+        "Uses VASP 54 PBE pseudopotentials (differs slightly from older MP VASP 52 settings)."
+      ],
+      "loader_snippet": null,
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "huggingface",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "host-api-match",
+          "paper-cross-checked",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    },
+    {
+      "id": "airfrans",
+      "name": "AirfRANS",
+      "category": "multiphysics-cfd-process",
+      "scale": "continuum",
+      "modality": "computational",
+      "summary": "High-Reynolds-number 2D incompressible RANS CFD simulations around NACA airfoils solved with OpenFOAM on unstructured meshes for testing mesh-based GNN and operator surrogates.",
+      "physics_method": [
+        "CFD-RANS",
+        "OpenFOAM"
+      ],
+      "observables": [
+        "velocity",
+        "pressure",
+        "turbulent-viscosity",
+        "lift-drag"
+      ],
+      "domain_tags": [
+        "cfd",
+        "openfoam",
+        "unstructured-mesh"
+      ],
+      "size": {
+        "display": "1,000 RANS simulations (~180k cells each)",
+        "records": 1000,
+        "unit": "simulations",
+        "disk_gb": 10.0
+      },
+      "formats": [
+        "VTK-VTU"
+      ],
+      "access": "open-direct",
+      "license": "ODbL-1.0",
+      "data_url": "https://github.com/Extrality/AirfRANS",
+      "paper_url": "https://arxiv.org/abs/2212.07564",
+      "code_url": "https://github.com/Extrality/AirfRANS",
+      "doi": null,
+      "release_date": "2022-12",
+      "authors_or_org": "Extrality / Sorbonne Universite (Florent Bonnet et al.)",
+      "caveats": [],
+      "loader_snippet": null,
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "github",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "host-api-match",
+          "paper-cross-checked",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    },
+    {
+      "id": "pdebench",
+      "name": "PDEBench",
+      "category": "multiphysics-cfd-process",
+      "scale": "continuum",
+      "modality": "benchmark",
+      "summary": "Standardized scientific ML benchmark covering 11 time-dependent and steady PDEs including compressible/incompressible Navier-Stokes, diffusion-reaction, Burgers, and Darcy flow.",
+      "physics_method": [
+        "Finite-Volume",
+        "Finite-Difference",
+        "CFD"
+      ],
+      "observables": [
+        "pde-fields",
+        "velocity",
+        "density",
+        "pressure",
+        "concentration"
+      ],
+      "domain_tags": [
+        "pde",
+        "cfd",
+        "diffusion-reaction"
+      ],
+      "size": {
+        "display": "11 PDE benchmark suites (~10k+ trajectories)",
+        "records": 10000,
+        "unit": "trajectories",
+        "disk_gb": null
+      },
+      "formats": [
+        "HDF5"
+      ],
+      "access": "open-direct",
+      "license": "MIT",
+      "data_url": "https://github.com/pdebench/PDEBench",
+      "paper_url": "https://arxiv.org/abs/2210.07182",
+      "code_url": "https://github.com/pdebench/PDEBench",
+      "doi": null,
+      "release_date": "2022-10",
+      "authors_or_org": "NEC Labs / University of Stuttgart (Makoto Takamoto et al.)",
+      "caveats": [
+        "Data files are hosted on DaRUS and downloaded through the repository's download script."
+      ],
+      "loader_snippet": null,
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "github",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "host-api-match",
+          "paper-cross-checked",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    },
+    {
+      "id": "the-well",
+      "name": "The Well",
+      "category": "multiphysics-cfd-process",
+      "scale": "multiscale",
+      "modality": "computational",
+      "summary": "Large-scale standardized collection of 16 multiphysics PDE simulation datasets spanning Rayleigh-Benard convection, turbulent radiative layers, viscoelastic fluids, acoustic scattering, and MHD.",
+      "physics_method": [
+        "Spectral-DNS",
+        "Finite-Volume",
+        "Multiphysics-PDE"
+      ],
+      "observables": [
+        "pde-fields",
+        "velocity",
+        "temperature",
+        "pressure",
+        "stress-tensor"
+      ],
+      "domain_tags": [
+        "pde",
+        "multiphysics",
+        "surrogate-modeling"
+      ],
+      "size": {
+        "display": "15 TB across 16 physics datasets",
+        "records": 16,
+        "unit": "datasets",
+        "disk_gb": 15000.0
+      },
+      "formats": [
+        "HDF5"
+      ],
+      "access": "open-direct",
+      "license": "CC-BY-4.0",
+      "data_url": "https://github.com/PolymathicAI/the_well",
+      "paper_url": "https://arxiv.org/abs/2412.00568",
+      "code_url": "https://github.com/PolymathicAI/the_well",
+      "doi": null,
+      "release_date": "2024-12",
+      "authors_or_org": "Polymathic AI (Ruben Ohana et al.)",
+      "caveats": [
+        "Full corpus is 15 TB; individual physics subsets can be downloaded separately via the CLI."
+      ],
+      "loader_snippet": null,
+      "verification": {
+        "tier": 2,
+        "last_verified": "2026-12-14",
+        "verified_by": "Hesham Salama",
+        "host_type": "github",
+        "checks": [
+          "schema-pass",
+          "url-live",
+          "host-api-match",
+          "paper-cross-checked",
+          "license-checked",
+          "format-checked"
+        ]
+      }
+    }
+  ]
+}

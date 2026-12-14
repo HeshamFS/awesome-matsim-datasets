@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Lint with ruff
+        run: ruff check scripts tests
+      - name: Pass 1 schema, dedup, and hygiene validation
+        run: python scripts/validate.py
+      - name: Check generated catalog files are in sync
+        run: python scripts/build_catalog.py --check
+      - name: Run unit tests
+        run: pytest -v

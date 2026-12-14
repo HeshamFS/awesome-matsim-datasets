@@ -1,0 +1,51 @@
+id: the-well
+name: The Well
+category: multiphysics-cfd-process
+scale: multiscale
+modality: computational
+summary: Large-scale standardized collection of 16 multiphysics PDE simulation datasets spanning Rayleigh-Benard
+  convection, turbulent radiative layers, viscoelastic fluids, acoustic scattering, and MHD.
+physics_method:
+- Spectral-DNS
+- Finite-Volume
+- Multiphysics-PDE
+observables:
+- pde-fields
+- velocity
+- temperature
+- pressure
+- stress-tensor
+domain_tags:
+- pde
+- multiphysics
+- surrogate-modeling
+size:
+  display: 15 TB across 16 physics datasets
+  records: 16
+  unit: datasets
+  disk_gb: 15000.0
+formats:
+- HDF5
+access: open-direct
+license: CC-BY-4.0
+data_url: https://github.com/PolymathicAI/the_well
+paper_url: https://arxiv.org/abs/2412.00568
+code_url: https://github.com/PolymathicAI/the_well
+doi: null
+release_date: 2024-12
+authors_or_org: Polymathic AI (Ruben Ohana et al.)
+caveats:
+- Full corpus is 15 TB; individual physics subsets can be downloaded separately via the CLI.
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - host-api-match
+  - paper-cross-checked
+  - license-checked
+  - format-checked

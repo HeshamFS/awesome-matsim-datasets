@@ -1,0 +1,51 @@
+id: pdebench
+name: PDEBench
+category: multiphysics-cfd-process
+scale: continuum
+modality: benchmark
+summary: Standardized scientific ML benchmark covering 11 time-dependent and steady PDEs including compressible/incompressible
+  Navier-Stokes, diffusion-reaction, Burgers, and Darcy flow.
+physics_method:
+- Finite-Volume
+- Finite-Difference
+- CFD
+observables:
+- pde-fields
+- velocity
+- density
+- pressure
+- concentration
+domain_tags:
+- pde
+- cfd
+- diffusion-reaction
+size:
+  display: 11 PDE benchmark suites (~10k+ trajectories)
+  records: 10000
+  unit: trajectories
+  disk_gb: null
+formats:
+- HDF5
+access: open-direct
+license: MIT
+data_url: https://github.com/pdebench/PDEBench
+paper_url: https://arxiv.org/abs/2210.07182
+code_url: https://github.com/pdebench/PDEBench
+doi: null
+release_date: 2022-10
+authors_or_org: NEC Labs / University of Stuttgart (Makoto Takamoto et al.)
+caveats:
+- Data files are hosted on DaRUS and downloaded through the repository's download script.
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - host-api-match
+  - paper-cross-checked
+  - license-checked
+  - format-checked

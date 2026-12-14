@@ -1,0 +1,48 @@
+id: airfrans
+name: AirfRANS
+category: multiphysics-cfd-process
+scale: continuum
+modality: computational
+summary: High-Reynolds-number 2D incompressible RANS CFD simulations around NACA airfoils solved with
+  OpenFOAM on unstructured meshes for testing mesh-based GNN and operator surrogates.
+physics_method:
+- CFD-RANS
+- OpenFOAM
+observables:
+- velocity
+- pressure
+- turbulent-viscosity
+- lift-drag
+domain_tags:
+- cfd
+- openfoam
+- unstructured-mesh
+size:
+  display: 1,000 RANS simulations (~180k cells each)
+  records: 1000
+  unit: simulations
+  disk_gb: 10.0
+formats:
+- VTK-VTU
+access: open-direct
+license: ODbL-1.0
+data_url: https://github.com/Extrality/AirfRANS
+paper_url: https://arxiv.org/abs/2212.07564
+code_url: https://github.com/Extrality/AirfRANS
+doi: null
+release_date: 2022-12
+authors_or_org: Extrality / Sorbonne Universite (Florent Bonnet et al.)
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - host-api-match
+  - paper-cross-checked
+  - license-checked
+  - format-checked

@@ -1,0 +1,286 @@
+# awesome-matsim-datasets
+
+> Continuously verified multiscale datasets for computational materials science and simulation.
+
+Total verified datasets: 22
+Repository: https://github.com/HeshamFS/awesome-matsim-datasets
+Explorer: https://heshamfs.github.io/awesome-matsim-datasets/
+Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim-datasets/main/catalog/datasets.json
+
+## Electronic Structure & DFT
+
+### Alexandria DFT Database (`alexandria-dft`)
+- Category: Electronic Structure & DFT | Scale: electronic | Modality: computational
+- Summary: Large-scale open DFT database of 3D, 2D, and 1D inorganic crystals calculated with PBE, PBEsol, and SCAN functionals, widely used for crystal stability screening and MLIP pretraining.
+- Methods: DFT-PBE, DFT-PBEsol, DFT-SCAN
+- Observables: energy, forces, stress, band-gap, magnetization
+- Size: 5M+ relaxed crystals (PBE / PBEsol / SCAN) | Formats: JSON, Web-API
+- Access: open-direct | License: CC-BY-4.0 | Released: 2023-03
+- Data URL: https://alexandria.icams.rub.de/
+- Paper URL: https://doi.org/10.1002/adma.202210788
+- Caveats: Full relaxation trajectories are distributed as sAlex rather than in the static summary files.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### JARVIS-DFT (`jarvis-dft`)
+- Category: Electronic Structure & DFT | Scale: electronic | Modality: computational
+- Summary: NIST high-throughput DFT database of 3D and 2D inorganic materials with OptB88vdW and TBmBJ band gaps, elastic tensors, phonons, dielectric, and exfoliation properties.
+- Methods: DFT-OptB88vdW, DFT-TBmBJ, DFPT
+- Observables: energy, band-gap, elastic-tensor, phonons, dielectric, exfoliation-energy
+- Size: 75,993 3D + 1,103 2D materials | Formats: JSON, POSCAR, Web-API
+- Access: open-direct | License: NIST-PD | Released: 2020-11
+- Data URL: https://github.com/usnistgov/jarvis
+- Paper URL: https://doi.org/10.1038/s41524-020-00440-1
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Materials Cloud 3D Crystals Database (MC3D) (`mc3d`)
+- Category: Electronic Structure & DFT | Scale: electronic | Modality: computational
+- Summary: Curated AiiDA-managed database of relaxed 3D inorganic crystal structures computed with Quantum ESPRESSO using SSSP efficiency/precision pseudopotentials and full provenance graphs.
+- Methods: DFT-PBEsol, Quantum-ESPRESSO
+- Observables: energy, forces, stress, crystal-structure
+- Size: 35,000+ unique 3D crystals | Formats: CIF, JSON, Web-API
+- Access: open-direct | License: CC-BY-4.0 | Released: 2020-09
+- Data URL: https://mc3d.materialscloud.org/
+- Paper URL: https://doi.org/10.1038/s41597-020-00637-5
+- Verification: Tier 2 (verified 2026-12-14)
+
+
+## MLIP Training Corpora & Atomistic Benchmarks
+
+### MatPES (Materials Potential Energy Surface) (`matpes`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Foundational potential energy surface dataset sampled via D-optimality across diverse inorganic chemistries with consistent PBE and r2SCAN energies, forces, and stresses.
+- Methods: DFT-PBE, DFT-r2SCAN, VASP
+- Observables: energy, forces, stress
+- Size: 434,712 PBE + 387,897 r2SCAN structures | Formats: JSON, EXTXYZ
+- Access: open-direct | License: BSD-3-Clause | Released: 2025-03
+- Data URL: https://matpes.ai/
+- Paper URL: https://arxiv.org/abs/2503.04070
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MPtrj (Materials Project Trajectories) (`mptrj`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Complete DFT relaxation trajectories extracted from Materials Project (VASP PBE/PBE+U) with energies, forces, stresses, and magnetic moments; canonical training corpus for universal MLIPs.
+- Methods: DFT-PBE, DFT-PBE+U, VASP
+- Observables: energy, forces, stress, magnetic-moments
+- Size: 1.58M frames / 145,923 crystals | Formats: JSON
+- Access: open-direct | License: CC-BY-4.0 | Released: 2023-09
+- Data URL: https://figshare.com/articles/dataset/Materials_Project_Trjectory_MPtrj_Dataset/23713842
+- Paper URL: https://doi.org/10.1038/s42256-023-00716-3
+- Caveats: Mixes PBE and PBE+U settings following Materials Project compatibility corrections.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### OMat24 (Open Materials 2024) (`omat24`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Large-scale inorganic materials DFT dataset from Meta FAIR Chemistry containing rattled, AIMD, and relaxation structures across compositional and non-equilibrium space for training universal MLIPs.
+- Methods: DFT-PBE, DFT-PBE+U, AIMD, VASP
+- Observables: energy, forces, stress
+- Size: 110M+ DFT single-point calculations | Formats: ASE-DB, LMDB
+- Access: open-direct | License: CC-BY-4.0 | Released: 2024-10
+- Data URL: https://huggingface.co/datasets/fairchem/OMAT24
+- Paper URL: https://arxiv.org/abs/2410.12771
+- Caveats: Uses VASP 54 PBE pseudopotentials (differs slightly from older MP VASP 52 settings).
+- Verification: Tier 2 (verified 2026-12-14)
+
+
+## Molecular Dynamics, Polymers & Soft Matter
+
+### RadonPy Polymer Properties Dataset (`radonpy-polymer`)
+- Category: Molecular Dynamics, Polymers & Soft Matter | Scale: atomistic | Modality: computational
+- Summary: All-atom classical molecular dynamics dataset of amorphous homopolymers calculated with LAMMPS/GAFF2 covering thermal conductivity, density, heat capacity, and refractive index.
+- Methods: MD-LAMMPS, GAFF2
+- Observables: thermal-conductivity, density, heat-capacity, refractive-index
+- Size: 1,077 amorphous homopolymers | Formats: CSV, LAMMPS
+- Access: open-direct | License: BSD-3-Clause | Released: 2022-11
+- Data URL: https://github.com/RadonPy/RadonPy
+- Paper URL: https://doi.org/10.1038/s41524-022-00906-4
+- Verification: Tier 2 (verified 2026-12-14)
+
+### SPICE v2 (`spice-v2`)
+- Category: Molecular Dynamics, Polymers & Soft Matter | Scale: atomistic | Modality: computational
+- Summary: Quantum-mechanical reference dataset of drug-like small molecules, peptides, solvated systems, and ion pairs at omegaB97M-D3(BJ)/def2-TZVPPD for training biomolecular and soft-matter MLIPs.
+- Methods: DFT-wB97M-D3BJ
+- Observables: energy, forces, dipole, quadrupole, partial-charges
+- Size: 2.0M+ conformations | Formats: HDF5
+- Access: open-direct | License: CC0-1.0 | Released: 2024-04
+- Data URL: https://zenodo.org/records/10975225
+- Paper URL: https://doi.org/10.1038/s41597-022-01882-6
+- Verification: Tier 2 (verified 2026-12-14)
+
+
+## Microstructure, Phase-Field & Crystal Plasticity
+
+### Mechanical MNIST Cahn-Hilliard (`mechanical-mnist-cahn-hilliard`)
+- Category: Microstructure, Phase-Field & Crystal Plasticity | Scale: mesoscale | Modality: computational
+- Summary: Coupled Cahn-Hilliard phase-separation microstructure trajectories paired with finite-element large-deformation mechanical responses for training microstructure-to-property surrogates.
+- Methods: Phase-Field, Cahn-Hilliard, FEM-FEniCS
+- Observables: microstructure-2d, strain-energy, displacement-field, reaction-force
+- Size: 104,813 phase-field microstructures | Formats: CSV, NPY-NPZ, PNG-TIFF
+- Access: open-direct | License: MIT | Released: 2021-07
+- Data URL: https://github.com/elejeune11/Mechanical-MNIST-Cahn-Hilliard
+- Paper URL: https://doi.org/10.1016/j.commatsci.2021.110668
+- Caveats: Bulk data archives are hosted on OpenBU and linked from the repository README.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### NIST PFHub Phase-Field Benchmarks (`nist-pfhub`)
+- Category: Microstructure, Phase-Field & Crystal Plasticity | Scale: mesoscale | Modality: benchmark
+- Summary: Community-verified benchmark problem definitions and reference simulation outputs for Cahn-Hilliard spinodal decomposition, Ostwald ripening, dendritic solidification, and grain growth.
+- Methods: Phase-Field, Cahn-Hilliard, Allen-Cahn
+- Observables: free-energy, phase-fraction, interface-velocity, microstructure-2d
+- Size: 8 benchmark suites / 60+ solver submissions | Formats: CSV, JSON, Other
+- Access: open-direct | License: NIST-PD | Released: 2017-01
+- Data URL: https://pages.nist.gov/pfhub/
+- Paper URL: https://doi.org/10.1016/j.commatsci.2016.09.022
+- Verification: Tier 2 (verified 2026-12-14)
+
+
+## Continuum Mechanics, FEM, Constitutive Models & Fracture
+
+### FEM-bench (`fem-bench`)
+- Category: Continuum Mechanics, FEM, Constitutive Models & Fracture | Scale: continuum | Modality: benchmark
+- Summary: Benchmark suite of heterogeneous continuum-mechanics finite-element problems designed for evaluating neural operators and surrogate models under out-of-distribution geometry and loading shifts.
+- Methods: FEM, Continuum-Mechanics
+- Observables: displacement-field, stress-field, strain-energy
+- Size: Multiple heterogeneous FEM suites (see repo) | Formats: NPY-NPZ, CSV, Other
+- Access: open-direct | License: MIT | Released: 2024-06
+- Data URL: https://github.com/elejeune11/FEM-bench
+- Caveats: Check repository releases for exact dataset archive sizes per sub-benchmark.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Mechanical MNIST (`mechanical-mnist`)
+- Category: Continuum Mechanics, FEM, Constitutive Models & Fracture | Scale: continuum | Modality: computational
+- Summary: Benchmark finite-element dataset of heterogeneous Neo-Hookean materials subjected to uniaxial, equibiaxial, shear, and confined-compression loading with full-field displacements and strain energy.
+- Methods: FEM-FEniCS, Hyperelasticity
+- Observables: displacement-field, strain-energy, reaction-force, stiffness-map
+- Size: 70,000 heterogeneous FEM samples | Formats: CSV, PNG-TIFF
+- Access: open-direct | License: MIT | Released: 2020-03
+- Data URL: https://github.com/elejeune11/Mechanical-MNIST
+- Paper URL: https://doi.org/10.1016/j.eml.2020.100659
+- Caveats: Raw archives are distributed via OpenBU links documented in the repository.
+- Verification: Tier 2 (verified 2026-12-14)
+
+
+## Multiphysics, CFD, Heat/Mass Transfer & Process Simulation
+
+### AirfRANS (`airfrans`)
+- Category: Multiphysics, CFD, Heat/Mass Transfer & Process Simulation | Scale: continuum | Modality: computational
+- Summary: High-Reynolds-number 2D incompressible RANS CFD simulations around NACA airfoils solved with OpenFOAM on unstructured meshes for testing mesh-based GNN and operator surrogates.
+- Methods: CFD-RANS, OpenFOAM
+- Observables: velocity, pressure, turbulent-viscosity, lift-drag
+- Size: 1,000 RANS simulations (~180k cells each) | Formats: VTK-VTU
+- Access: open-direct | License: ODbL-1.0 | Released: 2022-12
+- Data URL: https://github.com/Extrality/AirfRANS
+- Paper URL: https://arxiv.org/abs/2212.07564
+- Verification: Tier 2 (verified 2026-12-14)
+
+### PDEBench (`pdebench`)
+- Category: Multiphysics, CFD, Heat/Mass Transfer & Process Simulation | Scale: continuum | Modality: benchmark
+- Summary: Standardized scientific ML benchmark covering 11 time-dependent and steady PDEs including compressible/incompressible Navier-Stokes, diffusion-reaction, Burgers, and Darcy flow.
+- Methods: Finite-Volume, Finite-Difference, CFD
+- Observables: pde-fields, velocity, density, pressure, concentration
+- Size: 11 PDE benchmark suites (~10k+ trajectories) | Formats: HDF5
+- Access: open-direct | License: MIT | Released: 2022-10
+- Data URL: https://github.com/pdebench/PDEBench
+- Paper URL: https://arxiv.org/abs/2210.07182
+- Caveats: Data files are hosted on DaRUS and downloaded through the repository's download script.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### The Well (`the-well`)
+- Category: Multiphysics, CFD, Heat/Mass Transfer & Process Simulation | Scale: multiscale | Modality: computational
+- Summary: Large-scale standardized collection of 16 multiphysics PDE simulation datasets spanning Rayleigh-Benard convection, turbulent radiative layers, viscoelastic fluids, acoustic scattering, and MHD.
+- Methods: Spectral-DNS, Finite-Volume, Multiphysics-PDE
+- Observables: pde-fields, velocity, temperature, pressure, stress-tensor
+- Size: 15 TB across 16 physics datasets | Formats: HDF5
+- Access: open-direct | License: CC-BY-4.0 | Released: 2024-12
+- Data URL: https://github.com/PolymathicAI/the_well
+- Paper URL: https://arxiv.org/abs/2412.00568
+- Caveats: Full corpus is 15 TB; individual physics subsets can be downloaded separately via the CLI.
+- Verification: Tier 2 (verified 2026-12-14)
+
+
+## Experimental Validation & Characterization Benchmarks
+
+### Crystallography Open Database (COD) (`cod`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Open-access experimental crystal structure archive of inorganic, metal-organic, organometallic, and organic compounds in standardized CIF format for validating simulated crystal structures.
+- Methods: XRD, Neutron-Diffraction
+- Observables: crystal-structure, lattice-parameters, space-group
+- Size: 520,000+ experimental CIF structures | Formats: CIF, SQLite, Web-API
+- Access: open-direct | License: CC0-1.0 | Released: 2003-01
+- Data URL: https://www.crystallography.net/cod/
+- Paper URL: https://doi.org/10.1093/nar/gkr900
+- Caveats: Excludes biopolymers; structures can contain partial occupancies or disorder requiring preprocessing for DFT.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### NIST TRC ThermoML Archive (`nist-thermoml`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: IUPAC-standardized XML archive of critically evaluated experimental thermophysical and thermochemical property measurements (densities, enthalpies, phase equilibria, transport) for force-field validation.
+- Methods: Calorimetry, Phase-Equilibria, Thermophysics
+- Observables: density, enthalpy, heat-capacity, viscosity, phase-equilibria
+- Size: Journal-wide curated archive (100k+ XML files) | Formats: XML
+- Access: open-direct | License: NIST-PD | Released: 2006-05
+- Data URL: https://trc.nist.gov/ThermoML.html
+- Paper URL: https://doi.org/10.1021/ci050469j
+- Verification: Tier 2 (verified 2026-12-14)
+
+
+## Programmatic APIs, Federation Standards & Live Databases
+
+### Materials Project API (`materials-project-api`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: Programmatic REST and Python client (`mp-api`) for Materials Project covering 154k+ inorganic crystals, electronic band structures, elastic tensors, piezoelectricity, surfaces, and battery intercalation data.
+- Methods: DFT-PBE, DFT-r2SCAN, VASP
+- Observables: energy, band-gap, elastic-tensor, phonons, phase-diagram
+- Size: 154,000+ inorganic materials (live database) | Formats: Web-API, JSON, CIF
+- Access: open-registration | License: CC-BY-4.0 | Released: 2013-07
+- Data URL: https://github.com/materialsproject/api
+- Paper URL: https://doi.org/10.1063/1.4812323
+- Caveats: Requires a free Materials Project account and API key for programmatic queries.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### NOMAD Repository & Archive (`nomad`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: FAIRmat open repository and normalized schema archive hosting raw input/output files from 60+ atomistic and electronic-structure simulation codes (VASP, QE, FHI-aims, CP2K, LAMMPS) plus experimental ELN records.
+- Methods: DFT, MD, Electronic-Structure, FAIR-Archive
+- Observables: energy, forces, band-structure, dos, trajectories
+- Size: 19M+ parsed entries (live archive) | Formats: Web-API, JSON, HDF5, Other
+- Access: open-direct | License: CC-BY-4.0 | Released: 2014-01
+- Data URL: https://about.nomad-lab.eu/
+- Paper URL: https://doi.org/10.21105/joss.05388
+- Verification: Tier 2 (verified 2026-12-14)
+
+### OPTIMADE Federated Materials API (`optimade`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: Open REST API specification and live provider registry unifying queries across 20+ major materials databases (Materials Project, NOMAD, Materials Cloud, AFLOW, OQMD, COD, Alexandria, JARVIS).
+- Methods: Federated-API, DFT, Experimental
+- Observables: crystal-structure, composition, lattice-parameters
+- Size: 20+ federated providers / 10M+ structures | Formats: Web-API, JSON
+- Access: open-direct | License: MIT | Released: 2021-08
+- Data URL: https://www.optimade.org/
+- Paper URL: https://doi.org/10.1038/s41597-021-00974-z
+- Caveats: Individual upstream providers apply their own data licenses and rate limits.
+- Verification: Tier 2 (verified 2026-12-14)
+
+
+## AI Agents, Scientific LLM & Multimodal Simulation Benchmarks
+
+### ChemBench (`chembench`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Automated evaluation benchmark of 2,700+ curated question-answer tasks across chemistry, materials science, spectroscopy, and computational modeling designed to evaluate LLMs and scientific agents.
+- Methods: LLM-Evaluation, Chemistry, Materials-Science
+- Observables: reasoning-accuracy, calibration, domain-qa
+- Size: 2,788 curated QA tasks | Formats: JSON, Parquet
+- Access: open-direct | License: MIT | Released: 2024-04
+- Data URL: https://huggingface.co/datasets/jablonkagroup/ChemBench
+- Paper URL: https://arxiv.org/abs/2404.01475
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Matbench Discovery (`matbench-discovery`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: atomistic | Modality: benchmark
+- Summary: Standardized evaluation framework and WBM test benchmark assessing universal MLIPs on high-throughput crystal stability discovery, geometry relaxation, and phonon thermal conductivity.
+- Methods: MLIP-Benchmark, DFT-PBE, Phonons
+- Observables: energy-above-hull, forces, thermal-conductivity, crystal-structure
+- Size: 256,963 WBM test structures + phonon suite | Formats: JSON, CSV, EXTXYZ
+- Access: open-direct | License: MIT | Released: 2023-08
+- Data URL: https://github.com/janosh/matbench-discovery
+- Paper URL: https://doi.org/10.1038/s42256-025-01055-1
+- Verification: Tier 2 (verified 2026-12-14)

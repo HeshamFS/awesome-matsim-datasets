@@ -1,0 +1,51 @@
+id: omat24
+name: OMat24 (Open Materials 2024)
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: Large-scale inorganic materials DFT dataset from Meta FAIR Chemistry containing rattled, AIMD,
+  and relaxation structures across compositional and non-equilibrium space for training universal MLIPs.
+physics_method:
+- DFT-PBE
+- DFT-PBE+U
+- AIMD
+- VASP
+observables:
+- energy
+- forces
+- stress
+domain_tags:
+- mlip
+- universal-potentials
+- non-equilibrium
+size:
+  display: 110M+ DFT single-point calculations
+  records: 110000000
+  unit: calculations
+  disk_gb: null
+formats:
+- ASE-DB
+- LMDB
+access: open-direct
+license: CC-BY-4.0
+data_url: https://huggingface.co/datasets/fairchem/OMAT24
+paper_url: https://arxiv.org/abs/2410.12771
+code_url: https://github.com/FAIR-Chem/fairchem
+doi: null
+release_date: 2024-10
+authors_or_org: Meta FAIR Chemistry (Luis Barroso-Luque et al.)
+caveats:
+- Uses VASP 54 PBE pseudopotentials (differs slightly from older MP VASP 52 settings).
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - host-api-match
+  - paper-cross-checked
+  - license-checked
+  - format-checked

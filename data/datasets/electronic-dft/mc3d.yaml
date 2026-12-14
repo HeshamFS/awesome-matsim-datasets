@@ -1,0 +1,49 @@
+id: mc3d
+name: Materials Cloud 3D Crystals Database (MC3D)
+category: electronic-dft
+scale: electronic
+modality: computational
+summary: Curated AiiDA-managed database of relaxed 3D inorganic crystal structures computed with Quantum
+  ESPRESSO using SSSP efficiency/precision pseudopotentials and full provenance graphs.
+physics_method:
+- DFT-PBEsol
+- Quantum-ESPRESSO
+observables:
+- energy
+- forces
+- stress
+- crystal-structure
+domain_tags:
+- crystals
+- provenance
+- aiida
+size:
+  display: 35,000+ unique 3D crystals
+  records: 35000
+  unit: crystals
+  disk_gb: null
+formats:
+- CIF
+- JSON
+- Web-API
+access: open-direct
+license: CC-BY-4.0
+data_url: https://mc3d.materialscloud.org/
+paper_url: https://doi.org/10.1038/s41597-020-00637-5
+code_url: null
+doi: 10.1038/s41597-020-00637-5
+release_date: 2020-09
+authors_or_org: MARVEL / EPFL Materials Cloud
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: materials-cloud
+  checks:
+  - schema-pass
+  - url-live
+  - paper-cross-checked
+  - license-checked
+  - format-checked

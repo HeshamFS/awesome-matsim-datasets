@@ -1,0 +1,51 @@
+id: matbench-discovery
+name: Matbench Discovery
+category: agents-llm-benchmarks
+scale: atomistic
+modality: benchmark
+summary: Standardized evaluation framework and WBM test benchmark assessing universal MLIPs on high-throughput
+  crystal stability discovery, geometry relaxation, and phonon thermal conductivity.
+physics_method:
+- MLIP-Benchmark
+- DFT-PBE
+- Phonons
+observables:
+- energy-above-hull
+- forces
+- thermal-conductivity
+- crystal-structure
+domain_tags:
+- benchmark
+- mlip
+- leaderboard
+size:
+  display: 256,963 WBM test structures + phonon suite
+  records: 256963
+  unit: structures
+  disk_gb: null
+formats:
+- JSON
+- CSV
+- EXTXYZ
+access: open-direct
+license: MIT
+data_url: https://github.com/janosh/matbench-discovery
+paper_url: https://doi.org/10.1038/s42256-025-01055-1
+code_url: https://github.com/janosh/matbench-discovery
+doi: 10.1038/s42256-025-01055-1
+release_date: 2023-08
+authors_or_org: Janosh Riebesell et al. (Cambridge / LBNL)
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - host-api-match
+  - paper-cross-checked
+  - license-checked
+  - format-checked

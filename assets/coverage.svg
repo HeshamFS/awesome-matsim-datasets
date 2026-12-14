@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 444" fill="none" role="img" aria-label="Verified dataset coverage by physics scale">
+  <rect width="960" height="444" rx="10" fill="#fcfaf4" stroke="#d8ded4" stroke-width="1.2" />
+  <text x="24" y="34" fill="#143b35" font-family="Arimo, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Verified Dataset Coverage by Simulation Scale</text>
+  <text x="24" y="54" fill="#53665e" font-family="Arimo, Helvetica, Arial, sans-serif" font-size="12">Total verified records: 22  |  Tier 3 (sample-parsed): 0  |  Tier 2 (paper + API cross-checked): 22</text>
+  <line x1="24" y1="64" x2="936" y2="64" stroke="#d8ded4" stroke-width="1" />
+  <text x="24" y="94" fill="#143b35" font-family="Arimo, Helvetica, Arial, sans-serif" font-size="12.5">Electronic Structure &amp; DFT</text>
+  <rect x="340" y="81" width="530" height="18" rx="4" fill="#efece4" />
+  <rect x="340" y="81" width="530" height="18" rx="4" fill="#0072b2" />
+  <text x="884" y="94" fill="#143b35" font-family="Liberation Mono, Consolas, monospace" font-size="12.5" font-weight="600">3</text>
+  <text x="24" y="128" fill="#143b35" font-family="Arimo, Helvetica, Arial, sans-serif" font-size="12.5">MLIP Training Corpora &amp; Atomistic Benchmarks</text>
+  <rect x="340" y="115" width="530" height="18" rx="4" fill="#efece4" />
+  <rect x="340" y="115" width="530" height="18" rx="4" fill="#009e73" />
+  <text x="884" y="128" fill="#143b35" font-family="Liberation Mono, Consolas, monospace" font-size="12.5" font-weight="600">3</text>
+  <text x="24" y="162" fill="#143b35" font-family="Arimo, Helvetica, Arial, sans-serif" font-size="12.5">Molecular Dynamics, Polymers &amp; Soft Matter</text>
+  <rect x="340" y="149" width="530" height="18" rx="4" fill="#efece4" />
+  <rect x="340" y="149" width="353" height="18" rx="4" fill="#e69f00" />
+  <text x="884" y="162" fill="#143b35" font-family="Liberation Mono, Consolas, monospace" font-size="12.5" font-weight="600">2</text>
+  <text x="24" y="196" fill="#143b35" font-family="Arimo, Helvetica, Arial, sans-serif" font-size="12.5">Microstructure, Phase-Field</text>
+  <rect x="340" y="183" width="530" height="18" rx="4" fill="#efece4" />
+  <rect x="340" y="183" width="353" height="18" rx="4" fill="#56b4e9" />
+  <text x="884" y="196" fill="#143b35" font-family="Liberation Mono, Consolas, monospace" font-size="12.5" font-weight="600">2</text>
+  <text x="24" y="230" fill="#143b35" font-family="Arimo, Helvetica, Arial, sans-serif" font-size="12.5">Continuum Mechanics, FEM, Constitutive Models</text>
+  <rect x="340" y="217" width="530" height="18" rx="4" fill="#efece4" />
+  <rect x="340" y="217" width="353" height="18" rx="4" fill="#d55e00" />
+  <text x="884" y="230" fill="#143b35" font-family="Liberation Mono, Consolas, monospace" font-size="12.5" font-weight="600">2</text>
+  <text x="24" y="264" fill="#143b35" font-family="Arimo, Helvetica, Arial, sans-serif" font-size="12.5">Multiphysics, CFD, Heat/Mass Transfer</text>
+  <rect x="340" y="251" width="530" height="18" rx="4" fill="#efece4" />
+  <rect x="340" y="251" width="530" height="18" rx="4" fill="#cc79a7" />
+  <text x="884" y="264" fill="#143b35" font-family="Liberation Mono, Consolas, monospace" font-size="12.5" font-weight="600">3</text>
+  <text x="24" y="298" fill="#143b35" font-family="Arimo, Helvetica, Arial, sans-serif" font-size="12.5">Experimental Validation</text>
+  <rect x="340" y="285" width="530" height="18" rx="4" fill="#efece4" />
+  <rect x="340" y="285" width="353" height="18" rx="4" fill="#2e6b66" />
+  <text x="884" y="298" fill="#143b35" font-family="Liberation Mono, Consolas, monospace" font-size="12.5" font-weight="600">2</text>
+  <text x="24" y="332" fill="#143b35" font-family="Arimo, Helvetica, Arial, sans-serif" font-size="12.5">Programmatic APIs, Federation Standards</text>
+  <rect x="340" y="319" width="530" height="18" rx="4" fill="#efece4" />
+  <rect x="340" y="319" width="530" height="18" rx="4" fill="#173f35" />
+  <text x="884" y="332" fill="#143b35" font-family="Liberation Mono, Consolas, monospace" font-size="12.5" font-weight="600">3</text>
+  <text x="24" y="366" fill="#143b35" font-family="Arimo, Helvetica, Arial, sans-serif" font-size="12.5">AI Agents, Scientific LLM</text>
+  <rect x="340" y="353" width="530" height="18" rx="4" fill="#efece4" />
+  <rect x="340" y="353" width="353" height="18" rx="4" fill="#785200" />
+  <text x="884" y="366" fill="#143b35" font-family="Liberation Mono, Consolas, monospace" font-size="12.5" font-weight="600">2</text>
+  <line x1="24" y1="392" x2="936" y2="392" stroke="#d8ded4" stroke-width="1" />
+  <text x="24" y="412" fill="#53665e" font-family="Liberation Mono, Consolas, monospace" font-size="10.5">Auto-generated from data/datasets/*.yaml by scripts/build_catalog.py (Okabe-Ito palette). Zero invented metrics.</text>
+</svg>
