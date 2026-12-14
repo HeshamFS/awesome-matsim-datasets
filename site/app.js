@@ -1,365 +1,435 @@
-(() => {
-  const ACCESS_LABELS = {
-    "open-direct": "Open (direct)",
-    "open-registration": "Open (registration)",
-    "non-commercial": "Non-commercial",
-    "subset-open": "Public subset",
-    proprietary: "Proprietary",
-  };
+'use strict';
 
-  let allDatasets = [];
-  let categoryMap = {};
-  let activeScales = new Set();
+const $ = selector => document.querySelector(selector);
+const paths = {
+  compass: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM16.7 7.3l-3 6.4-6.4 3 3-6.4z',
+  bookmark: 'M6 3h12a1 1 0 0 1 1 1v17l-7-4.6L5 21V4a1 1 0 0 1 1-1z',
+  compare: 'M3 5h7v14H3zM14 5h7v14h-7z',
+  shield: 'M12 2c3 2 6 3 9 3 0 9-2 13-9 17C5 18 3 14 3 5c3 0 6-1 9-3Zm-4 10 3 3 5-6',
+  github: 'M9 22v-3c-4 .9-4-1.6-6-2m12 5v-4a3.5 3.5 0 0 0-1-2.6C18 15 22 13.6 22 8a6 6 0 0 0-1.7-4.1A5.5 5.5 0 0 0 20 1s-1.5-.3-4.3 1.5a15 15 0 0 0-7.4 0C5.5.7 4 1 4 1a5.5 5.5 0 0 0-.3 2.9A6 6 0 0 0 2 8c0 5.6 4 7 8 7.4A3.5 3.5 0 0 0 9 18v1',
+  moon: 'M21 13A9 9 0 0 1 11 3a9.3 9.3 0 1 0 10 10Z',
+  sun: 'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
+  search: 'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5',
+  filters: 'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm6 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
+  grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  list: 'M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1',
+  down: 'M6 9l6 6 6-6', close: 'M6 6l12 12M18 6 6 18',
+  external: 'M5 19 19 5M6 5h13v13',
+  cite: 'M3 6h7v7l-4 5H3l3-5H3zM14 6h7v7l-4 5h-3l3-5h-3z',
+  check: 'M4 12l5 5L20 6',
+  atom: 'M15 9C24 18 20 24 9 15S4-2 15 9ZM9 9C0 18 4 24 15 15S20-2 9 9ZM12 12h.01',
+  network: 'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M12 2v5',
+  wave: 'M2 12c4-21 6 21 10 0s6 21 10 0M2 19h20',
+  grains: 'M2 3h20v18H2zM9 3l2 7-5 5-4-1m9-4 6 2 5-5m-5 5-1 9M6 15l3 6',
+  mesh: 'M3 5l15-3 3 17-15 3zM3 5l18 14M6 22 18 2M5 14l14-4',
+  flow: 'M2 7q4-4 10 0t10 0M2 12q4-4 10 0t10 0M2 17q4-4 10 0t10 0',
+  flask: 'M9 3h6m-5 0v7L3 20q0 1 2 1h14q2 0 2-1l-7-10V3M7 15h10',
+  db: 'M3 6a9 3.5 0 1 0 18 0A9 3.5 0 1 0 3 6ZM3 6v12a9 3.5 0 1 0 18 0V6M3 12a9 3.5 0 1 0 18 0',
+  chip: 'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',
+};
+function icon(name) {
+  return `<svg class="icon ${name}" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
+}
+document.querySelectorAll('[data-icon]').forEach(el => el.outerHTML = icon(el.dataset.icon));
 
-  const els = {
-    search: document.getElementById("searchInput"),
-    category: document.getElementById("categorySelect"),
-    format: document.getElementById("formatSelect"),
-    access: document.getElementById("accessSelect"),
-    sort: document.getElementById("sortSelect"),
-    rows: document.getElementById("datasetRows"),
-    tableContainer: document.getElementById("tableContainer"),
-    emptyState: document.getElementById("emptyState"),
-    resultsMeta: document.getElementById("resultsMeta"),
-    statTotal: document.getElementById("statTotal"),
-    statScales: document.getElementById("statScales"),
-    statOpen: document.getElementById("statOpen"),
-    scaleChips: document.getElementById("scaleChips"),
-    resetBtn: document.getElementById("resetFiltersBtn"),
-    themeBtn: document.getElementById("themeToggle"),
-    modal: document.getElementById("detailModal"),
-    modalTitle: document.getElementById("modalTitle"),
-    modalKicker: document.getElementById("modalKicker"),
-    modalBody: document.getElementById("modalBody"),
-    closeModalBtn: document.getElementById("closeModalBtn"),
-    toast: document.getElementById("toast"),
-  };
+const domains = {
+  'electronic-dft': ['Electronic Structure & DFT', 'atom', '#185af1'],
+  'mlip-atomistic': ['MLIP & Atomistic', 'network', '#8043da'],
+  'md-polymers-soft-matter': ['Molecular Dynamics', 'wave', '#ba337e'],
+  'microstructure-phase-field': ['Microstructure & Phase‑Field', 'grains', '#c44150'],
+  'continuum-fem-mechanics': ['Continuum & FEM', 'mesh', '#c05515'],
+  'multiphysics-cfd-process': ['Multiphysics & CFD', 'flow', '#00877f'],
+  'experimental-validation': ['Experimental Validation', 'flask', '#6852be'],
+  'apis-platforms-standards': ['APIs & Databases', 'db', '#047ca8'],
+  'agents-llm-benchmarks': ['AI & LLM Benchmarks', 'chip', '#955914'],
+};
+const access = {
+  'open-direct': 'Open download', 'open-registration': 'Registration',
+  'non-commercial': 'Non-commercial', 'subset-open': 'Public subset', proprietary: 'Proprietary',
+};
+const featured = ['jarvis-dft', 'omat24', 'pdebench', 'nist-pfhub', 'spice-v2', 'fem-bench',
+  'matbench-discovery', 'materials-project-api', 'cod'];
+const fields = { category: 'Simulation domain', scale: 'Scale', formats: 'Format',
+  access: 'Access', tier: 'Verification tier' };
+const selected = new Map(Object.keys(fields).map(key => [key, new Set()]));
+const comparing = new Set();
+const saved = new Set();
+const byId = new Map();
+const titles = new Map();
+const searchIndex = new Map();
+const batch = 18;
+let records = [], visible = batch, savedOnly = false, toastTimer;
 
-  function esc(str) {
-    return String(str ?? "")
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;");
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[c]);
+}
+
+function toast(message) {
+  clearTimeout(toastTimer);
+  const el = $('#toast');
+  el.textContent = message;
+  if (el.showPopover) el.showPopover();
+  else el.style.display = 'block';
+  toastTimer = setTimeout(() => {
+    if (el.hidePopover) el.hidePopover();
+    else el.style.display = 'none';
+  }, 2400);
+}
+
+function store(key, value) {
+  try { localStorage.setItem('matsim-' + key, value); }
+  catch { toast('Browser storage unavailable. Changes last until reload.'); }
+}
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  $('#theme').innerHTML = icon(theme === 'dark' ? 'sun' : 'moon');
+  $('.brand img').src = theme === 'dark' ? 'mark-dark.svg' : 'mark.svg';
+}
+let initialTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+try { initialTheme = localStorage.getItem('matsim-theme') || initialTheme; } catch {}
+setTheme(initialTheme);
+$('#theme').onclick = () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  setTheme(theme);
+  store('theme', theme);
+};
+
+function values(d, key) {
+  if (key === 'tier') return [String(d.verification.tier)];
+  return [].concat(d[key]);
+}
+function label(key, value) {
+  if (key === 'category') return domains[value]?.[0] || titles.get(value);
+  if (key === 'access') return access[value] || value;
+  if (key === 'tier') return 'Tier ' + value;
+  return value.charAt(0).toUpperCase() + value.slice(1);
+}
+function buildFilters() {
+  $('#groups').innerHTML = Object.entries(fields).map(([key, title]) => {
+    const all = records.flatMap(d => values(d, key));
+    const options = key === 'category' ? [...titles.keys()] : [...new Set(all)].sort();
+    return `<details ${['category','scale'].includes(key) ? 'open' : ''}>
+      <summary>${title}${icon('down')}</summary>
+      ${options.map(value => {
+        const domain = key === 'category' && domains[value];
+        return `<label title="${esc(key === 'category' ? titles.get(value) : label(key, value))}">
+          <input type="checkbox" name="${key}" value="${esc(value)}">
+          ${domain ? `<span style="--color:${domain[2]}">${icon(domain[1])}</span>` : ''}
+          ${esc(label(key, value))}<small>${all.filter(x => x === value).length}</small></label>`;
+      }).join('')}
+    </details>`;
+  }).join('');
+}
+function normalize(text) {
+  return text.toLowerCase().replace(/[-_/–]/g, ' ').trim();
+}
+function matches(d, terms) {
+  if (savedOnly && !saved.has(d.id)) return false;
+  for (const [key, options] of selected) {
+    if (options.size && !values(d, key).some(value => options.has(value))) return false;
   }
-
-  let toastTimer = null;
-  function showToast(msg) {
-    els.toast.textContent = msg;
-    els.toast.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      els.toast.hidden = true;
-    }, 2400);
-  }
-
-  function makeBibtex(ds) {
-    const year = (ds.release_date || "2026").slice(0, 4);
-    const key = ds.id.replace(/[^a-z0-9]/gi, "");
-    const lines = [
-      `@misc{${key}${year},`,
-      `  title = {${ds.name}},`,
-      `  author = {${ds.authors_or_org || "Unknown"}},`,
-      `  year = {${year}},`,
-      ds.doi ? `  doi = {${ds.doi}},` : null,
-      `  url = {${ds.data_url}}`,
-      `}`,
-    ].filter(Boolean);
-    return lines.join("\n");
-  }
-
-  function initTheme() {
-    const saved = localStorage.getItem("matsim-theme");
-    if (saved === "light" || saved === "dark") {
-      document.documentElement.setAttribute("data-theme", saved);
-    }
-    const updateLabel = () => {
-      const current =
-        document.documentElement.getAttribute("data-theme") ||
-        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      els.themeBtn.textContent = current === "dark" ? "Light mode" : "Dark mode";
-    };
-    updateLabel();
-    els.themeBtn.addEventListener("click", () => {
-      const cur =
-        document.documentElement.getAttribute("data-theme") ||
-        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      const next = cur === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("matsim-theme", next);
-      updateLabel();
-    });
-  }
-
-  function syncScaleUI() {
-    els.scaleChips.querySelectorAll(".chip").forEach((btn) => {
-      const s = btn.dataset.scale;
-      if (!s) {
-        btn.setAttribute("aria-pressed", String(activeScales.size === 0));
-      } else {
-        btn.setAttribute("aria-pressed", String(activeScales.has(s)));
-      }
-    });
-    document.querySelectorAll(".scale-card").forEach((card) => {
-      const group = (card.dataset.scaleFilter || "").split(",").filter(Boolean);
-      const isMatch =
-        activeScales.size === group.length && group.every((g) => activeScales.has(g));
-      card.setAttribute("aria-pressed", String(isMatch));
-    });
-  }
-
-  function filterAndRender() {
-    const q = els.search.value.trim().toLowerCase();
-    const cat = els.category.value;
-    const fmt = els.format.value;
-    const acc = els.access.value;
-    const sortBy = els.sort.value;
-
-    let filtered = allDatasets.filter((ds) => {
-      if (cat && ds.category !== cat) return false;
-      if (fmt && !(ds.formats || []).includes(fmt)) return false;
-      if (acc && ds.access !== acc) return false;
-      if (activeScales.size > 0 && !activeScales.has(ds.scale)) return false;
-      if (q) {
-        const hay = [
-          ds.name,
-          ds.summary,
-          ds.authors_or_org,
-          ds.license,
-          ...(ds.physics_method || []),
-          ...(ds.observables || []),
-          ...(ds.formats || []),
-          ...(ds.domain_tags || []),
-        ]
-          .join(" ")
-          .toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-
-    if (sortBy === "newest") {
-      filtered.sort((a, b) => (b.release_date || "").localeCompare(a.release_date || ""));
-    } else if (sortBy === "tier") {
-      filtered.sort(
-        (a, b) =>
-          (b.verification?.tier || 0) - (a.verification?.tier || 0) ||
-          a.name.localeCompare(b.name)
-      );
-    } else {
-      filtered.sort((a, b) => a.name.localeCompare(b.name));
-    }
-
-    els.resultsMeta.textContent = `Showing ${filtered.length} of ${allDatasets.length} verified datasets`;
-
-    if (filtered.length === 0) {
-      els.tableContainer.hidden = true;
-      els.emptyState.hidden = false;
-      return;
-    }
-
-    els.tableContainer.hidden = false;
-    els.emptyState.hidden = true;
-
-    els.rows.innerHTML = filtered
-      .map((ds) => {
-        const methods = (ds.physics_method || [])
-          .map((m) => `<span class="tag">${esc(m)}</span>`)
-          .join("");
-        const obs = (ds.observables || [])
-          .slice(0, 4)
-          .map((o) => `<span class="tag">${esc(o)}</span>`)
-          .join("");
-        const fmts = (ds.formats || [])
-          .map((f) => `<span class="tag">${esc(f)}</span>`)
-          .join("");
-        const caveats =
-          ds.caveats && ds.caveats.length
-            ? `<div class="ds-caveat">${esc(ds.caveats[0])}</div>`
-            : "";
-        return `
-          <tr>
-            <td>
-              <a class="ds-name" href="${esc(ds.data_url)}" target="_blank" rel="noopener">${esc(ds.name)}</a>
-              <p class="ds-summary">${esc(ds.summary)}</p>
-              ${caveats}
-            </td>
-            <td>
-              <div class="tag-list">${methods}</div>
-              <div class="tag-list" style="margin-top:6px">${obs}</div>
-            </td>
-            <td>
-              <div style="font-variant-numeric:tabular-nums;margin-bottom:6px">${esc(ds.size?.display || "Not stated")}</div>
-              <div class="tag-list">${fmts}</div>
-            </td>
-            <td>
-              <div>${esc(ACCESS_LABELS[ds.access] || ds.access)}</div>
-              <div class="tag" style="margin-top:6px">${esc(ds.license)}</div>
-            </td>
-            <td>
-              <span class="tier-badge">Tier ${esc(ds.verification?.tier)}</span>
-              <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--muted-foreground);margin-top:6px">
-                ${esc(ds.verification?.last_verified)}
-              </div>
-            </td>
-            <td>
-              <div class="row-actions">
-                <a class="mini-btn" href="${esc(ds.data_url)}" target="_blank" rel="noopener">Data</a>
-                ${ds.paper_url ? `<a class="mini-btn" href="${esc(ds.paper_url)}" target="_blank" rel="noopener">Paper</a>` : ""}
-                <button class="mini-btn" type="button" data-detail-id="${esc(ds.id)}">Details</button>
-                <button class="mini-btn" type="button" data-bib-id="${esc(ds.id)}">BibTeX</button>
-              </div>
-            </td>
-          </tr>
-        `;
-      })
-      .join("");
-  }
-
-  function openDetail(id) {
-    const ds = allDatasets.find((d) => d.id === id);
-    if (!ds) return;
-    els.modalKicker.textContent = `${categoryMap[ds.category] || ds.category} / ${ds.scale} / Released ${ds.release_date}`;
-    els.modalTitle.textContent = ds.name;
-
-    const checks = (ds.verification?.checks || [])
-      .map((c) => `<span class="tag">${esc(c)}</span>`)
-      .join("");
-    const caveats =
-      ds.caveats && ds.caveats.length
-        ? `<div class="ds-caveat" style="margin-top:12px">${ds.caveats.map(esc).join("<br>")}</div>`
-        : "";
-    const snippet = ds.loader_snippet
-      ? `<h4 style="margin:16px 0 4px;font-size:13px">Python Loader Snippet</h4><pre class="code-block"><code>${esc(ds.loader_snippet)}</code></pre>`
-      : "";
-
-    els.modalBody.innerHTML = `
-      <p style="margin:0;color:var(--muted-foreground)">${esc(ds.summary)}</p>
-      ${caveats}
-      <dl style="display:grid;grid-template-columns:130px 1fr;gap:8px 14px;margin:16px 0;font-size:13px">
-        <dt style="color:var(--muted-foreground)">Authors / Org</dt><dd style="margin:0">${esc(ds.authors_or_org || "Not stated")}</dd>
-        <dt style="color:var(--muted-foreground)">Size</dt><dd style="margin:0">${esc(ds.size?.display)}</dd>
-        <dt style="color:var(--muted-foreground)">Formats</dt><dd style="margin:0">${esc((ds.formats || []).join(", "))}</dd>
-        <dt style="color:var(--muted-foreground)">Access / License</dt><dd style="margin:0">${esc(ACCESS_LABELS[ds.access] || ds.access)} (${esc(ds.license)})</dd>
-        <dt style="color:var(--muted-foreground)">Verification</dt><dd style="margin:0">Tier ${esc(ds.verification?.tier)} &middot; Verified ${esc(ds.verification?.last_verified)} by ${esc(ds.verification?.verified_by)}</dd>
-      </dl>
-      <div class="tag-list">${checks}</div>
-      ${snippet}
-      <div class="hero-actions" style="margin-top:18px">
-        <a class="btn-primary" href="${esc(ds.data_url)}" target="_blank" rel="noopener">Open dataset</a>
-        ${ds.paper_url ? `<a class="link-arrow" href="${esc(ds.paper_url)}" target="_blank" rel="noopener">Primary paper &rarr;</a>` : ""}
-        ${ds.code_url ? `<a class="link-arrow" href="${esc(ds.code_url)}" target="_blank" rel="noopener">Code &rarr;</a>` : ""}
+  return terms.every(term => searchIndex.get(d.id).includes(term));
+}
+function rank(d) {
+  const pos = featured.indexOf(d.id);
+  return pos < 0 ? featured.length : pos;
+}
+const sorters = {
+  featured: (a, b) => rank(a) - rank(b),
+  name: (a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }),
+  newest: (a, b) => b.release_date.localeCompare(a.release_date),
+  tier: (a, b) => b.verification.tier - a.verification.tier,
+};
+function saveButton(d) {
+  return `<button class="save" data-save="${d.id}" aria-pressed="${saved.has(d.id)}"
+    title="Save dataset" aria-label="Save ${esc(d.name)}">${icon('bookmark')}</button>`;
+}
+function actions(d) {
+  return `<button data-compare="${d.id}" aria-pressed="${comparing.has(d.id)}">
+    ${icon(comparing.has(d.id) ? 'check' : 'compare')}Compare</button>
+    <button data-cite="${d.id}" title="Copy BibTeX">${icon('cite')}Copy BibTeX</button>`;
+}
+function card(d) {
+  const [name, glyph, color] = domains[d.category] || [titles.get(d.category), 'db', '#185af1'];
+  return `<article style="--color:${color}">
+    <div class="figure"><img src="figures/${d.category}.webp" alt="" loading="lazy"></div>
+    ${saveButton(d)}
+    <div class="body">
+      <div class="domain">${icon(glyph)}${esc(name)}</div>
+      <h3><button data-detail="${d.id}">${esc(d.name)}</button></h3>
+      <p>${esc(d.summary)}</p>
+      <div class="tags"><span class="tier">${icon('shield')}Tier ${d.verification.tier}</span>
+        ${d.formats.slice(0, 3).map(f => `<span>${esc(f)}</span>`).join('')}
+        ${d.formats.length > 3 ? `<span>+${d.formats.length - 3}</span>` : ''}
       </div>
-    `;
-    els.modal.showModal();
-  }
-
-  async function boot() {
-    initTheme();
-    try {
-      const resp = await fetch("data/datasets.json");
-      const payload = await resp.json();
-      allDatasets = payload.datasets || [];
-      (payload.categories || []).forEach((c) => {
-        categoryMap[c.id] = c.title;
-        const opt = document.createElement("option");
-        opt.value = c.id;
-        const count = allDatasets.filter((d) => d.category === c.id).length;
-        opt.textContent = `${c.title} (${count})`;
-        els.category.appendChild(opt);
-      });
-
-      const formats = [...new Set(allDatasets.flatMap((d) => d.formats || []))].sort();
-      formats.forEach((f) => {
-        const opt = document.createElement("option");
-        opt.value = f;
-        opt.textContent = f;
-        els.format.appendChild(opt);
-      });
-
-      els.statTotal.textContent = String(allDatasets.length);
-      els.statScales.textContent = String((payload.categories || []).length);
-      els.statOpen.textContent = String(
-        allDatasets.filter((d) => d.access === "open-direct").length
-      );
-
-      filterAndRender();
-    } catch (err) {
-      els.resultsMeta.textContent = "Could not load catalog data.";
-      console.error(err);
+    </div>
+    <div class="actions">${actions(d)}</div>
+  </article>`;
+}
+function render(reset = false) {
+  if (reset) visible = batch;
+  const query = $('#query').value.trim();
+  const terms = normalize(query).split(/\s+/);
+  const sort = sorters[$('#sort').value];
+  const results = records.filter(d => matches(d, terms)).sort((a,b) => sort(a,b) || sorters.name(a,b));
+  const chips = [];
+  for (const [key, options] of selected) {
+    for (const value of options) {
+      chips.push(`<button data-remove="${key}" data-value="${esc(value)}">${esc(label(key,value))}${icon('close')}</button>`);
     }
-
-    ["input", "change"].forEach((ev) => {
-      els.search.addEventListener(ev, filterAndRender);
-      els.category.addEventListener(ev, filterAndRender);
-      els.format.addEventListener(ev, filterAndRender);
-      els.access.addEventListener(ev, filterAndRender);
-      els.sort.addEventListener(ev, filterAndRender);
-    });
-
-    els.scaleChips.addEventListener("click", (e) => {
-      const btn = e.target.closest(".chip");
-      if (!btn) return;
-      const s = btn.dataset.scale;
-      if (!s) {
-        activeScales.clear();
-      } else if (activeScales.has(s)) {
-        activeScales.delete(s);
-      } else {
-        activeScales.add(s);
-      }
-      syncScaleUI();
-      filterAndRender();
-    });
-
-    document.querySelectorAll(".scale-card").forEach((card) => {
-      card.addEventListener("click", () => {
-        const group = (card.dataset.scaleFilter || "").split(",").filter(Boolean);
-        const already =
-          activeScales.size === group.length && group.every((g) => activeScales.has(g));
-        activeScales.clear();
-        if (!already) group.forEach((g) => activeScales.add(g));
-        syncScaleUI();
-        filterAndRender();
-        document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
-      });
-    });
-
-    els.resetBtn.addEventListener("click", () => {
-      els.search.value = "";
-      els.category.value = "";
-      els.format.value = "";
-      els.access.value = "";
-      activeScales.clear();
-      syncScaleUI();
-      filterAndRender();
-    });
-
-    els.rows.addEventListener("click", async (e) => {
-      const detailBtn = e.target.closest("[data-detail-id]");
-      if (detailBtn) {
-        openDetail(detailBtn.dataset.detailId);
-        return;
-      }
-      const bibBtn = e.target.closest("[data-bib-id]");
-      if (bibBtn) {
-        const ds = allDatasets.find((d) => d.id === bibBtn.dataset.bibId);
-        if (ds) {
-          try {
-            await navigator.clipboard.writeText(makeBibtex(ds));
-            showToast(`Copied BibTeX for ${ds.name}`);
-          } catch {
-            showToast("Clipboard unavailable in this browser");
-          }
-        }
-      }
-    });
-
-    els.closeModalBtn.addEventListener("click", () => els.modal.close());
-    els.modal.addEventListener("click", (e) => {
-      if (e.target === els.modal) els.modal.close();
-    });
   }
+  $('#chips').innerHTML = chips.join('');
+  const heading = savedOnly ? 'Saved datasets' : chips.length || query ? 'Search results' : 'All datasets';
+  $('#heading').innerHTML = `${heading} <span>${results.length}</span>`;
+  $('#apply').textContent = `Show ${results.length} results`;
+  $('#saved span').textContent = saved.size || '';
+  $('#compare span').textContent = comparing.size || '';
+  $('#saved').setAttribute('aria-pressed', savedOnly);
+  $('#explore').setAttribute('aria-pressed', !savedOnly);
+  $('#tray').hidden = !comparing.size;
+  $('#tray').innerHTML = `<button data-clear aria-label="Clear comparison">${icon('close')}</button>
+    ${comparing.size} of 4 selected <button class="primary" data-open>Compare ${icon('compare')}</button>`;
+  $('#more').hidden = results.length <= visible;
+  $('#records').innerHTML = results.slice(0, visible).map(card).join('') || (
+    savedOnly && !saved.size
+      ? `<div class="empty">${icon('bookmark')}<h3>No saved datasets yet</h3>
+          <p>Use the bookmark on a dataset to save it in this browser.</p><button class="primary" data-browse>Explore datasets</button></div>`
+      : `<div class="empty">${icon('search')}<h3>No matching datasets</h3>
+          <p>Try a different search or remove a filter.</p><button class="primary" data-reset>Clear search and filters</button></div>`
+  );
+}
 
-  boot();
-})();
+function bibtex(d) {
+  const year = d.release_date.slice(0, 4);
+  const tex = text => text.replace(/[&%_#$]/g, '\\$&');
+  return [
+    `@misc{${d.id.replace(/[^a-z0-9]/gi, '')}${year},`,
+    `  title = {{${tex(d.name)}}},`,
+    d.authors_or_org && `  author = {{${tex(d.authors_or_org)}}},`,
+    `  year = {${year}},`,
+    d.doi && `  doi = {${d.doi}},`,
+    `  url = {${d.data_url}}`,
+    '}',
+  ].filter(Boolean).join('\n');
+}
+async function copy(text, label) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(label + ' copied');
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('aria-label', label);
+    ($('#modal').open ? $('#content') : document.body).append(field);
+    field.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch {}
+    if (ok) { field.remove(); toast(label + ' copied'); }
+    else {
+      field.remove();
+      modal('Copy ' + label, '<textarea readonly aria-label="Select and copy"></textarea>');
+      $('#content textarea').value = text;
+      $('#content textarea').select();
+    }
+  }
+}
+function modal(title, html, mode = '') {
+  $('#modal').className = mode;
+  $('#title').textContent = title;
+  $('#content').innerHTML = html;
+  $('#modal').showModal();
+  $('#modal').scrollTop = 0;
+  $('#close').focus({ preventScroll: true });
+}
+function links(d) {
+  return ['data','paper','code'].map(key => {
+    const url = d[key + '_url'];
+    return url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${key}${icon('external')}</a>` : '';
+  }).join('');
+}
+const attributes = {
+  Domain: d => titles.get(d.category),
+  Scale: d => label('scale', d.scale),
+  Modality: d => d.modality,
+  Methods: d => d.physics_method.join(', '),
+  Observables: d => d.observables.join(', '),
+  Size: d => d.size.display,
+  Formats: d => d.formats.join(', '),
+  Access: d => label('access', d.access),
+  License: d => d.license,
+  Released: d => d.release_date,
+  Attribution: d => d.authors_or_org,
+  DOI: d => d.doi,
+  Verification: d => `Tier ${d.verification.tier} · ${d.verification.last_verified} · ${d.verification.verified_by}`,
+};
+function showDetail(d) {
+  const checks = d.verification.checks.map(c => `<span>${icon('check')}${esc(c)}</span>`);
+  modal(d.name, `
+    <div class="sources">${links(d)}${saveButton(d)}</div>
+    <p>${esc(d.summary)}</p>
+    <div class="actions">${actions(d)}</div>
+    ${d.caveats.length ? `<h3>Caveats</h3><ul>${d.caveats.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+    <dl>${Object.entries(attributes).map(([label, get]) =>
+      `<dt>${label}</dt><dd>${esc(get(d) || '—')}</dd>`).join('')}</dl>
+    <h3>Verification checks</h3><div class="tags">${checks.join('')}</div>
+    ${d.loader_snippet ? `<div class="row"><h3>Loader snippet</h3>
+      <button class="link" data-snippet="${d.id}">Copy code</button></div>
+      <pre><code>${esc(d.loader_snippet)}</code></pre>` : ''}
+    <details><summary>BibTeX ${icon('down')}</summary><pre>${esc(bibtex(d))}</pre></details>`);
+}
+function comparison() {
+  const items = [...comparing].map(id => byId.get(id));
+  if (!items.length) {
+    modal('Compare datasets', `<p>Choose Compare on up to four datasets to see methods, observables, access and caveats side by side.</p>
+      <button class="primary" data-browse>Explore datasets</button>`);
+    return;
+  }
+  const rows = { ...attributes, Caveats: d => d.caveats.join(' ') };
+  modal('Compare datasets', `<div class="scroll"><table>
+    <thead><tr><th>Dataset</th>${items.map(d => `<th scope="col">
+      <button class="link" data-detail="${d.id}">${esc(d.name)}</button>
+      <button data-compare="${d.id}" aria-label="Remove ${esc(d.name)}">${icon('close')}</button>
+      </th>`).join('')}</tr></thead>
+    <tbody><tr><th scope="row">Sources</th>${items.map(d =>
+      `<td><div class="sources">${links(d)}</div><button data-cite="${d.id}">Copy BibTeX</button></td>`).join('')}</tr>
+    ${Object.entries(rows).map(([label,get]) => `<tr><th scope="row">${label}</th>
+      ${items.map(d => `<td>${esc(get(d) || '—')}</td>`).join('')}</tr>`).join('')}
+    </tbody></table></div>`, 'comparison');
+}
+function resetFilters() {
+  $('#query').value = '';
+  for (const options of selected.values()) options.clear();
+  document.querySelectorAll('#groups input').forEach(el => el.checked = false);
+  render(true);
+}
+function browse(onlySaved) {
+  $('#modal').close();
+  savedOnly = onlySaved;
+  resetFilters();
+  $('#catalog').scrollIntoView();
+}
+function updateAction(button, d) {
+  const { save, compare } = button.dataset;
+  if (save) {
+    if (saved.has(save)) saved.delete(save);
+    else saved.add(save);
+    store('saved', JSON.stringify([...saved]));
+  } else {
+    if (comparing.has(compare)) comparing.delete(compare);
+    else if (comparing.size < 4) comparing.add(compare);
+    else return toast('Remove a dataset before adding a fifth.');
+  }
+  render();
+  if ($('#modal').open) {
+    if ($('#modal').classList.contains('comparison')) comparison();
+    else {
+      button.setAttribute('aria-pressed', save ? saved.has(save) : comparing.has(compare));
+      if (compare) button.innerHTML = icon(comparing.has(compare) ? 'check' : 'compare') + 'Compare';
+    }
+  } else {
+    const selector = save ? `[data-save="${d.id}"]` : `[data-compare="${d.id}"]`;
+    $(selector)?.focus({ preventScroll: true });
+  }
+}
+document.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const data = button.dataset;
+  if ('reset' in data) resetFilters();
+  if ('browse' in data) browse(false);
+  if ('clear' in data) { comparing.clear(); render(); }
+  if ('open' in data) comparison();
+  if (data.detail) showDetail(byId.get(data.detail));
+  if (data.cite) copy(bibtex(byId.get(data.cite)), 'BibTeX');
+  if (data.snippet) copy(byId.get(data.snippet).loader_snippet, 'Loader snippet');
+  if (data.save || data.compare) updateAction(button, byId.get(data.save || data.compare));
+  if (data.remove) {
+    selected.get(data.remove).delete(data.value);
+    document.querySelectorAll('#groups input').forEach(el => {
+      if (el.name === data.remove && el.value === data.value) el.checked = false;
+    });
+    render(true);
+  }
+});
+$('#groups').onchange = ({target}) => {
+  const options = selected.get(target.name);
+  if (target.checked) options.add(target.value);
+  else options.delete(target.value);
+  render(true);
+};
+$('#explore').onclick = () => browse(false);
+$('#saved').onclick = () => browse(true);
+$('#compare').onclick = comparison;
+$('#verification').onclick = () => modal('Verification standard', `
+  <p>Each record lists its checks, verifier and verification date. Verification describes the evidence collected at that time. Access terms and upstream files can change.</p>
+  <h3>Catalog checks</h3><p>The builder validates required metadata and checks for duplicate identifiers, URLs and DOIs.</p>
+  <h3>Tier 2 · Source cross-check</h3><p>Records are checked against the host and primary paper. Inspect the individual checks and caveats before using a dataset.</p>
+  <h3>Tier 3 · Sample parsed</h3><p>This tier also requires downloading and parsing a sample. Neither tier establishes that the scientific results were reproduced.</p>
+  <a class="link" href="https://github.com/HeshamFS/awesome-matsim-datasets#verification-standard" target="_blank" rel="noopener">Read the verification standard ↗</a>`);
+$('#close').onclick = () => $('#modal').close();
+$('#showFilters').onclick = () => {
+  $('#drawer').append($('#filters'));
+  $('#drawer').showModal();
+};
+$('#apply').onclick = () => $('#drawer').close();
+$('#drawer').onclose = () => $('#catalog').prepend($('#filters'));
+matchMedia('(min-width: 981px)').onchange = e => { if (e.matches) $('#drawer').close(); };
+document.querySelectorAll('dialog').forEach(dialog => dialog.onclick = e => {
+  if (e.target !== dialog) return;
+  const box = dialog.getBoundingClientRect();
+  if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) dialog.close();
+});
+$('#query').oninput = $('#sort').onchange = () => render(true);
+const compact = matchMedia('(max-width: 370px)');
+function searchHint() {
+  $('#query').placeholder = compact.matches ? 'Search datasets, methods...' : 'Search datasets, methods, materials...';
+}
+compact.onchange = searchHint;
+searchHint();
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && !e.ctrlKey && !e.metaKey && !$('dialog[open]') && e.target !== $('#query')) {
+    e.preventDefault();
+    $('#query').focus();
+  }
+});
+$('#more').onclick = () => {
+  visible += batch;
+  render();
+  $('#records').children[visible - batch]?.querySelector('[data-detail]').focus({ preventScroll:true });
+};
+function layout(list) {
+  $('#records').classList.toggle('listView', list);
+  $('#grid').setAttribute('aria-pressed', !list);
+  $('#list').setAttribute('aria-pressed', list);
+}
+$('#grid').onclick = () => layout(false);
+$('#list').onclick = () => layout(true);
+
+async function load() {
+  const response = await fetch('data/datasets.json');
+  if (!response.ok) throw Error(response.status);
+  const catalog = await response.json();
+  records = catalog.datasets;
+  for (const c of catalog.categories) titles.set(c.id, c.title);
+  for (const d of records) {
+    byId.set(d.id, d);
+    searchIndex.set(d.id, normalize([d.name, d.id, titles.get(d.category), d.summary, d.domain_tags,
+      d.physics_method, d.observables, d.scale, d.formats, d.modality, d.license, d.authors_or_org,
+      d.doi, d.access, d.caveats, d.release_date].flat().join(' ')));
+  }
+  try {
+    for (const id of JSON.parse(localStorage.getItem('matsim-saved') || '[]')) {
+      if (byId.has(id)) saved.add(id);
+    }
+  } catch {}
+  $('#subtitle').innerHTML = `Explore <strong>${records.length} verified datasets</strong> across <strong>${titles.size} simulation domains</strong>.`;
+  buildFilters();
+  render();
+}
+load().catch(error => {
+  console.error(error);
+  $('#heading').textContent = 'Catalog unavailable';
+  $('#records').innerHTML = '<p>Unable to load the catalog. <a class="link" href="./">Retry</a></p>';
+});

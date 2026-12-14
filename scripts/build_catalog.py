@@ -3,7 +3,7 @@
 
 Reads verified YAML files under data/datasets/ and generates:
   - README.md
-  - assets/coverage.svg (Okabe-Ito scientific bar chart of real counts)
+  - assets/coverage.svg (dataset counts by simulation domain)
   - catalog/datasets.json
   - catalog/datasets.csv
   - catalog/llms.txt
@@ -73,18 +73,17 @@ CATEGORIES = [
     ),
 ]
 
-# Okabe-Ito color-vision-safe series (from design-presets / scientific.css)
-OKABE_ITO = [
-    "#0072b2",
-    "#009e73",
-    "#e69f00",
-    "#56b4e9",
-    "#d55e00",
-    "#cc79a7",
-    "#2e6b66",
-    "#173f35",
-    "#785200",
-]
+DOMAIN_COLORS = {
+    "electronic-dft": "#185af1",
+    "mlip-atomistic": "#8043da",
+    "md-polymers-soft-matter": "#ba337e",
+    "microstructure-phase-field": "#c44150",
+    "continuum-fem-mechanics": "#c05515",
+    "multiphysics-cfd-process": "#00877f",
+    "experimental-validation": "#6852be",
+    "apis-platforms-standards": "#047ca8",
+    "agents-llm-benchmarks": "#955914",
+}
 
 ACCESS_LABELS = {
     "open-direct": "Open (direct)",
@@ -105,55 +104,35 @@ def xml_escape(text: str) -> str:
 
 
 def render_coverage_svg(records: list[dict]) -> str:
+    """Compare domains on a common linear scale, with a value label for each bar."""
     counts = Counter(r["category"] for r in records)
-    tier_counts = Counter(r["verification"]["tier"] for r in records)
-    max_count = max(counts.values()) if counts else 1
-
-    width = 960
-    left_label_x = 24
-    bar_x = 340
-    bar_max_w = 530
-    row_h = 34
-    top_y = 76
-    height = top_y + len(CATEGORIES) * row_h + 62
-
+    tiers = Counter(r["verification"]["tier"] for r in records)
+    peak = max(counts.values(), default=1)
+    height = 128 + len(CATEGORIES) * 44
     lines = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" fill="none" role="img" aria-label="Verified dataset coverage by physics scale">',
-        f'  <rect width="{width}" height="{height}" rx="10" fill="#fcfaf4" stroke="#d8ded4" stroke-width="1.2" />',
-        '  <text x="24" y="34" fill="#143b35" font-family="Arimo, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Verified Dataset Coverage by Simulation Scale</text>',
-        f'  <text x="24" y="54" fill="#53665e" font-family="Arimo, Helvetica, Arial, sans-serif" font-size="12">Total verified records: {len(records)}  |  Tier 3 (sample-parsed): {tier_counts.get(3, 0)}  |  Tier 2 (paper + API cross-checked): {tier_counts.get(2, 0)}</text>',
-        f'  <line x1="24" y1="64" x2="{width - 24}" y2="64" stroke="#d8ded4" stroke-width="1" />',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 {height}" '
+        'role="img" aria-labelledby="heading summary" font-family="Manrope, Segoe UI, Arial, sans-serif">',
+        f'<rect width="1100" height="{height}" rx="16" fill="#f3f7ff"/>',
+        '<text id="heading" x="30" y="46" font-weight="700" font-size="26" '
+        'fill="#101c34">Dataset coverage by domain</text>',
+        f'<text id="summary" x="30" y="76" font-size="16" fill="#415778">'
+        f'{len(records)} verified datasets  ·  {tiers[2]} source cross-checks at Tier 2'
+        f'  ·  {tiers[3]} sample parses at Tier 3</text>',
+        '<path d="M30 98H1070" stroke="#cfddf1"/>',
     ]
-
-    for idx, (cat_id, cat_title, _) in enumerate(CATEGORIES):
-        y = top_y + idx * row_h
-        cnt = counts.get(cat_id, 0)
-        bar_w = int(round((cnt / max_count) * bar_max_w)) if cnt > 0 else 0
-        color = OKABE_ITO[idx % len(OKABE_ITO)]
-        short_label = cat_title.split("&")[0].strip() if len(cat_title) > 40 else cat_title
-        if len(cat_title) <= 44:
-            short_label = cat_title
-        lines.append(
-            f'  <text x="{left_label_x}" y="{y + 18}" fill="#143b35" font-family="Arimo, Helvetica, Arial, sans-serif" font-size="12.5">{xml_escape(short_label)}</text>'
-        )
-        lines.append(
-            f'  <rect x="{bar_x}" y="{y + 5}" width="{bar_max_w}" height="18" rx="4" fill="#efece4" />'
-        )
-        if bar_w > 0:
-            lines.append(
-                f'  <rect x="{bar_x}" y="{y + 5}" width="{max(bar_w, 8)}" height="18" rx="4" fill="{color}" />'
-            )
-        lines.append(
-            f'  <text x="{bar_x + bar_max_w + 14}" y="{y + 18}" fill="#143b35" font-family="Liberation Mono, Consolas, monospace" font-size="12.5" font-weight="600">{cnt}</text>'
-        )
-
-    footer_y = top_y + len(CATEGORIES) * row_h + 26
-    lines.append(
-        f'  <line x1="24" y1="{footer_y - 16}" x2="{width - 24}" y2="{footer_y - 16}" stroke="#d8ded4" stroke-width="1" />'
-    )
-    lines.append(
-        f'  <text x="24" y="{footer_y + 4}" fill="#53665e" font-family="Liberation Mono, Consolas, monospace" font-size="10.5">Auto-generated from data/datasets/*.yaml by scripts/build_catalog.py (Okabe-Ito palette). Zero invented metrics.</text>'
-    )
+    for i, (key, title, _) in enumerate(CATEGORIES):
+        y = 130 + 44 * i
+        count = counts[key]
+        width = 460 * count / peak
+        lines.extend([
+            f'<text x="30" y="{y}" font-size="16" font-weight="500" '
+            f'fill="#1a2943">{xml_escape(title)}</text>',
+            f'<rect x="555" y="{y - 14}" width="460" height="17" rx="5" fill="#e1eaf9"/>',
+            f'<rect x="555" y="{y - 14}" width="{width:.2f}" height="17" rx="5" '
+            f'fill="{DOMAIN_COLORS[key]}"/>',
+            f'<text x="1070" y="{y}" text-anchor="end" font-weight="700" '
+            f'font-size="17" fill="#101c34">{count}</text>',
+        ])
     lines.append("</svg>\n")
     return "\n".join(lines)
 
@@ -194,32 +173,12 @@ def render_readme(records: list[dict]) -> str:
         "",
         "Unlike static hand-edited Markdown tables, every entry lives in its own schema-validated YAML file under `data/datasets/`, passes automated host-API and paper cross-checks before merge, and builds this `README.md`, `catalog/datasets.json`, `catalog/datasets.csv`, `catalog/llms.txt`, and the interactive GitHub Pages explorer automatically.",
         "",
-        "## At a Glance",
+        "## Domain Directory",
         "",
-        "| Metric | Count |",
-        "|---|---:|",
-        f"| Verified datasets | **{len(records)}** |",
-        f"| Physics scales / sections | **{len(CATEGORIES)}** |",
-        f"| Direct open download (no login) | **{open_direct}** |",
-        f"| Tier 3 (sample download & parse verified) | **{tier_counts.get(3, 0)}** |",
-        f"| Tier 2 (live host API + paper cross-verified) | **{tier_counts.get(2, 0)}** |",
+        f"All **{len(records)} verified datasets** ({open_direct} open direct download, {tier_counts.get(2, 0)} Tier 2, {tier_counts.get(3, 0)} Tier 3) across **{len(CATEGORIES)} simulation domains**. For live search, faceted filtering, side-by-side comparison, and one-click BibTeX, open the **[Interactive Explorer](https://heshamfs.github.io/awesome-matsim-datasets/)**.",
         "",
-        '<p align="center">',
-        '  <img src="assets/coverage.svg" alt="Verified dataset coverage by simulation scale" width="100%" />',
-        "</p>",
-        "",
-        "## Verification Standard",
-        "",
-        "Every entry placed on `main` passes a multi-stage verification pipeline:",
-        "",
-        "1. **Pass 1 (Schema, Deduplication & Hygiene):** Validated against [`schema/dataset.schema.json`](schema/dataset.schema.json) via `scripts/validate.py` (no blank formats/sizes/licenses, no duplicate URLs/DOIs/record IDs, HTTPS-only, no URL shorteners).",
-        "2. **Pass 2 (Live Host API & Provenance Check):** Verified live via `scripts/verify_sources.py` against Zenodo, Figshare, Hugging Face Hub, GitHub, Crossref/DOI, DataCite, and arXiv APIs.",
-        "3. **Pass 3 (Independent Scientific Cross-Check):** Methods, observables, license terms, and caveats (such as MLIP-relaxed vs. DFT or non-commercial restrictions) are checked directly against the primary paper and data manifest.",
-        "",
-        "**Verification tiers:** `T2` = Pass 1 + Pass 2 + independent paper/manifest audit (minimum bar for `main`). `T3` = `T2` plus sample file download/parse verification with a Python loader snippet.",
-        "",
-        "## Contents",
-        "",
+        "| Domain | Count | Representative Datasets |",
+        "|---|---:|---|",
     ]
 
     for idx, (cat_id, cat_title, _) in enumerate(CATEGORIES, start=1):
@@ -234,14 +193,28 @@ def render_readme(records: list[dict]) -> str:
         )
         while "--" in anchor:
             anchor = anchor.replace("--", "-")
-        cnt = len(by_cat[cat_id])
-        lines.append(f"- [{idx}. {cat_title}](#{anchor}) ({cnt})")
+        items = by_cat[cat_id]
+        sample_names = ", ".join(r["name"] for r in items[:3])
+        lines.append(
+            f"| [{idx}. {cat_title}](#{anchor}) | **{len(items)}** | {md_escape(sample_names)} |"
+        )
 
     lines.extend(
         [
-            "- [Use Programmatically or with AI Agents](#use-programmatically-or-with-ai-agents)",
-            "- [Contributing](#contributing)",
-            "- [Citation & License](#citation--license)",
+            "",
+            '<p align="center">',
+            '  <img src="assets/coverage.svg" alt="Verified dataset coverage by simulation domain" width="100%" />',
+            "</p>",
+            "",
+            "## Verification Standard",
+            "",
+            "Every entry placed on `main` passes a multi-stage verification pipeline:",
+            "",
+            "1. **Pass 1 (Schema, Deduplication & Hygiene):** Validated against [`schema/dataset.schema.json`](schema/dataset.schema.json) via `scripts/validate.py` (no blank formats/sizes/licenses, no duplicate URLs/DOIs/record IDs, HTTPS-only, no URL shorteners).",
+            "2. **Pass 2 (Live Host API & Provenance Check):** Verified live via `scripts/verify_sources.py` against Zenodo, Figshare, Hugging Face Hub, GitHub, Crossref/DOI, DataCite, and arXiv APIs.",
+            "3. **Pass 3 (Independent Scientific Cross-Check):** Methods, observables, license terms, and caveats (such as MLIP-relaxed vs. DFT or non-commercial restrictions) are checked directly against the primary paper and data manifest.",
+            "",
+            "**Verification tiers:** `T2` = Pass 1 + Pass 2 + independent paper/manifest audit (minimum bar for `main`). `T3` = `T2` plus sample file download/parse verification with a Python loader snippet.",
             "",
         ]
     )
@@ -252,28 +225,35 @@ def render_readme(records: list[dict]) -> str:
         lines.append("")
         lines.append(cat_desc)
         lines.append("")
+        lines.append("<details>")
         lines.append(
-            "| Dataset | Method | Observables | Size | Formats | Access & License | Links | Tier |"
+            f"<summary><strong>Browse {len(items)} verified datasets in {cat_title}</strong></summary>"
         )
-        lines.append("|---|---|---|---|---|---|---|---|")
+        lines.append("")
         for r in items:
-            methods = ", ".join(r["physics_method"])
-            obs = ", ".join(r["observables"][:4])
-            fmts = ", ".join(r["formats"])
-            acc = f"{ACCESS_LABELS[r['access']]} (`{r['license']}`)"
+            methods = ", ".join(r["physics_method"][:3])
+            fmts = ", ".join(r["formats"][:3])
+            meta_parts = [
+                f"`{methods}`",
+                f"`{r['size']['display']}`",
+                f"`{fmts}`",
+                f"`{ACCESS_LABELS[r['access']]} / {r['license']}`",
+                f"`T{r['verification']['tier']}`",
+            ]
             links = [f"[Data]({r['data_url']})"]
             if r.get("paper_url"):
                 links.append(f"[Paper]({r['paper_url']})")
-            if r.get("code_url"):
+            if r.get("code_url") and r["code_url"] != r["data_url"]:
                 links.append(f"[Code]({r['code_url']})")
-            caveat_note = ""
-            if r.get("caveats"):
-                caveat_note = f" *Note: {md_escape(r['caveats'][0])}*"
-            name_cell = f"**[{md_escape(r['name'])}]({r['data_url']})**<br>{md_escape(r['summary'])}{caveat_note}"
-            tier_badge = f"`T{r['verification']['tier']}`"
             lines.append(
-                f"| {name_cell} | {md_escape(methods)} | {md_escape(obs)} | {md_escape(r['size']['display'])} | {md_escape(fmts)} | {acc} | {' / '.join(links)} | {tier_badge} |"
+                f"- **[{r['name']}]({r['data_url']})** {' '.join(meta_parts)} &middot; {' &middot; '.join(links)}"
             )
+            summary_line = r["summary"].replace("\n", " ").strip()
+            if r.get("caveats"):
+                summary_line += f" *Caveat: {r['caveats'][0].strip()}*"
+            lines.append(f"  <br>{summary_line}")
+        lines.append("")
+        lines.append("</details>")
         lines.append("")
 
     lines.extend(
