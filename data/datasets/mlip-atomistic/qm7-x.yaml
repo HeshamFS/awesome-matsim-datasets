@@ -1,0 +1,43 @@
+id: qm7-x
+name: QM7-X
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: Exhaustive sampling of GDB-13 isomers and their distorted geometries with 42 global and atomic
+  properties at PBE0+MBD, a standard benchmark for multi-property and force learning. Named in the quantum-machine.org
+  TODO.
+physics_method:
+- DFT-PBE
+- CFD-LES
+- Benchmark
+observables:
+- forces
+- structures
+- materials-properties
+size:
+  display: ~4.2M structures, 42 properties
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Other
+access: open-direct
+license: Not-Stated
+data_url: https://zenodo.org/records/4288677
+paper_url: null
+code_url: null
+doi: null
+release_date: 2021-02
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: zenodo
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

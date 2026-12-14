@@ -1,0 +1,40 @@
+id: materials-cloud-mc2d
+name: Materials Cloud MC2D
+category: electronic-dft
+scale: electronic
+modality: computational
+summary: 2D candidates obtained by screening layered 3D compounds for exfoliability, with relaxed monolayers
+  and electronic properties; the 2023 ACS Nano expansion is the current release. Second part of the Materials
+  Cloud TODO.
+physics_method:
+- DFT
+observables:
+- energy
+- crystal-structure
+size:
+  display: 2,683 2D materials
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- JSON
+access: open-direct
+license: Not-Stated
+data_url: https://mc2d.materialscloud.org/
+paper_url: null
+code_url: null
+doi: null
+release_date: 2023-06
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: materials-cloud
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

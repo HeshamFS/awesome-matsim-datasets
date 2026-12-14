@@ -1,0 +1,40 @@
+id: automat
+name: AutoMat
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: Tests whether coding agents can reproduce specific numerical claims from published computational
+  materials papers end to end; the best agent setup reaches 54.1% success. Data on Hugging Face (jhu-clsp/AutoMat),
+  revised in Sept 2026.
+physics_method:
+- AI-Benchmark
+observables:
+- benchmark-tasks
+size:
+  display: 85 claims / 10 papers (74 public)
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Parquet
+access: open-registration
+license: Not-Stated
+data_url: https://github.com/JHU-CLSP/AutoMat
+paper_url: null
+code_url: https://github.com/JHU-CLSP/AutoMat
+doi: null
+release_date: 2026-05
+authors_or_org: See primary paper / repository
+caveats:
+- Requires registration, login, or an API key to download or query.
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

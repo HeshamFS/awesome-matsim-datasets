@@ -1,0 +1,39 @@
+id: garden
+name: Garden (Globus Labs)
+category: apis-platforms-standards
+scale: platform
+modality: platform
+summary: NSF-funded hub for citable, runnable models; the first release focused on MLIPs (MACE, MatterSim,
+  SevenNet) served through TorchSim on HPC endpoints such as ALCF. Complements the dataset hubs by giving
+  one-line access to models for evaluating them.
+physics_method:
+- Materials-Platform
+observables:
+- materials-properties
+size:
+  display: 100+ models
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Web-API
+access: open-direct
+license: Not-Stated
+data_url: https://thegardens.ai/
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-10
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: other
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

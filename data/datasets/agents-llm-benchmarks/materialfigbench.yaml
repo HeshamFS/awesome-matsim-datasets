@@ -1,0 +1,40 @@
+id: materialfigbench
+name: MaterialFigBench
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: Textbook-derived multimodal problems that require reading phase diagrams, stress-strain curves,
+  Arrhenius plots and diffraction patterns, with expert-defined answer ranges for numerical answers.
+physics_method:
+- Diffraction
+observables:
+- stress
+- diffraction
+- stress-strain
+size:
+  display: 137 problems
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- PNG-TIFF
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/omron-sinicx/MaterialFigBench
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-03
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

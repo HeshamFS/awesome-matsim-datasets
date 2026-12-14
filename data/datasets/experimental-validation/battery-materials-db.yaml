@@ -1,0 +1,41 @@
+id: battery-materials-db
+name: Battery Materials DB (ChemDataExtractor)
+category: experimental-validation
+scale: experimental
+modality: hybrid
+summary: Flagship ChemDataExtractor auto-generated database and the most cited text-mined battery set;
+  also the basis of BatteryBERT/BatteryDataExtractor work. Code at github.com/ShuHuang/batterydatabase.
+physics_method:
+- Text-Mining
+observables:
+- energy
+- battery-cycling
+size:
+  display: 292,313 records
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- JSON
+- CSV
+- SQLite
+access: open-direct
+license: Not-Stated
+data_url: https://doi.org/10.6084/m9.figshare.11888115
+paper_url: null
+code_url: null
+doi: 10.6084/m9.figshare.11888115
+release_date: 2020-08
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: figshare
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

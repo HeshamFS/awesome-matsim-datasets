@@ -1,0 +1,40 @@
+id: misato
+name: MISATO
+category: md-polymers-soft-matter
+scale: atomistic
+modality: computational
+summary: Couples curated experimental protein-ligand structures with explicit-water MD traces and semiempirical
+  electronic properties, enabling dynamics-aware affinity and binding-site models (Nature Computational
+  Science, May 2024).
+physics_method:
+- CFD-LES
+- SEM
+observables:
+- structures
+size:
+  display: 19,443 complexes with MD + QM
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- HDF5
+access: open-direct
+license: Not-Stated
+data_url: https://zenodo.org/records/7711953
+paper_url: null
+code_url: null
+doi: null
+release_date: 2024-05
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: zenodo
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

@@ -1,0 +1,42 @@
+id: materials-project-api-2
+name: Materials Project API (mp-api + MCP server)
+category: apis-platforms-standards
+scale: platform
+modality: platform
+summary: 'The MP dataset is listed, but its programmatic access is not: since mp-api v0.46.0 (Jan 2026)
+  the official client ships an MCP server (search/fetch tools) so LLM agents can query MP directly. Database
+  v2026.04.13 (live Jun 2026) moved core data.'
+physics_method:
+- CFD-LES
+- LLM-Evaluation
+- Web-API
+observables:
+- materials-properties
+size:
+  display: 280k+ materials / 577k+ molecules
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- JSON
+- Web-API
+access: open-direct
+license: Not-Stated
+data_url: https://api.materialsproject.org/docs
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-01
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

@@ -1,0 +1,40 @@
+id: ether0-benchmark
+name: ether0 Benchmark
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: FutureHouse test set for the ether0 RL-trained chemistry model where every answer is a molecule
+  checked by programmatic verifiers (reaction prediction, constrained design, solubility edits, IUPAC
+  to SMILES, safety/ADME MCQs); reward functions are open.
+physics_method:
+- CFD-LES
+- Benchmark
+observables:
+- stress-strain
+size:
+  display: 325 questions
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Parquet
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/futurehouse/ether0-benchmark
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-06
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

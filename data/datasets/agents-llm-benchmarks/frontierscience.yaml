@@ -1,0 +1,40 @@
+id: frontierscience
+name: FrontierScience
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: OpenAI's expert-level science benchmark with an olympiad track (IChO-level problems) and a rubric-graded
+  research track; chemistry is a large share of the open gold set and it is now a standard frontier-model
+  reporting benchmark.
+physics_method:
+- Benchmark
+observables:
+- benchmark-tasks
+size:
+  display: 160 gold questions
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Parquet
+- JSON
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/openai/frontierscience
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-12
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

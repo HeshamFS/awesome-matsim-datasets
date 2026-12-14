@@ -1,0 +1,39 @@
+id: oc20-mads-oc20-slabs
+name: OC20-mAds / OC20-Slabs
+category: md-polymers-soft-matter
+scale: atomistic
+modality: computational
+summary: New OC20 extensions released with Meta's UMA model to capture coverage and co-adsorption effects
+  and clean-surface energetics; part of the UMA training mixture.
+physics_method:
+- Molecular-Dynamics
+observables:
+- adsorption
+- catalysis
+size:
+  display: 21.8M + 18.3M frames
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Other
+access: open-direct
+license: Not-Stated
+data_url: https://github.com/facebookresearch/fairchem/blob/main/docs/catalysts/datasets/oc20_mads.md
+paper_url: null
+code_url: https://github.com/facebookresearch/fairchem/blob/main/docs/catalysts/datasets/oc20_mads.md
+doi: null
+release_date: 2025-06
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

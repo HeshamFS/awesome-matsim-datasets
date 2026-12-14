@@ -1,0 +1,43 @@
+id: co2-reduction-electrocatalyst-corpus
+name: CO2 Reduction Electrocatalyst Corpus
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: One of the few open text-mined catalysis datasets, pairing a human benchmark corpus with an LLM-extended
+  corpus (doi 10.57760/sciencedb.13292) and structured catalyst synthesis steps (10.57760/sciencedb.13293).
+physics_method:
+- Text-Mining
+- Benchmark
+- LLM-Evaluation
+observables:
+- structures
+- catalysis
+- synthesis
+size:
+  display: 6,985 expert records + LLM corpus
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- JSON
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://doi.org/10.57760/sciencedb.13290
+paper_url: null
+code_url: null
+doi: 10.57760/sciencedb.13290
+release_date: 2024-04
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

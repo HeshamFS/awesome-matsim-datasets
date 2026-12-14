@@ -1,0 +1,40 @@
+id: pdeinvbench
+name: PDEInvBench
+category: multiphysics-cfd-process
+scale: continuum
+modality: computational
+summary: Benchmark for mapping observed solution fields back to physical parameters across five PDE systems,
+  with in-distribution and two out-of-distribution evaluation tiers at multiple resolutions (TMLR 2026).
+  Fills the inverse-problem gap that forward-only.
+physics_method:
+- TEM
+- Benchmark
+observables:
+- turbulence
+size:
+  display: '>1.2M simulations / ~2.3 TB'
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- HDF5
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/DabbyOWL/PDE_Inverse_Problem_Benchmarking
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-05
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

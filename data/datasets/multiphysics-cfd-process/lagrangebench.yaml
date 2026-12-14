@@ -1,0 +1,38 @@
+id: lagrangebench
+name: LagrangeBench
+category: multiphysics-cfd-process
+scale: continuum
+modality: computational
+summary: NeurIPS 2023 D&B suite of 2D and 3D SPH flows (Taylor-Green, Poiseuille, lid-driven cavity, dam
+  break) with JAX GNN baselines. The standard particle-based counterpart to grid PDE benchmarks.
+physics_method:
+- Benchmark
+observables:
+- pde-fields
+size:
+  display: 7 datasets / 8.4 GB
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Other
+access: open-direct
+license: Not-Stated
+data_url: https://github.com/tumaer/lagrangebench
+paper_url: null
+code_url: https://github.com/tumaer/lagrangebench
+doi: null
+release_date: 2023-09
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

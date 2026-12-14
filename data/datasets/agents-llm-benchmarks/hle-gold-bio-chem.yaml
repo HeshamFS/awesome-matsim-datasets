@@ -1,0 +1,40 @@
+id: hle-gold-bio-chem
+name: HLE Gold Bio/Chem
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: FutureHouse audit found about 29% of HLE text-only chemistry/biology answers conflict with the
+  literature; this gold subset keeps only questions that passed expert and agent validation, making it
+  the cleaner way to report HLE chemistry.
+physics_method:
+- Literature-Mining
+observables:
+- benchmark-tasks
+size:
+  display: Validated HLE subset
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Parquet
+access: open-registration
+license: Not-Stated
+data_url: https://huggingface.co/datasets/futurehouse/hle-gold-bio-chem
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-07
+authors_or_org: See primary paper / repository
+caveats:
+- Requires registration, login, or an API key to download or query.
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

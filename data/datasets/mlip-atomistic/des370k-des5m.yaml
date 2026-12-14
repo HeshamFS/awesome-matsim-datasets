@@ -1,0 +1,39 @@
+id: des370k-des5m
+name: DES370K / DES5M
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: D. E. Shaw Research gold-standard interaction energies, the reference for training and benchmarking
+  intermolecular terms of MLIPs and force fields. In the OpenQDC interaction collection; DES5M is at zenodo.org/records/5706002.
+physics_method:
+- CCSD(T)
+- Benchmark
+observables:
+- forces
+size:
+  display: 370k CCSD(T) + ~5M SNS-MP2 dimer geometries
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://zenodo.org/records/5676266
+paper_url: null
+code_url: null
+doi: null
+release_date: 2021-02
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: zenodo
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

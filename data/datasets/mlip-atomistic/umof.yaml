@@ -1,0 +1,42 @@
+id: umof
+name: uMOF
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: Largest r2SCAN-D4 MOF DFT set to date (empty and gas-loaded frameworks, EOS, finite-temperature
+  MD) from the Persson group, paired with an LLM-mined experimental benchmark and fine-tuned MACE models.
+  Fills the gap beyond CoRE MOF/QMOF/ODAC23 at a.
+physics_method:
+- DFT-r2SCAN
+- DFT
+- TEM
+- Benchmark
+observables:
+- materials-properties
+size:
+  display: 85,524 r2SCAN-D4 configs / 19,950 MOFs
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Other
+access: open-direct
+license: Not-Stated
+data_url: https://doi.org/10.6084/m9.figshare.33311829
+paper_url: null
+code_url: null
+doi: 10.6084/m9.figshare.33311829
+release_date: 2026-09
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: figshare
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

@@ -1,0 +1,42 @@
+id: quantumpioneer
+name: QuantumPioneer
+category: md-polymers-soft-matter
+scale: atomistic
+modality: computational
+summary: Reaction-centered open-shell database with ωB97X-D/def2-SVP geometries, DLPNO-CCSD(T)-F12d single
+  points, COSMO-RS solvation and TST kinetics for H-transfer chemistry (MIT Green group; JACS, Aug 2026).
+  Fills the gap in radical thermochemistry, barrier.
+physics_method:
+- CCSD(T)
+- CFD-RANS
+observables:
+- trajectories
+- materials-properties
+size:
+  display: 348k species / 167k HAT TSs / >100M solvation values
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Parquet
+- CSV
+access: open-direct
+license: MIT
+data_url: https://zenodo.org/records/20060606
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-05
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: zenodo
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

@@ -1,0 +1,41 @@
+id: matcha
+name: MatCha
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: EMNLP 2025 multimodal benchmark spanning four stages of materials research (microscopy, diffraction,
+  spectra and more); shows large gaps between MLLMs and human experts on characterization images.
+physics_method:
+- Diffraction
+- Benchmark
+- LLM-Evaluation
+observables:
+- diffraction
+- spectra
+size:
+  display: 1,500 questions / 21 tasks
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- JSON
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/FreedomIntelligence/MatCha
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-09
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

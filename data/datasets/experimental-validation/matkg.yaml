@@ -1,0 +1,40 @@
+id: matkg
+name: MatKG
+category: experimental-validation
+scale: experimental
+modality: hybrid
+summary: Largest open materials knowledge graph (Scientific Data 2024), linking materials to properties,
+  applications, characterization and synthesis methods, with notebooks for Wikidata and Materials Project
+  linking. A standard resource for KG-augmented LLMs.
+physics_method:
+- CFD-LES
+- LLM-Evaluation
+observables:
+- synthesis
+size:
+  display: ~3.5M triples / 150k+ entities
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://zenodo.org/records/10144972
+paper_url: null
+code_url: null
+doi: null
+release_date: 2023-11
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: zenodo
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

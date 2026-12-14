@@ -1,0 +1,38 @@
+id: proteingym
+name: ProteinGym
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: Standard benchmark for protein language and fitness models with zero-shot and supervised leaderboards
+  (v1.3 adds more baselines); complements the protein-design benchmarks already listed (PDBench, PDB-Struct).
+physics_method:
+- Benchmark
+observables:
+- experimental-properties
+size:
+  display: ~2.7M variants / 217 DMS assays
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Other
+access: open-direct
+license: Not-Stated
+data_url: https://proteingym.org
+paper_url: null
+code_url: null
+doi: null
+release_date: 2023-12
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

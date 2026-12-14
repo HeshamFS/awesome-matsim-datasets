@@ -1,0 +1,40 @@
+id: pistachio
+name: Pistachio (NextMove)
+category: apis-platforms-standards
+scale: platform
+modality: platform
+summary: 'Reference only: the commercial successor to the open USPTO-Lowe extraction and the most common
+  closed training set behind industrial retrosynthesis models; useful context next to Reaxys and CAS in
+  the proprietary table.'
+physics_method:
+- Materials-Platform
+observables:
+- synthesis
+size:
+  display: 21M+ reactions
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Web-API
+access: proprietary
+license: Proprietary
+data_url: https://www.nextmovesoftware.com/pistachio.html
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-06
+authors_or_org: See primary paper / repository
+caveats:
+- Proprietary or commercial-tier resource; check provider terms for academic or free-subset access.
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: other
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

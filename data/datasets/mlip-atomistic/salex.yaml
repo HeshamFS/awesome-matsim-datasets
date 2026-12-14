@@ -1,0 +1,43 @@
+id: salex
+name: sAlex (train + val)
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: Meta FAIR's de-duplicated Alexandria trajectory subset with all WBM-matching prototypes removed
+  and frames kept only when energies differ by >10 meV/atom; the standard companion to OMat24 and MPtrj
+  for leaderboard-compliant uMLIP training. Requested.
+physics_method:
+- DFT
+- MLIP
+observables:
+- crystal-structure
+- structures
+size:
+  display: 10.4M train + 553k val structures
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- LMDB
+- ASE-DB
+access: subset-open
+license: Not-Stated
+data_url: https://huggingface.co/datasets/facebook/OMAT24#salex-dataset
+paper_url: null
+code_url: null
+doi: null
+release_date: 2024-10
+authors_or_org: See primary paper / repository
+caveats:
+- Only a public subset is openly downloadable.
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

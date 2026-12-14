@@ -1,0 +1,40 @@
+id: chemiq
+name: ChemIQ
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: Short-answer (not multiple-choice) questions on graph interpretation, SMILES to IUPAC, NMR-based
+  structure elucidation and SAR, each with an explicit verification method; a widely cited test of reasoning-model
+  chemistry ability from Oxford OPIG.
+physics_method:
+- CFD-LES
+- NMR
+observables:
+- structures
+size:
+  display: 816 questions
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- JSONL
+access: open-direct
+license: Not-Stated
+data_url: https://github.com/oxpig/ChemIQ
+paper_url: null
+code_url: https://github.com/oxpig/ChemIQ
+doi: null
+release_date: 2025-05
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

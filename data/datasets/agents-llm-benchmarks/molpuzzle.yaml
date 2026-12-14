@@ -1,0 +1,43 @@
+id: molpuzzle
+name: MolPuzzle
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: NeurIPS 2024 staged benchmark that walks LLMs through formula analysis, spectrum interpretation
+  and full molecule assembly, a key reference point for spectra-to-structure reasoning.
+physics_method:
+- CFD-LES
+- SEM
+- NMR
+- Benchmark
+observables:
+- structures
+- spectra
+- domain-qa
+size:
+  display: 217 puzzles / 23,678 QA pairs
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/kguo2/MolPuzzle_data
+paper_url: null
+code_url: null
+doi: null
+release_date: 2024-01
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

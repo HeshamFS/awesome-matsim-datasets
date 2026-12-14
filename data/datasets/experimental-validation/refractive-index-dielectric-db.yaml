@@ -1,0 +1,41 @@
+id: refractive-index-dielectric-db
+name: Refractive Index & Dielectric DB (ChemDataExtractor)
+category: experimental-validation
+scale: experimental
+modality: hybrid
+summary: Text-mined optical property set that fills a gap left by DFT databases for dielectric and optical
+  materials screening.
+physics_method:
+- DFT
+- Text-Mining
+observables:
+- materials-properties
+size:
+  display: ~110k records
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- JSON
+- CSV
+- SQLite
+access: open-direct
+license: Not-Stated
+data_url: https://doi.org/10.6084/m9.figshare.12781142
+paper_url: null
+code_url: null
+doi: 10.6084/m9.figshare.12781142
+release_date: 2022-05
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: figshare
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

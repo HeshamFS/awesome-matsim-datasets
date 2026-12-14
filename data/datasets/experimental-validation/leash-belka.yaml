@@ -1,0 +1,39 @@
+id: leash-belka
+name: Leash BELKA
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: Largest public protein-small-molecule binding dataset (Big Encoded Library for Chemical Assessment),
+  released in full with read counts and controls after the NeurIPS 2024 Kaggle competition; key for large-scale
+  binding and DEL-denoising models.
+physics_method:
+- CFD-LES
+observables:
+- experimental-properties
+size:
+  display: ~133M molecules × 3 targets
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Parquet
+access: open-direct
+license: Not-Stated
+data_url: https://polarishub.io/datasets/leash-bio/belka-v1
+paper_url: null
+code_url: null
+doi: null
+release_date: 2024-10
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: other
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

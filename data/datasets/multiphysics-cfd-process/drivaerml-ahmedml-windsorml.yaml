@@ -1,0 +1,43 @@
+id: drivaerml-ahmedml-windsorml
+name: DrivAerML / AhmedML / WindsorML
+category: multiphysics-cfd-process
+scale: continuum
+modality: computational
+summary: Scale-resolving CFD on parametrically morphed DrivAer, Ahmed and Windsor bodies with surface/volume
+  fields and force coefficients, now consolidated in the 'CAE ML Datasets' Hugging Face collection (cards
+  updated Aug to Sep 2026). Widely used for.
+physics_method:
+- CFD
+- CFD-RANS
+- CFD-LES
+observables:
+- forces
+size:
+  display: 484 + 500 + 355 runs (~42 TB)
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- CSV
+- VTK-VTU
+- Other
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/neashton/drivaerml
+paper_url: null
+code_url: null
+doi: null
+release_date: 2024-08
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

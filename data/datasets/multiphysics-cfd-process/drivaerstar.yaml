@@ -1,0 +1,40 @@
+id: drivaerstar
+name: DrivAerStar
+category: multiphysics-cfd-process
+scale: continuum
+modality: computational
+summary: NeurIPS 2025 D&B dataset of industrial-grade car CFD (about 12M cells per case) hosted on Harvard
+  Dataverse (doi:10.7910/DVN/UXVXQV). Used by the PhysicsNeMo-CFD surface uncertainty benchmark in release
+  26.08; dataset license not confirmed.
+physics_method:
+- CFD
+- Benchmark
+observables:
+- pde-fields
+size:
+  display: 12,000 simulations / ~20 TB
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- VTK-VTU
+access: open-direct
+license: Not-Stated
+data_url: https://drivaerstar.github.io/
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-10
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: other
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

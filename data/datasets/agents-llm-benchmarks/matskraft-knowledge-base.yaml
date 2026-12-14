@@ -1,0 +1,41 @@
+id: matskraft-knowledge-base
+name: MatSKRAFT Knowledge Base
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: Table-mined database built with constraint-aware GNNs rather than LLMs, covering 18 properties
+  and about 104K compositions missing from INTERGLAD/SciGlass; paper v2 appeared July 2026. Useful both
+  as property training data and as a table-extraction.
+physics_method:
+- CFD-LES
+- LLM-Evaluation
+observables:
+- stress-strain
+- materials-properties
+size:
+  display: 509,281 entries
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://doi.org/10.5281/zenodo.17064278
+paper_url: null
+code_url: null
+doi: 10.5281/zenodo.17064278
+release_date: 2025-09
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

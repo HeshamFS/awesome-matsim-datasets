@@ -1,0 +1,40 @@
+id: atompack
+name: Atompack (LeMaterial)
+category: apis-platforms-standards
+scale: platform
+modality: platform
+summary: Hugging Face mirror of LeMat-Bulk, MatPES, MP-ALOE, MPtrj, OC20 S2EF and OMat24 in a single fast
+  read-only format with a Python/Rust loader. Authors report about 24x faster shuffled reads than HDF5
+  and about 2.8x faster than packed LMDB, aimed at.
+physics_method:
+- Materials-Platform
+observables:
+- materials-properties
+size:
+  display: 553 GB (OMat24, MPtrj, MatPES, OC20, ...)
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- HDF5
+- LMDB
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/LeMaterial/Atompack
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-02
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

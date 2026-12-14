@@ -1,0 +1,43 @@
+id: wbm-test-set
+name: WBM Test Set
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: Five rounds of chemically guided element substitution on MP structures followed by MP-compatible
+  DFT relaxation; it is the prospective test set behind Matbench Discovery and the reference against which
+  training sets are de-duplicated. Requested in.
+physics_method:
+- DFT
+- Benchmark
+observables:
+- crystal-structure
+- structures
+size:
+  display: 256,963 structures
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- EXTXYZ
+- JSON
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://figshare.com/articles/dataset/22715158
+paper_url: null
+code_url: https://github.com/janosh/matbench-discovery
+doi: null
+release_date: 2021-01
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: figshare
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

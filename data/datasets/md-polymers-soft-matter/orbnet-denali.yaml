@@ -1,0 +1,43 @@
+id: orbnet-denali
+name: OrbNet Denali
+category: md-polymers-soft-matter
+scale: atomistic
+modality: computational
+summary: Paired ωB97X-D3/def2-TZVP and GFN1-xTB energies on near- and off-equilibrium geometries, enabling
+  Δ-learning and semiempirical-to-DFT transfer for charged and drug-like species. Part of the OpenQDC
+  collection.
+physics_method:
+- DFT
+- CFD-RANS
+- CFD-LES
+- SEM
+observables:
+- trajectories
+- materials-properties
+size:
+  display: 2.3M conformers / 212,905 molecules
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- EXTXYZ
+access: open-direct
+license: Not-Stated
+data_url: https://doi.org/10.6084/m9.figshare.14883867
+paper_url: null
+code_url: null
+doi: 10.6084/m9.figshare.14883867
+release_date: 2021-07
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: figshare
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

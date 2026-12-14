@@ -1,0 +1,40 @@
+id: crackmnist
+name: CrackMNIST
+category: continuum-fem-mechanics
+scale: continuum
+modality: computational
+summary: DLR dataset from eight fatigue experiments on AA2024, AA7475 and AA7010 with crack-tip segmentation
+  masks and stress-intensity-factor and T-stress labels, packaged at three resolutions with a pip-installable
+  loader (Scientific Data 2026). Rare.
+physics_method:
+- CFD-LES
+observables:
+- stress
+- crack-path
+size:
+  display: 8,794 DIC fields / 70,352 samples
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- HDF5
+access: open-direct
+license: Not-Stated
+data_url: https://doi.org/10.5281/zenodo.18454958
+paper_url: null
+code_url: null
+doi: 10.5281/zenodo.18454958
+release_date: 2026-02
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

@@ -1,0 +1,44 @@
+id: odac25
+name: ODAC25 (Open DAC 2025)
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: Successor to the listed ODAC23 with functionalized and synthetic frameworks, GCMC-derived high-energy
+  placements and two extra adsorbates, labeled with PBE+D3; roughly doubles ODAC23 in size. HF download
+  is gated (access request); ColabFit hosts mirrors.
+physics_method:
+- DFT-PBE
+- DFT
+- CFD-LES
+observables:
+- energy
+- adsorption
+size:
+  display: ~70M DFT single points / ~15k MOFs
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- LMDB
+- ASE-DB
+access: open-registration
+license: Not-Stated
+data_url: https://huggingface.co/facebook/ODAC25
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-08
+authors_or_org: See primary paper / repository
+caveats:
+- Requires registration, login, or an API key to download or query.
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

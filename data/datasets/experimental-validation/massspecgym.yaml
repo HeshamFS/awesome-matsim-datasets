@@ -1,0 +1,42 @@
+id: massspecgym
+name: MassSpecGym
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: NeurIPS 2024 benchmark built from curated experimental MS/MS libraries with scaffold-disjoint
+  splits for de novo generation, retrieval and spectrum simulation; the reference benchmark for spectrum-to-structure
+  models.
+physics_method:
+- CFD-LES
+- Benchmark
+observables:
+- structures
+- spectra
+size:
+  display: 231k MS/MS spectra / 29k molecules
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Parquet
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/roman-bushuiev/MassSpecGym
+paper_url: null
+code_url: null
+doi: null
+release_date: 2024-10
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

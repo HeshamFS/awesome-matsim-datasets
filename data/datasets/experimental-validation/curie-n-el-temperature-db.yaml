@@ -1,0 +1,41 @@
+id: curie-n-el-temperature-db
+name: Curie/Néel Temperature DB (ChemDataExtractor)
+category: experimental-validation
+scale: experimental
+modality: hybrid
+summary: First large auto-generated magnetic transition database (semi-supervised Snowball extraction,
+  ~73% precision), widely used for Curie temperature ML; code at github.com/cjcourt/magdb.
+physics_method:
+- CFD-RANS
+- TEM
+- SEM
+observables:
+- magnetism
+size:
+  display: 39,822 records
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- JSON
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://doi.org/10.6084/m9.figshare.c.3954418
+paper_url: null
+code_url: null
+doi: 10.6084/m9.figshare.c.3954418
+release_date: 2018-06
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: figshare
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

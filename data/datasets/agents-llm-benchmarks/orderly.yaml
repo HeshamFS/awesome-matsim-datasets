@@ -1,0 +1,39 @@
+id: orderly
+name: ORDerly
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: Reproducible cleaning of the ~1.7M USPTO reactions in ORD into forward, retro and the first open
+  reaction-condition prediction benchmark, with non-USPTO test sets for generalization; the pip-installable
+  pipeline.
+physics_method:
+- Benchmark
+observables:
+- synthesis
+size:
+  display: 3 benchmark tasks (cleaned USPTO-in-ORD)
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Parquet
+access: open-direct
+license: Not-Stated
+data_url: https://figshare.com/articles/dataset/ORDerly_chemical_reactions_condition_benchmarks/23298467
+paper_url: null
+code_url: null
+doi: null
+release_date: 2024-04
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: figshare
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

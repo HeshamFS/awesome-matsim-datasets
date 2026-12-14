@@ -1,0 +1,41 @@
+id: mp-20-perov-5-carbon-24
+name: MP-20 / Perov-5 / Carbon-24 (CDVAE)
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: 'The three standard splits introduced with CDVAE that virtually every crystal generative or CSP
+  model (DiffCSP, FlowMM, MatterGen, CrystaLLM) still reports on: varied chemistry (MP-20), fixed prototype
+  with varied composition (Perov-5) and fixed.'
+physics_method:
+- Benchmark
+- LLM-Evaluation
+observables:
+- crystal-structure
+- structures
+size:
+  display: ~45k / ~19k / ~10k structures
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://github.com/txie-93/cdvae/tree/main/data
+paper_url: null
+code_url: https://github.com/txie-93/cdvae/tree/main/data
+doi: null
+release_date: 2021-10
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

@@ -1,0 +1,43 @@
+id: strained-alloy-microstructure
+name: Strained Alloy Microstructure (Materials Cloud)
+category: microstructure-phase-field
+scale: mesoscale
+modality: computational
+summary: Simulations of coherent alloy decomposition across misfit strains for both forward evolution
+  prediction and inverse inference of the misfit parameter (Milano-Bicocca). Adds elasticity-coupled phase-field
+  data, which existing benchmarks mostly omit.
+physics_method:
+- Phase-Field
+- Benchmark
+observables:
+- elastic-properties
+- structures
+- microstructure
+- stress-strain
+size:
+  display: ~34 GiB
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Other
+access: open-direct
+license: MIT
+data_url: https://archive.materialscloud.org/record/2025.117
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-07
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: materials-cloud
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

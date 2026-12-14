@@ -1,0 +1,40 @@
+id: wakeset
+name: WAKESET
+category: multiphysics-cfd-process
+scale: continuum
+modality: computational
+summary: Wake flow fields around an extra-large uncrewed underwater vehicle swept over speed (Re up to
+  ~1.1e8) and turning angle, delivered as 128^3 volumetric grids plus planar slices with Python loaders.
+  A 2026 open high-Re CFD set for surrogate modeling.
+physics_method:
+- CFD
+- CFD-RANS
+observables:
+- turbulence
+size:
+  display: 1,091 RANS simulations / ~481 GB
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Other
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/ZacharyCB99/WAKESET
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-02
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

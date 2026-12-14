@@ -1,0 +1,42 @@
+id: geom
+name: GEOM
+category: md-polymers-soft-matter
+scale: atomistic
+modality: computational
+summary: Energy-annotated CREST/GFN2-xTB conformer ensembles with Boltzmann weights (DFT for a BACE subset);
+  the default training and evaluation set for 3D conformer generation and molecular generative models.
+  Also served through OpenQDC.
+physics_method:
+- DFT
+- CFD-LES
+- SEM
+observables:
+- energy
+size:
+  display: ~37M conformers / 450k+ molecules
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Other
+access: subset-open
+license: Not-Stated
+data_url: https://doi.org/10.7910/DVN/JNGTDF
+paper_url: null
+code_url: null
+doi: 10.7910/DVN/JNGTDF
+release_date: 2022-04
+authors_or_org: See primary paper / repository
+caveats:
+- Only a public subset is openly downloadable.
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

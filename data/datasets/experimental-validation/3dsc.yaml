@@ -1,0 +1,40 @@
+id: 3dsc
+name: 3DSC
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: Links experimental critical temperatures from SuperCon to 3D crystal structures, enabling structure-aware
+  Tc prediction instead of composition-only models; complements the listed MDR SuperCon.
+physics_method:
+- TEM
+observables:
+- crystal-structure
+- structures
+size:
+  display: 5,759 superconductors with structures
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- CSV
+- CIF
+access: open-direct
+license: Not-Stated
+data_url: https://github.com/aimat-lab/3DSC
+paper_url: null
+code_url: https://github.com/aimat-lab/3DSC
+doi: null
+release_date: 2023-11
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

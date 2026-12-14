@@ -1,0 +1,40 @@
+id: optimade-maker
+name: optimade-maker
+category: apis-platforms-standards
+scale: platform
+modality: platform
+summary: Turns static CIF/structure archives into OPTIMADE-compliant APIs; the 2026 paper describes automatic
+  APIs for contributed Materials Cloud Archive datasets and OPTIMADE pipelines for CSD and ICSD (Digital
+  Discovery, preprint Mar 2026); v1.0.0 released.
+physics_method:
+- Web-API
+observables:
+- structures
+size:
+  display: Not stated
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- JSON
+- CIF
+access: open-direct
+license: Not-Stated
+data_url: https://github.com/materialscloud-org/optimade-maker
+paper_url: null
+code_url: https://github.com/materialscloud-org/optimade-maker
+doi: null
+release_date: 2026-05
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

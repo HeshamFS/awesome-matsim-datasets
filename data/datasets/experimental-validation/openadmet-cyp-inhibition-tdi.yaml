@@ -1,0 +1,40 @@
+id: openadmet-cyp-inhibition-tdi
+name: OpenADMET CYP Inhibition / TDI
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: Octant-generated pIC50 and time-dependent-inhibition data for CYP1A2, CYP2C9, CYP2D6 and CYP3A4
+  from one consistent assay platform, released for the OpenADMET CYP blind challenge (launched 17 Aug
+  2026; test labels unblinded after 3 Nov 2026).
+physics_method:
+- Experimental
+observables:
+- experimental-properties
+size:
+  display: ~10k compounds, 4 CYP isoforms
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Parquet
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/openadmet/cyp-challenge-train-test
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-08
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

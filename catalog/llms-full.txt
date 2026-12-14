@@ -2,7 +2,7 @@
 
 > Continuously verified multiscale datasets for computational materials science and simulation.
 
-Total verified datasets: 22
+Total verified datasets: 190
 Repository: https://github.com/HeshamFS/awesome-matsim-datasets
 Explorer: https://heshamfs.github.io/awesome-matsim-datasets/
 Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim-datasets/main/catalog/datasets.json
@@ -19,6 +19,16 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Data URL: https://alexandria.icams.rub.de/
 - Paper URL: https://doi.org/10.1002/adma.202210788
 - Caveats: Full relaxation trajectories are distributed as sAlex rather than in the static summary files.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Halo8 (`halo8`)
+- Category: Electronic Structure & DFT | Scale: electronic | Modality: computational
+- Summary: Largest open reaction-pathway dataset with halogens, computed at ωB97X-3c, filling the halogen gap left by Transition1x-style CHNO sets (Scientific Data, Oct 2025; correction Jan 2026). Directly relevant to pharmaceutical and materials reactivity.
+- Methods: CFD-RANS
+- Observables: structures
+- Size: ~20.1M structures / ~19k pathways | Formats: SQLite
+- Access: open-direct | License: Not-Stated | Released: 2025-08
+- Data URL: https://zenodo.org/records/16737590
 - Verification: Tier 2 (verified 2026-12-14)
 
 ### JARVIS-DFT (`jarvis-dft`)
@@ -43,8 +53,181 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Paper URL: https://doi.org/10.1038/s41597-020-00637-5
 - Verification: Tier 2 (verified 2026-12-14)
 
+### Materials Cloud MC2D (`materials-cloud-mc2d`)
+- Category: Electronic Structure & DFT | Scale: electronic | Modality: computational
+- Summary: 2D candidates obtained by screening layered 3D compounds for exfoliability, with relaxed monolayers and electronic properties; the 2023 ACS Nano expansion is the current release. Second part of the Materials Cloud TODO.
+- Methods: DFT
+- Observables: energy, crystal-structure
+- Size: 2,683 2D materials | Formats: JSON
+- Access: open-direct | License: Not-Stated | Released: 2023-06
+- Data URL: https://mc2d.materialscloud.org/
+- Verification: Tier 2 (verified 2026-12-14)
+
+### OE62 (`oe62`)
+- Category: Electronic Structure & DFT | Scale: electronic | Modality: computational
+- Summary: Benchmark for orbital-energy and ionization-level prediction of realistic, larger organic molecules, including GW quasiparticle energies; widely used for organic semiconductor screening.
+- Methods: CFD-LES, SEM, Benchmark
+- Observables: energy, crystal-structure
+- Size: 61,489 molecules | Formats: EXTXYZ
+- Access: open-direct | License: Not-Stated | Released: 2020-02
+- Data URL: https://doi.org/10.14459/2019mp1507656
+- Verification: Tier 2 (verified 2026-12-14)
+
+### RGD1 (`rgd1`)
+- Category: Electronic Structure & DFT | Scale: electronic | Modality: computational
+- Summary: Largest open CHNO TS dataset from graph-enumerated reactions at B3LYP-D3/TZVP with a CCSD(T)-F12 subset; standard training/OOD set for barrier prediction and TS generation, and source of HORM's OOD split.
+- Methods: DFT-B3LYP, CCSD(T), CFD-RANS
+- Observables: energy, crystal-structure
+- Size: 176,992 reactions with TSs | Formats: HDF5, CSV
+- Access: subset-open | License: Not-Stated | Released: 2023-03
+- Data URL: https://doi.org/10.6084/m9.figshare.21066901
+- Caveats: Only a public subset is openly downloadable.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### SQuIRL (`squirl`)
+- Category: Electronic Structure & DFT | Scale: electronic | Modality: computational
+- Summary: Harmonic IR frequencies, intensities and force constants for all QM9 molecules at ωB97X-D/aug-cc-pVTZ, a much higher level than earlier QM9 spectral sets (Scientific Data, Apr 2026). Training data for spectrum prediction and spectrum-to-structure models.
+- Methods: CFD-LES
+- Observables: forces, structures, spectra
+- Size: 133,883 molecules | Formats: HDF5
+- Access: open-direct | License: Not-Stated | Released: 2026-04
+- Data URL: https://doi.org/10.6084/m9.figshare.30734843
+- Verification: Tier 2 (verified 2026-12-14)
+
+### tmQMg* (`tmqmg`)
+- Category: Electronic Structure & DFT | Scale: electronic | Modality: computational
+- Summary: TD-DFT (ωB97xd/def2SVP) excitation energies, oscillator strengths, NTO charge-transfer character and solvatochromic shifts for TMCs from the CSD, the largest open excited-state set for inorganic complexes (JCIM, Oct 2025). Supports ML for.
+- Methods: DFT, CFD-RANS
+- Observables: energy, crystal-structure
+- Size: 74,281 TMCs × 30 excited states | Formats: CSV
+- Access: open-direct | License: Not-Stated | Released: 2025-10
+- Data URL: https://zenodo.org/records/17209767
+- Verification: Tier 2 (verified 2026-12-14)
+
 
 ## MLIP Training Corpora & Atomistic Benchmarks
+
+### Alex-MP-20 (MatterGen) (`alex-mp-20`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Union of MP-20 and Alexandria re-relaxed with consistent PBE settings, released with MatterGen and now the de facto large training set for crystal generative models (DiffCSP, OMatG, etc.); the reference set enables stability/novelty (SUN) scoring.
+- Methods: DFT-PBE, CFD-LES
+- Observables: crystal-structure, structures
+- Size: ~600k train + 846k reference structures | Formats: CSV
+- Access: open-direct | License: Not-Stated | Released: 2025-01
+- Data URL: https://github.com/microsoft/mattergen/tree/main/data-release
+- Verification: Tier 2 (verified 2026-12-14)
+
+### AM26 (Amorphous Materials) (`am26`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Deringer group benchmark showing that current foundation MLIPs transfer poorly to disordered phases; provides melt-quench reference structures, DFT labels and leaderboard scripts. Fills a gap since most uMLIP benchmarks are crystalline.
+- Methods: DFT, CFD-RANS, TEM, Benchmark
+- Observables: crystal-structure, structures
+- Size: 5 amorphous systems | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2026-07
+- Data URL: https://github.com/vldgroup/AM26
+- Verification: Tier 2 (verified 2026-12-14)
+
+### ANI-2x (`ani-2x`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Active-learned off-equilibrium conformers extending ANI-1x to S, F and Cl; the 2023 Zenodo release adds relabelings at ωB97X/def2-TZVPP, ωB97M-D3BJ, ωB97M-V and B97-3c, making it a multi-fidelity benchmark. Repo lists ANI-1x/1ccx but not ANI-2x.
+- Methods: CFD-LES, Benchmark
+- Observables: energy, forces
+- Size: ~4.6M conformers | Formats: HDF5
+- Access: open-direct | License: Not-Stated | Released: 2023-11
+- Data URL: https://zenodo.org/records/10108942
+- Verification: Tier 2 (verified 2026-12-14)
+
+### AQVolt26 (`aqvolt26`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: SandboxAQ dataset of high-temperature, strongly distorted halide configurations that exposes energy errors of foundation MLIPs in soft ionic conductors; co-training fixes them. The public HF repo is gated and appears to expose only a subset split.
+- Methods: DFT-r2SCAN, TEM
+- Observables: energy
+- Size: 322,656 r2SCAN single points (public subset gated) | Formats: Parquet
+- Access: open-registration | License: Not-Stated | Released: 2026-04
+- Data URL: https://huggingface.co/collections/SandboxAQ/aqvolt26
+- Caveats: Requires registration, login, or an API key to download or query.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### DES370K / DES5M (`des370k-des5m`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: D. E. Shaw Research gold-standard interaction energies, the reference for training and benchmarking intermolecular terms of MLIPs and force fields. In the OpenQDC interaction collection; DES5M is at zenodo.org/records/5706002.
+- Methods: CCSD(T), Benchmark
+- Observables: forces
+- Size: 370k CCSD(T) + ~5M SNS-MP2 dimer geometries | Formats: CSV
+- Access: open-direct | License: Not-Stated | Released: 2021-02
+- Data URL: https://zenodo.org/records/5676266
+- Verification: Tier 2 (verified 2026-12-14)
+
+### ELEMENTA (Kairos Materials) (`elementa`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Composition-complete DFT corpus built by random structure search over enumerated unary, binary and ternary formulas, so it is not tied to known prototypes; the public release covers all unary/binary chemistries plus small ternaries and the full.
+- Methods: DFT
+- Observables: crystal-structure, structures
+- Size: ~39M public frames + 4.7M spin frames (full corpus ~210M) | Formats: EXTXYZ
+- Access: open-direct | License: Not-Stated | Released: 2026-07
+- Data URL: https://huggingface.co/datasets/kairosmaterial/ELEMENTA
+- Verification: Tier 2 (verified 2026-12-14)
+
+### GNoME (DeepMind) (`gnome`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Google DeepMind's DFT-verified expansion of the convex hull, with summary energies, r2SCAN checks for binaries/ternaries and structures by composition; widely used as a reference hull and generative-model novelty set. Only the near-stable subset is.
+- Methods: DFT-r2SCAN, DFT
+- Observables: crystal-structure, structures
+- Size: ~381k new stable crystals (520k+ near hull) | Formats: CSV, CIF
+- Access: subset-open | License: Not-Stated | Released: 2023-11
+- Data URL: https://github.com/google-deepmind/materials_discovery
+- Caveats: Only a public subset is openly downloadable.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### HE26 (Heavy Elements) (`he26`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: First-principles data for elements absent from MPtrj/OMat24, used to extend MACE-Osaka26 to 97 elements; a small but unique coverage extension for universal potentials in nuclear applications.
+- Methods: CFD-LES
+- Observables: energy, forces
+- Size: 8 heavy/actinide elements (solids, oxides) | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2026-03
+- Data URL: https://doi.org/10.6084/m9.figshare.31429325
+- Verification: Tier 2 (verified 2026-12-14)
+
+### HORM (Hessians) (`horm`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Largest open molecular Hessian dataset (ωB97x/6-31G(d)) sampled from Transition1x and RGD1 geometries, enabling Hessian-informed training of reactive MLIPs for TS search and vibrational analysis (Scientific Data, Dec 2025).
+- Methods: CFD-RANS
+- Observables: energy, forces
+- Size: 1.84M Hessians | Formats: LMDB
+- Access: open-direct | License: Not-Stated | Released: 2025-05
+- Data URL: https://zenodo.org/records/17217897
+- Verification: Tier 2 (verified 2026-12-14)
+
+### LeMat-Rho (`lemat-rho`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: LeMaterial r2SCAN recalculations of AFLOW/OQMD/MP structures with compressed CHGCAR/AECCAR densities, Bader charges, forces and stresses; one of very few open charge-density sets for electron-density and charge-aware ML (first posted Jun 2025, updated.
+- Methods: DFT-r2SCAN
+- Observables: forces, stress, crystal-structure, structures
+- Size: 69,117 r2SCAN charge densities | Formats: Parquet
+- Access: open-direct | License: Not-Stated | Released: 2026-06
+- Data URL: https://huggingface.co/datasets/LeMaterial/LeMat-Rho
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MAD-1.6 (r2SCAN) (`mad-1-6`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Successor to the already-listed MAD (PBEsol, ~96k structures): recomputed with all-electron FHI-aims r2SCAN, extended to 102 elements, molecular clusters and adsorbed molecules, with uncertainty-based outlier removal (MAD-1.5 appeared Mar 2026). Best.
+- Methods: DFT-r2SCAN, DFT-PBEsol, DFT-PBE, FHI-aims
+- Observables: structures
+- Size: 362,646 r2SCAN configs (102 elements) | Formats: EXTXYZ
+- Access: open-direct | License: Not-Stated | Released: 2026-08
+- Data URL: https://archive.materialscloud.org/records/ffd5a-1hc37
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MAG188 (`mag188`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Spin-polarized PBE(+U) relaxations of experimentally characterized magnets in their reported state plus up to 10 competing collinear orderings each, testing whether potentials resolve magnetic ground states; companion benchmark to ELEMENTA Spin.
+- Methods: DFT-PBE, Benchmark
+- Observables: magnetism
+- Size: 188 materials / 14,642 spin-resolved frames | Formats: EXTXYZ, CSV
+- Access: open-direct | License: Not-Stated | Released: 2026-09
+- Data URL: https://huggingface.co/datasets/kairosmaterial/MAG188
+- Verification: Tier 2 (verified 2026-12-14)
 
 ### MatPES (Materials Potential Energy Surface) (`matpes`)
 - Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
@@ -55,6 +238,57 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Access: open-direct | License: BSD-3-Clause | Released: 2025-03
 - Data URL: https://matpes.ai/
 - Paper URL: https://arxiv.org/abs/2503.04070
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MD17 / revised MD17 (rMD17) (`md17-revised-md17`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: The most widely reported MLIP energy/force benchmark; rMD17 recomputes MD17 structures at tight-convergence PBE/def2-SVP to remove numerical noise. Original MD17 is hosted at sgdml.org; named in the quantum-machine.org TODO.
+- Methods: DFT-PBE, Molecular-Dynamics, CFD-LES, Benchmark
+- Observables: energy, forces, structures
+- Size: 10 molecules (100k frames each in rMD17) | Formats: EXTXYZ, NPY-NPZ
+- Access: open-direct | License: Not-Stated | Released: 2020-07
+- Data URL: https://doi.org/10.6084/m9.figshare.12672038
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MD22 (`md22`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Large-system successor to MD17 (peptide, DHA, stachyose, DNA base pairs, buckyball catcher, double-walled nanotube) at PBE+MBD; standard test of MLIP accuracy and long-range interactions. Named in the quantum-machine.org TODO.
+- Methods: DFT-PBE, CFD-LES, TEM
+- Observables: energy, forces
+- Size: 7 systems (42 to 370 atoms) | Formats: EXTXYZ, NPY-NPZ
+- Access: open-direct | License: Not-Stated | Released: 2022-09
+- Data URL: https://www.sgdml.org/
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MDR Phonon PBE (Alexandria) (`mdr-phonon-pbe`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: PBE recalculation of the NIMS MDR phonon database used to show uMLIPs are 'ready for phonons'; a preprocessed 8,510-material Hessian subset for phonon fine-tuning (PFT, figshare 31049869) followed in Jan 2026.
+- Methods: DFT-PBE, CFD-LES
+- Observables: phonons, crystal-structure
+- Size: ~10k PBE phonon calculations | Formats: EXTXYZ
+- Access: subset-open | License: Not-Stated | Released: 2024-12
+- Data URL: https://alexandria.icams.rub.de/data/phonon_benchmark/
+- Caveats: Only a public subset is openly downloadable.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MofasaDB (Orbital Materials) (`mofasadb`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Orbital Materials' public release of structures from its Mofasa generative model with Zeo++, MOFid and MOFChecker descriptors; a large resource for MOF generative modeling and screening. Geometries are relaxed with the ORB MLIP rather than DFT.
+- Methods: DFT
+- Observables: structures
+- Size: 200k+ generated MOFs | Formats: ASE-DB, SQLite
+- Access: open-direct | License: Not-Stated | Released: 2025-11
+- Data URL: https://huggingface.co/datasets/Orbital-Materials/MofasaDB
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MP-20 / Perov-5 / Carbon-24 (CDVAE) (`mp-20-perov-5-carbon-24`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: The three standard splits introduced with CDVAE that virtually every crystal generative or CSP model (DiffCSP, FlowMM, MatterGen, CrystaLLM) still reports on: varied chemistry (MP-20), fixed prototype with varied composition (Perov-5) and fixed.
+- Methods: Benchmark, LLM-Evaluation
+- Observables: crystal-structure, structures
+- Size: ~45k / ~19k / ~10k structures | Formats: CSV
+- Access: open-direct | License: Not-Stated | Released: 2021-10
+- Data URL: https://github.com/txie-93/cdvae/tree/main/data
 - Verification: Tier 2 (verified 2026-12-14)
 
 ### MPtrj (Materials Project Trajectories) (`mptrj`)
@@ -69,6 +303,57 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Caveats: Mixes PBE and PBE+U settings following Materials Project compatibility corrections.
 - Verification: Tier 2 (verified 2026-12-14)
 
+### MPTS-52 (`mpts-52`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Harder companion to MP-20 that splits by first-report date, so models must generate materials discovered after their training data; reported by DiffCSP, FlowMM and later CSP papers (now maintained in matbench-genmetrics).
+- Methods: Benchmark
+- Observables: crystal-structure
+- Size: MP compounds ≤52 sites, time-split | Formats: JSON
+- Access: open-direct | License: Not-Stated | Released: 2022-06
+- Data URL: https://figshare.com/articles/dataset/Materials_Project_Time_Split_Data/19991516
+- Verification: Tier 2 (verified 2026-12-14)
+
+### nablaDFT / ∇²DFT (`nabladft-dft`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: ωB97X-D/def2-SVP energies, forces, Hamiltonian and overlap matrices plus relaxation trajectories for MOSES-derived drug-like molecules; one of the few large sets supporting Hamiltonian/wavefunction learning alongside conformational optimization.
+- Methods: DFT, CFD-LES
+- Observables: forces
+- Size: 1.94M molecules / 12.7M conformations | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2024-06
+- Data URL: https://github.com/AIRI-Institute/nablaDFT
+- Verification: Tier 2 (verified 2026-12-14)
+
+### OC20NEB (`oc20neb`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Converged nudged-elastic-band trajectories on OC20 surfaces from the CatTSunami work; the main open benchmark for MLIP-accelerated transition-state searches in heterogeneous catalysis.
+- Methods: CFD-RANS, Benchmark
+- Observables: elastic-properties, catalysis
+- Size: 932 NEB trajectories | Formats: ASE-DB
+- Access: open-direct | License: Not-Stated | Released: 2024-05
+- Data URL: https://github.com/facebookresearch/fairchem/blob/main/docs/catalysts/datasets/oc20neb.md
+- Verification: Tier 2 (verified 2026-12-14)
+
+### OC22 (Open Catalyst 2022) (`oc22`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Oxide-surface sequel to OC20 trained on DFT total energies rather than adsorption energies (S2EF-Total, IS2RE-Total, IS2RS tasks); a standard component of UMA, SevenNet-Omni and other multi-domain potentials. OC20 and OC25 are listed but OC22 is missing.
+- Methods: DFT, TEM
+- Observables: adsorption, catalysis
+- Size: ~62k oxide systems / 9.85M frames | Formats: LMDB
+- Access: open-direct | License: Not-Stated | Released: 2022-06
+- Data URL: https://github.com/facebookresearch/fairchem/blob/main/docs/catalysts/datasets/oc22.md
+- Verification: Tier 2 (verified 2026-12-14)
+
+### ODAC25 (Open DAC 2025) (`odac25`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Successor to the listed ODAC23 with functionalized and synthetic frameworks, GCMC-derived high-energy placements and two extra adsorbates, labeled with PBE+D3; roughly doubles ODAC23 in size. HF download is gated (access request); ColabFit hosts mirrors.
+- Methods: DFT-PBE, DFT, CFD-LES
+- Observables: energy, adsorption
+- Size: ~70M DFT single points / ~15k MOFs | Formats: LMDB, ASE-DB
+- Access: open-registration | License: Not-Stated | Released: 2025-08
+- Data URL: https://huggingface.co/facebook/ODAC25
+- Caveats: Requires registration, login, or an API key to download or query.
+- Verification: Tier 2 (verified 2026-12-14)
+
 ### OMat24 (Open Materials 2024) (`omat24`)
 - Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
 - Summary: Large-scale inorganic materials DFT dataset from Meta FAIR Chemistry containing rattled, AIMD, and relaxation structures across compositional and non-equilibrium space for training universal MLIPs.
@@ -81,8 +366,160 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Caveats: Uses VASP 54 PBE pseudopotentials (differs slightly from older MP VASP 52 settings).
 - Verification: Tier 2 (verified 2026-12-14)
 
+### QDπ Dataset (`qd-dataset`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Actively-learned, de-duplicated union of several sources relabeled consistently at ωB97M-D3(BJ)/def2-TZVPPD (SPICE level), designed as compact MLIP training data for drug-like and biomolecular simulation (Scientific Data, Apr 2025).
+- Methods: CFD-LES
+- Observables: structures
+- Size: 1.6M structures; 13 elements | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2025-04
+- Data URL: https://zenodo.org/records/14970869
+- Verification: Tier 2 (verified 2026-12-14)
+
+### QM7-X (`qm7-x`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Exhaustive sampling of GDB-13 isomers and their distorted geometries with 42 global and atomic properties at PBE0+MBD, a standard benchmark for multi-property and force learning. Named in the quantum-machine.org TODO.
+- Methods: DFT-PBE, CFD-LES, Benchmark
+- Observables: forces, structures, materials-properties
+- Size: ~4.2M structures, 42 properties | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2021-02
+- Data URL: https://zenodo.org/records/4288677
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Reaction-QM (`reaction-qm`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Million-scale reaction dataset that extends TS-level data beyond CHNO to second- and third-row elements, with full IRC trajectories for reactive MLIP training and barrier prediction (Scientific Data, Apr 2026). Complements Transition1x and RGD1 in.
+- Methods: DFT-B3LYP, CFD-RANS
+- Observables: energy, forces
+- Size: 2.3M xTB + 200k B3LYP reactions / 23M IRC frames | Formats: HDF5, CSV
+- Access: open-direct | License: Not-Stated | Released: 2026-05
+- Data URL: https://zenodo.org/records/18551029
+- Verification: Tier 2 (verified 2026-12-14)
+
+### sAlex (train + val) (`salex`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Meta FAIR's de-duplicated Alexandria trajectory subset with all WBM-matching prototypes removed and frames kept only when energies differ by >10 meV/atom; the standard companion to OMat24 and MPtrj for leaderboard-compliant uMLIP training. Requested.
+- Methods: DFT, MLIP
+- Observables: crystal-structure, structures
+- Size: 10.4M train + 553k val structures | Formats: LMDB, ASE-DB
+- Access: subset-open | License: Not-Stated | Released: 2024-10
+- Data URL: https://huggingface.co/datasets/facebook/OMAT24#salex-dataset
+- Caveats: Only a public subset is openly downloadable.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### uMOF (`umof`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Largest r2SCAN-D4 MOF DFT set to date (empty and gas-loaded frameworks, EOS, finite-temperature MD) from the Persson group, paired with an LLM-mined experimental benchmark and fine-tuned MACE models. Fills the gap beyond CoRE MOF/QMOF/ODAC23 at a.
+- Methods: DFT-r2SCAN, DFT, TEM, Benchmark
+- Observables: materials-properties
+- Size: 85,524 r2SCAN-D4 configs / 19,950 MOFs | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2026-09
+- Data URL: https://doi.org/10.6084/m9.figshare.33311829
+- Verification: Tier 2 (verified 2026-12-14)
+
+### WBM Test Set (`wbm-test-set`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Five rounds of chemically guided element substitution on MP structures followed by MP-compatible DFT relaxation; it is the prospective test set behind Matbench Discovery and the reference against which training sets are de-duplicated. Requested in.
+- Methods: DFT, Benchmark
+- Observables: crystal-structure, structures
+- Size: 256,963 structures | Formats: EXTXYZ, JSON, CSV
+- Access: open-direct | License: Not-Stated | Released: 2021-01
+- Data URL: https://figshare.com/articles/dataset/22715158
+- Verification: Tier 2 (verified 2026-12-14)
+
+### WBM-MatPES (`wbm-matpes`)
+- Category: MLIP Training Corpora & Atomistic Benchmarks | Scale: atomistic | Modality: computational
+- Summary: Recomputes the WBM discovery test set with uniform MatPES PBE settings (no Hubbard U, no empirical corrections) so MatPES-trained potentials can be scored against a consistent reference; ships two hulls to expose false 'discoveries' and six pressure.
+- Methods: DFT-PBE, Benchmark
+- Observables: structures, pressure
+- Size: 182,427 test structures + 47,792 high-pressure (to 150 GPa) | Formats: JSON, CSV
+- Access: open-direct | License: Not-Stated | Released: 2026-09
+- Data URL: https://alexandria.icams.rub.de/data/matpes/wbm/
+- Verification: Tier 2 (verified 2026-12-14)
+
 
 ## Molecular Dynamics, Polymers & Soft Matter
+
+### AdsZeo (`adszeo`)
+- Category: Molecular Dynamics, Polymers & Soft Matter | Scale: atomistic | Modality: computational
+- Summary: Unlike isotherm-only screening sets, it stores the equilibrium molecule and cation coordinates behind each loading, enabling generative and density-estimation models of adsorbates in charged pores.
+- Methods: Molecular-Dynamics
+- Observables: pressure, adsorption
+- Size: 4,775 frameworks × 13 pressures (12.4M frames) | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2026-07
+- Data URL: https://zenodo.org/records/21445386
+- Verification: Tier 2 (verified 2026-12-14)
+
+### GEOM (`geom`)
+- Category: Molecular Dynamics, Polymers & Soft Matter | Scale: atomistic | Modality: computational
+- Summary: Energy-annotated CREST/GFN2-xTB conformer ensembles with Boltzmann weights (DFT for a BACE subset); the default training and evaluation set for 3D conformer generation and molecular generative models. Also served through OpenQDC.
+- Methods: DFT, CFD-LES, SEM
+- Observables: energy
+- Size: ~37M conformers / 450k+ molecules | Formats: Other
+- Access: subset-open | License: Not-Stated | Released: 2022-04
+- Data URL: https://doi.org/10.7910/DVN/JNGTDF
+- Caveats: Only a public subset is openly downloadable.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MISATO (`misato`)
+- Category: Molecular Dynamics, Polymers & Soft Matter | Scale: atomistic | Modality: computational
+- Summary: Couples curated experimental protein-ligand structures with explicit-water MD traces and semiempirical electronic properties, enabling dynamics-aware affinity and binding-site models (Nature Computational Science, May 2024).
+- Methods: CFD-LES, SEM
+- Observables: structures
+- Size: 19,443 complexes with MD + QM | Formats: HDF5
+- Access: open-direct | License: Not-Stated | Released: 2024-05
+- Data URL: https://zenodo.org/records/7711953
+- Verification: Tier 2 (verified 2026-12-14)
+
+### OC20-mAds / OC20-Slabs (`oc20-mads-oc20-slabs`)
+- Category: Molecular Dynamics, Polymers & Soft Matter | Scale: atomistic | Modality: computational
+- Summary: New OC20 extensions released with Meta's UMA model to capture coverage and co-adsorption effects and clean-surface energetics; part of the UMA training mixture.
+- Methods: Molecular-Dynamics
+- Observables: adsorption, catalysis
+- Size: 21.8M + 18.3M frames | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2025-06
+- Data URL: https://github.com/facebookresearch/fairchem/blob/main/docs/catalysts/datasets/oc20_mads.md
+- Verification: Tier 2 (verified 2026-12-14)
+
+### OrbNet Denali (`orbnet-denali`)
+- Category: Molecular Dynamics, Polymers & Soft Matter | Scale: atomistic | Modality: computational
+- Summary: Paired ωB97X-D3/def2-TZVP and GFN1-xTB energies on near- and off-equilibrium geometries, enabling Δ-learning and semiempirical-to-DFT transfer for charged and drug-like species. Part of the OpenQDC collection.
+- Methods: DFT, CFD-RANS, CFD-LES, SEM
+- Observables: trajectories, materials-properties
+- Size: 2.3M conformers / 212,905 molecules | Formats: EXTXYZ
+- Access: open-direct | License: Not-Stated | Released: 2021-07
+- Data URL: https://doi.org/10.6084/m9.figshare.14883867
+- Verification: Tier 2 (verified 2026-12-14)
+
+### OrgReact (`orgreact`)
+- Category: Molecular Dynamics, Polymers & Soft Matter | Scale: atomistic | Modality: computational
+- Summary: New low-barrier organic reactions enumerated from Transition1x reactants (about 90% not in Transition1x), with IRC-verified TSs at ωB97X-D/def2-TZVP plus DeePHF-extrapolated CCSD(T)-level energies (Scientific Data, Jul 2026). Useful as an.
+- Methods: CCSD(T), CFD-RANS
+- Observables: trajectories, materials-properties
+- Size: 9,649 reactions with reactant, product and TS geometries | Formats: EXTXYZ, CSV
+- Access: open-direct | License: Not-Stated | Released: 2026-07
+- Data URL: https://doi.org/10.6084/m9.figshare.31668682
+- Verification: Tier 2 (verified 2026-12-14)
+
+### QCDGE-CI (`qcdge-ci`)
+- Category: Molecular Dynamics, Polymers & Soft Matter | Scale: atomistic | Modality: computational
+- Summary: First large-scale dataset of ground-state minima paired with S0/S1 minimum-energy conical-intersection geometries (OM2/MRCI, benchmarked against CASSCF), a key missing ingredient for ML models of nonadiabatic photochemistry. Extends the QCDGE.
+- Methods: CFD-LES, Benchmark
+- Observables: energy
+- Size: 259,184 molecules (up to 10 heavy atoms: C, N, O, F) | Formats: HDF5, CSV
+- Access: open-direct | License: Not-Stated | Released: 2026-05
+- Data URL: https://langroup.site/QCDGE_CI
+- Verification: Tier 2 (verified 2026-12-14)
+
+### QuantumPioneer (`quantumpioneer`)
+- Category: Molecular Dynamics, Polymers & Soft Matter | Scale: atomistic | Modality: computational
+- Summary: Reaction-centered open-shell database with ωB97X-D/def2-SVP geometries, DLPNO-CCSD(T)-F12d single points, COSMO-RS solvation and TST kinetics for H-transfer chemistry (MIT Green group; JACS, Aug 2026). Fills the gap in radical thermochemistry, barrier.
+- Methods: CCSD(T), CFD-RANS
+- Observables: trajectories, materials-properties
+- Size: 348k species / 167k HAT TSs / >100M solvation values | Formats: Parquet, CSV
+- Access: open-direct | License: MIT | Released: 2026-05
+- Data URL: https://zenodo.org/records/20060606
+- Verification: Tier 2 (verified 2026-12-14)
 
 ### RadonPy Polymer Properties Dataset (`radonpy-polymer`)
 - Category: Molecular Dynamics, Polymers & Soft Matter | Scale: atomistic | Modality: computational
@@ -106,8 +543,58 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Paper URL: https://doi.org/10.1038/s41597-022-01882-6
 - Verification: Tier 2 (verified 2026-12-14)
 
+### tmQM (`tmqm`)
+- Category: Molecular Dynamics, Polymers & Soft Matter | Scale: atomistic | Modality: computational
+- Summary: Canonical CSD-derived TMC dataset with GFN2-xTB geometries and TPSSh-D3BJ/def2-SVP energies, HOMO-LUMO gaps, dipoles and NBO charges; basis of tmQMg graphs and most inorganic-complex ML work. Listed on both OpenQDC and quantum-machine.org.
+- Methods: CFD-RANS, CFD-LES
+- Observables: trajectories, materials-properties
+- Size: ~108k transition-metal complexes | Formats: EXTXYZ, CSV
+- Access: open-direct | License: Not-Stated | Released: 2024-01
+- Data URL: https://github.com/uiocompcat/tmQM
+- Verification: Tier 2 (verified 2026-12-14)
+
 
 ## Microstructure, Phase-Field & Crystal Plasticity
+
+### Inconel 718 3D Microstructure + Deformation (`inconel-718-3d-microstructure-deformation`)
+- Category: Microstructure, Phase-Field & Crystal Plasticity | Scale: mesoscale | Modality: computational
+- Summary: TriBeam serial-sectioned 3D orientation map co-registered with high-resolution DIC strain and slip fields under tension, plus voxel and FE meshes. A rare ground truth for validating crystal-plasticity and microstructure-to-response ML models.
+- Methods: EBSD
+- Observables: crystal-structure, structures, microstructure, grain-structure, stress-strain
+- Size: ~55 GB (3D EBSD + DIC) | Formats: Other
+- Access: open-direct | License: BSD-3-Clause | Released: 2022-07
+- Data URL: https://doi.org/10.5061/dryad.83bk3j9sj
+- Verification: Tier 2 (verified 2026-12-14)
+
+### LiFePO4 Phase-Field Benchmark (DTU) (`lifepo4-phase-field-benchmark`)
+- Category: Microstructure, Phase-Field & Crystal Plasticity | Scale: mesoscale | Modality: computational
+- Summary: Scientific Data benchmark of 2D spinodal decomposition trajectories over 10 domain sizes, 11 lithium concentrations and 10 random initializations, with baseline metrics and an out-of-distribution split. Links phase-field ML benchmarking to battery.
+- Methods: Phase-Field, Cahn-Hilliard, CFD-LES, Benchmark
+- Observables: battery-cycling
+- Size: 1,100 trajectories / ~96 GB | Formats: HDF5
+- Access: open-direct | License: Not-Stated | Released: 2024-11
+- Data URL: https://doi.org/10.11583/DTU.25562364
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Material Fracturing & Failure (LANL) (`material-fracturing-failure`)
+- Category: Microstructure, Phase-Field & Crystal Plasticity | Scale: mesoscale | Modality: computational
+- Summary: Scientific Data release of time-resolved crack evolution from randomized initial fracture patterns under uniaxial and biaxial tension, intended for foundation or surrogate models of material failure. By far the largest open fracture simulation corpus.
+- Methods: Phase-Field
+- Observables: fracture, crack-path
+- Size: 400k phase-field cases × 5 materials + 90k FDEM (~5.3 TB) | Formats: HDF5
+- Access: open-direct | License: Not-Stated | Released: 2025-12
+- Data URL: https://huggingface.co/datasets/smartFRACs/material_fracturing
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Mechanical MNIST (collection) (`mechanical-mnist-2`)
+- Category: Microstructure, Phase-Field & Crystal Plasticity | Scale: mesoscale | Modality: computational
+- Summary: Boston University (Lejeune lab) family of FEniCS benchmarks mapping MNIST-style stiffness patterns to displacement, force and damage fields, including uniaxial/equibiaxial/shear, Cahn-Hilliard, crack-path, multi-fidelity and distribution-shift.
+- Methods: Phase-Field, Cahn-Hilliard, CFD-LES, Benchmark
+- Observables: forces, elastic-properties, fracture, crack-path
+- Size: 10 datasets (~70k samples each) | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2019-12
+- Data URL: https://open.bu.edu/collections/61b965cd-064d-4e51-b31d-f7d784ee970b
+- Verification: Tier 2 (verified 2026-12-14)
 
 ### Mechanical MNIST Cahn-Hilliard (`mechanical-mnist-cahn-hilliard`)
 - Category: Microstructure, Phase-Field & Crystal Plasticity | Scale: mesoscale | Modality: computational
@@ -121,6 +608,26 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Caveats: Bulk data archives are hosted on OpenBU and linked from the repository README.
 - Verification: Tier 2 (verified 2026-12-14)
 
+### MICRO2D (`micro2d`)
+- Category: Microstructure, Phase-Field & Crystal Plasticity | Scale: mesoscale | Modality: computational
+- Summary: Large, statistically diverse microstructure library from the Kalidindi group with effective properties computed over a range of phase contrast ratios. A go-to dataset for structure-property homogenization surrogates and microstructure generative.
+- Methods: Phase-Field
+- Observables: elastic-properties, structures, microstructure, thermal-properties, materials-properties
+- Size: 87,379 microstructures | Formats: HDF5
+- Access: open-direct | License: Not-Stated | Released: 2024-02
+- Data URL: https://arobertson38.github.io/MICRO2D
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Microstructure Evolution Phase-Field (Sandia/MDF) (`microstructure-evolution-phase-field`)
+- Category: Microstructure, Phase-Field & Crystal Plasticity | Scale: mesoscale | Modality: computational
+- Summary: Materials Data Facility collection of microstructure evolution trajectories grouped by four phenomena (Desai, Shrivastava, Dingreville). One of the few open sources covering grain growth and dendritic solidification together, directly relevant to.
+- Methods: Phase-Field
+- Observables: structures, microstructure, grain-structure
+- Size: 4 phenomena (spinodal, PVD, dendrites, grain growth) | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2023-01
+- Data URL: https://acdc.alcf.anl.gov/mdf/detail/microstructure_evolution_phase_field_v1.1/
+- Verification: Tier 2 (verified 2026-12-14)
+
 ### NIST PFHub Phase-Field Benchmarks (`nist-pfhub`)
 - Category: Microstructure, Phase-Field & Crystal Plasticity | Scale: mesoscale | Modality: benchmark
 - Summary: Community-verified benchmark problem definitions and reference simulation outputs for Cahn-Hilliard spinodal decomposition, Ostwald ripening, dendritic solidification, and grain growth.
@@ -132,8 +639,58 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Paper URL: https://doi.org/10.1016/j.commatsci.2016.09.022
 - Verification: Tier 2 (verified 2026-12-14)
 
+### OPMD (Open Phase-field Microstructure Dataset) (`opmd`)
+- Category: Microstructure, Phase-Field & Crystal Plasticity | Scale: mesoscale | Modality: computational
+- Summary: Latin-hypercube sweep of four phase-field model parameters with fixed train/test/validation splits, released with a community study benchmarking ML strategies for phase-field problems (Dingreville, Voorhees et al., MSMSE 2024). A standard test bed for.
+- Methods: Phase-Field, Benchmark
+- Observables: structures, microstructure
+- Size: 1,000 simulations × 200 frames | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2024-01
+- Data URL: https://zenodo.org/records/16756795
+- Verification: Tier 2 (verified 2026-12-14)
+
+### PFM-Fracture (`pfm-fracture`)
+- Category: Microstructure, Phase-Field & Crystal Plasticity | Scale: mesoscale | Modality: computational
+- Summary: Boston University benchmark built from 1,000 random initial crack configurations under two boundary conditions and three energy splits, offered at full resolution and 128x128, with PINN, FNO and UNet baselines. Targets robustness of fracture.
+- Methods: Phase-Field, Benchmark
+- Observables: energy, fracture, crack-path
+- Size: 6,000 simulations / ~198 GB | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2025-07
+- Data URL: https://dataverse.harvard.edu/dataverse/PFM-Fracture
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Strained Alloy Microstructure (Materials Cloud) (`strained-alloy-microstructure`)
+- Category: Microstructure, Phase-Field & Crystal Plasticity | Scale: mesoscale | Modality: computational
+- Summary: Simulations of coherent alloy decomposition across misfit strains for both forward evolution prediction and inverse inference of the misfit parameter (Milano-Bicocca). Adds elasticity-coupled phase-field data, which existing benchmarks mostly omit.
+- Methods: Phase-Field, Benchmark
+- Observables: elastic-properties, structures, microstructure, stress-strain
+- Size: ~34 GiB | Formats: Other
+- Access: open-direct | License: MIT | Released: 2025-07
+- Data URL: https://archive.materialscloud.org/record/2025.117
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Synthetic 3D Polycrystals + EVPFFT (Mangal & Holm) (`synthetic-3d-polycrystals-evpfft`)
+- Category: Microstructure, Phase-Field & Crystal Plasticity | Scale: mesoscale | Modality: computational
+- Summary: Grain-wise microstructural descriptors paired with grain-averaged stress from elasto-viscoplastic FFT simulations of uniaxial tension (Data in Brief 2018; part two at 10.17632/nsfn6tw295.1). A small but frequently reused starting point for polycrystal.
+- Methods: Phase-Field
+- Observables: stress, crystal-structure, structures, microstructure, grain-structure
+- Size: 54 microstructures (128³ voxels) | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2018-06
+- Data URL: https://data.mendeley.com/datasets/kt8hfg4t2p/1
+- Verification: Tier 2 (verified 2026-12-14)
+
 
 ## Continuum Mechanics, FEM, Constitutive Models & Fracture
+
+### CrackMNIST (`crackmnist`)
+- Category: Continuum Mechanics, FEM, Constitutive Models & Fracture | Scale: continuum | Modality: computational
+- Summary: DLR dataset from eight fatigue experiments on AA2024, AA7475 and AA7010 with crack-tip segmentation masks and stress-intensity-factor and T-stress labels, packaged at three resolutions with a pip-installable loader (Scientific Data 2026). Rare.
+- Methods: CFD-LES
+- Observables: stress, crack-path
+- Size: 8,794 DIC fields / 70,352 samples | Formats: HDF5
+- Access: open-direct | License: Not-Stated | Released: 2026-02
+- Data URL: https://doi.org/10.5281/zenodo.18454958
+- Verification: Tier 2 (verified 2026-12-14)
 
 ### FEM-bench (`fem-bench`)
 - Category: Continuum Mechanics, FEM, Constitutive Models & Fracture | Scale: continuum | Modality: benchmark
@@ -146,6 +703,16 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Caveats: Check repository releases for exact dataset archive sizes per sub-benchmark.
 - Verification: Tier 2 (verified 2026-12-14)
 
+### Luminary SHIFT datasets (`luminary-shift-datasets`)
+- Category: Continuum Mechanics, FEM, Constitutive Models & Fracture | Scale: continuum | Modality: computational
+- Summary: Luminary Cloud's growing family of parametric simulation datasets for 'physics AI'; the 2026 additions cover frontal crash of a morphed vehicle (time-resolved stress, strain and energy) and battery thermal management, both rare in open data. Access is.
+- Methods: FEM
+- Observables: energy, stress, stress-strain, thermal-properties, battery-cycling
+- Size: ~5,200 crash + 1,300+ battery cases (multi-TB) | Formats: VTK-VTU, Other
+- Access: open-direct | License: Not-Stated | Released: 2026-04
+- Data URL: https://huggingface.co/luminary-shift
+- Verification: Tier 2 (verified 2026-12-14)
+
 ### Mechanical MNIST (`mechanical-mnist`)
 - Category: Continuum Mechanics, FEM, Constitutive Models & Fracture | Scale: continuum | Modality: computational
 - Summary: Benchmark finite-element dataset of heterogeneous Neo-Hookean materials subjected to uniaxial, equibiaxial, shear, and confined-compression loading with full-field displacements and strain energy.
@@ -156,6 +723,16 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Data URL: https://github.com/elejeune11/Mechanical-MNIST
 - Paper URL: https://doi.org/10.1016/j.eml.2020.100659
 - Caveats: Raw archives are distributed via OpenBU links documented in the repository.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### SIFBench (`sifbench`)
+- Category: Continuum Mechanics, FEM, Constitutive Models & Fracture | Scale: continuum | Modality: computational
+- Summary: Large tabular benchmark of FE-computed stress intensity factors for surface, corner and through cracks in plates and holes, with random forest, MLP and FNO baselines and a unified loader. Gives fracture-mechanics ML a standard regression benchmark at.
+- Methods: CFD-LES, Benchmark
+- Observables: stress, fracture, crack-path
+- Size: 5M+ geometries / 37 scenarios | Formats: Parquet, CSV
+- Access: open-direct | License: Not-Stated | Released: 2025-06
+- Data URL: https://huggingface.co/datasets/tgautam03/SIFBench
 - Verification: Tier 2 (verified 2026-12-14)
 
 
@@ -172,6 +749,86 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Paper URL: https://arxiv.org/abs/2212.07564
 - Verification: Tier 2 (verified 2026-12-14)
 
+### APEBench (`apebench`)
+- Category: Multiphysics, CFD, Heat/Mass Transfer & Process Simulation | Scale: continuum | Modality: computational
+- Summary: NeurIPS 2024 benchmark that couples a differentiable spectral reference solver with emulator training, so arbitrarily large datasets are generated on the fly rather than downloaded. Useful for controlled studies of rollout stability and.
+- Methods: CFD-LES, Benchmark
+- Observables: spectra
+- Size: 46+ PDEs (procedural) | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2024-11
+- Data URL: https://github.com/tum-pbs/apebench
+- Verification: Tier 2 (verified 2026-12-14)
+
+### BubbleML 2.0 (`bubbleml-2-0`)
+- Category: Multiphysics, CFD, Heat/Mass Transfer & Process Simulation | Scale: continuum | Modality: computational
+- Summary: Successor to BubbleML (NeurIPS 2023) released with the Bubbleformer forecasting model (NeurIPS 2025 spotlight), adding new fluids and flow-boiling configurations up to critical heat flux. The main open multiphase phase-change benchmark for neural.
+- Methods: Benchmark
+- Observables: pde-fields
+- Size: 160+ simulations / ~2.55 TB | Formats: HDF5, JSON
+- Access: open-direct | License: Not-Stated | Released: 2025-07
+- Data URL: https://huggingface.co/datasets/hpcforge/BubbleML_2
+- Verification: Tier 2 (verified 2026-12-14)
+
+### DrivAerML / AhmedML / WindsorML (`drivaerml-ahmedml-windsorml`)
+- Category: Multiphysics, CFD, Heat/Mass Transfer & Process Simulation | Scale: continuum | Modality: computational
+- Summary: Scale-resolving CFD on parametrically morphed DrivAer, Ahmed and Windsor bodies with surface/volume fields and force coefficients, now consolidated in the 'CAE ML Datasets' Hugging Face collection (cards updated Aug to Sep 2026). Widely used for.
+- Methods: CFD, CFD-RANS, CFD-LES
+- Observables: forces
+- Size: 484 + 500 + 355 runs (~42 TB) | Formats: CSV, VTK-VTU, Other
+- Access: open-direct | License: Not-Stated | Released: 2024-08
+- Data URL: https://huggingface.co/datasets/neashton/drivaerml
+- Verification: Tier 2 (verified 2026-12-14)
+
+### DrivAerNet++ (`drivaernet`)
+- Category: Multiphysics, CFD, Heat/Mass Transfer & Process Simulation | Scale: continuum | Modality: computational
+- Summary: NeurIPS 2024 D&B dataset covering fastback, notchback and estateback car designs with 26 shape parameters, surface and volume fields, part annotations and renders. The largest open multimodal car CFD set and a standard benchmark for 3D aerodynamic.
+- Methods: CFD, Benchmark
+- Observables: pde-fields
+- Size: 8,000+ designs / ~39 TB | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2024-06
+- Data URL: https://dataverse.harvard.edu/dataverse/DrivAerNet
+- Verification: Tier 2 (verified 2026-12-14)
+
+### DrivAerStar (`drivaerstar`)
+- Category: Multiphysics, CFD, Heat/Mass Transfer & Process Simulation | Scale: continuum | Modality: computational
+- Summary: NeurIPS 2025 D&B dataset of industrial-grade car CFD (about 12M cells per case) hosted on Harvard Dataverse (doi:10.7910/DVN/UXVXQV). Used by the PhysicsNeMo-CFD surface uncertainty benchmark in release 26.08; dataset license not confirmed.
+- Methods: CFD, Benchmark
+- Observables: pde-fields
+- Size: 12,000 simulations / ~20 TB | Formats: VTK-VTU
+- Access: open-direct | License: Not-Stated | Released: 2025-10
+- Data URL: https://drivaerstar.github.io/
+- Verification: Tier 2 (verified 2026-12-14)
+
+### FlowBench (`flowbench`)
+- Category: Multiphysics, CFD, Heat/Mass Transfer & Process Simulation | Scale: continuum | Modality: computational
+- Summary: Fully resolved simulations over procedurally generated shapes (harmonics, NURBS, skeleton) at up to 512x512 in 2D and 128^3 in 3D, aimed at geometry-aware neural operators. Complements car- and airfoil-specific sets with diverse generic geometries.
+- Methods: DNS, CFD-LES
+- Observables: pde-fields
+- Size: 10k+ samples / ~1.72 TB | Formats: NPY-NPZ
+- Access: open-direct | License: Not-Stated | Released: 2024-09
+- Data URL: https://huggingface.co/datasets/BGLab/FlowBench
+- Verification: Tier 2 (verified 2026-12-14)
+
+### HiLiftAeroML (`hiliftaeroml`)
+- Category: Multiphysics, CFD, Heat/Mass Transfer & Process Simulation | Scale: continuum | Modality: computational
+- Summary: NVIDIA, Cadence and Boeing release of scale-resolving LES on 300M to 500M cell adapted grids for a high-lift transport configuration, positioned as the first open high-fidelity high-lift CFD dataset for surrogate training. Complements the.
+- Methods: CFD, CFD-RANS, CFD-LES
+- Observables: pde-fields
+- Size: 1,800 LES runs / ~67 TB | Formats: CSV, VTK-VTU, Other, NPY-NPZ
+- Access: open-direct | License: Not-Stated | Released: 2026-05
+- Data URL: https://huggingface.co/datasets/nvidia/HiLiftAeroML
+- Verification: Tier 2 (verified 2026-12-14)
+
+### LagrangeBench (`lagrangebench`)
+- Category: Multiphysics, CFD, Heat/Mass Transfer & Process Simulation | Scale: continuum | Modality: computational
+- Summary: NeurIPS 2023 D&B suite of 2D and 3D SPH flows (Taylor-Green, Poiseuille, lid-driven cavity, dam break) with JAX GNN baselines. The standard particle-based counterpart to grid PDE benchmarks.
+- Methods: Benchmark
+- Observables: pde-fields
+- Size: 7 datasets / 8.4 GB | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2023-09
+- Data URL: https://github.com/tumaer/lagrangebench
+- Verification: Tier 2 (verified 2026-12-14)
+
 ### PDEBench (`pdebench`)
 - Category: Multiphysics, CFD, Heat/Mass Transfer & Process Simulation | Scale: continuum | Modality: benchmark
 - Summary: Standardized scientific ML benchmark covering 11 time-dependent and steady PDEs including compressible/incompressible Navier-Stokes, diffusion-reaction, Burgers, and Darcy flow.
@@ -182,6 +839,26 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Data URL: https://github.com/pdebench/PDEBench
 - Paper URL: https://arxiv.org/abs/2210.07182
 - Caveats: Data files are hosted on DaRUS and downloaded through the repository's download script.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### PDEInvBench (`pdeinvbench`)
+- Category: Multiphysics, CFD, Heat/Mass Transfer & Process Simulation | Scale: continuum | Modality: computational
+- Summary: Benchmark for mapping observed solution fields back to physical parameters across five PDE systems, with in-distribution and two out-of-distribution evaluation tiers at multiple resolutions (TMLR 2026). Fills the inverse-problem gap that forward-only.
+- Methods: TEM, Benchmark
+- Observables: turbulence
+- Size: >1.2M simulations / ~2.3 TB | Formats: HDF5
+- Access: open-direct | License: Not-Stated | Released: 2026-05
+- Data URL: https://huggingface.co/datasets/DabbyOWL/PDE_Inverse_Problem_Benchmarking
+- Verification: Tier 2 (verified 2026-12-14)
+
+### SuperWing (`superwing`)
+- Category: Multiphysics, CFD, Heat/Mass Transfer & Process Simulation | Scale: continuum | Modality: computational
+- Summary: Tsinghua and TUM dataset of parameterized 3D wings with surface and volumetric RANS solutions for data-driven aerodynamic design. Already adopted in the NVIDIA PhysicsNeMo 26.08 AeroJEPA example; card updated Sep 2026.
+- Methods: CFD-RANS
+- Observables: pde-fields
+- Size: 4,239 wings / 28,856 flow fields | Formats: Parquet, NPY-NPZ
+- Access: open-direct | License: Not-Stated | Released: 2025-12
+- Data URL: https://huggingface.co/datasets/yunplus/SuperWing
 - Verification: Tier 2 (verified 2026-12-14)
 
 ### The Well (`the-well`)
@@ -196,8 +873,98 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Caveats: Full corpus is 15 TB; individual physics subsets can be downloaded separately via the CLI.
 - Verification: Tier 2 (verified 2026-12-14)
 
+### TIDE (`tide`)
+- Category: Multiphysics, CFD, Heat/Mass Transfer & Process Simulation | Scale: continuum | Modality: computational
+- Summary: DNS corpus that varies one Navier-Stokes system along eight physics axes (15 configurations, 8 to 16 independent realizations each) with five benchmark tasks: forecasting, super-resolution, sparse reconstruction, pressure recovery and subgrid-stress.
+- Methods: DNS, TEM, Benchmark
+- Observables: stress, pressure, turbulence
+- Size: 134 trajectories / ~2.6 TB | Formats: Zarr
+- Access: open-direct | License: Not-Stated | Released: 2026-08
+- Data URL: https://huggingface.co/datasets/ydai17/TIDE
+- Verification: Tier 2 (verified 2026-12-14)
+
+### WAKESET (`wakeset`)
+- Category: Multiphysics, CFD, Heat/Mass Transfer & Process Simulation | Scale: continuum | Modality: computational
+- Summary: Wake flow fields around an extra-large uncrewed underwater vehicle swept over speed (Re up to ~1.1e8) and turning angle, delivered as 128^3 volumetric grids plus planar slices with Python loaders. A 2026 open high-Re CFD set for surrogate modeling.
+- Methods: CFD, CFD-RANS
+- Observables: turbulence
+- Size: 1,091 RANS simulations / ~481 GB | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2026-02
+- Data URL: https://huggingface.co/datasets/ZacharyCB99/WAKESET
+- Verification: Tier 2 (verified 2026-12-14)
+
 
 ## Experimental Validation & Characterization Benchmarks
+
+### 3DSC (`3dsc`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Links experimental critical temperatures from SuperCon to 3D crystal structures, enabling structure-aware Tc prediction instead of composition-only models; complements the listed MDR SuperCon.
+- Methods: TEM
+- Observables: crystal-structure, structures
+- Size: 5,759 superconductors with structures | Formats: CSV, CIF
+- Access: open-direct | License: Not-Stated | Released: 2023-11
+- Data URL: https://github.com/aimat-lab/3DSC
+- Verification: Tier 2 (verified 2026-12-14)
+
+### 4D-STEM Diffraction Benchmark (`4d-stem-diffraction-benchmark`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: First large labelled benchmark of experimental 4D-STEM diffraction patterns with Bragg-disk annotations and acquisition metadata, plus baselines for disk detection and pattern analysis; code at github.com/Gaiya69-rgb/4D-ImageNet. Hosted on Science.
+- Methods: CFD-LES, 4D-STEM, Diffraction, TEM
+- Observables: diffraction
+- Size: 145k experimental + 29k simulated patterns | Formats: JSON
+- Access: open-direct | License: Not-Stated | Released: 2026-09
+- Data URL: https://doi.org/10.57760/sciencedb.nbsdc.00281
+- Verification: Tier 2 (verified 2026-12-14)
+
+### AqSolDB (`aqsoldb`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Curated, deduplicated aqueous solubility (logS) reference with reliability groups and RDKit descriptors; the standard solubility benchmark used in TDC and many property-prediction papers, larger and cleaner than ESOL.
+- Methods: Benchmark
+- Observables: materials-properties
+- Size: 9,982 compounds | Formats: CSV
+- Access: open-direct | License: Not-Stated | Released: 2019-08
+- Data URL: https://doi.org/10.7910/DVN/OVHAW8
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Band Gap DB (ChemDataExtractor) (`band-gap-db`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: hybrid
+- Summary: Largest literature-mined band gap set, a common experimental complement to DFT band gaps for ML; records keep the measurement temperature and source DOI. Code at github.com/QingyangDong-qd220/BandgapDatabase1.
+- Methods: DFT, TEM, SEM, Literature-Mining
+- Observables: band-gap
+- Size: 100,236 records | Formats: JSON, CSV
+- Access: open-direct | License: Not-Stated | Released: 2022-05
+- Data URL: https://doi.org/10.6084/m9.figshare.14079863
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Battery Materials DB (ChemDataExtractor) (`battery-materials-db`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: hybrid
+- Summary: Flagship ChemDataExtractor auto-generated database and the most cited text-mined battery set; also the basis of BatteryBERT/BatteryDataExtractor work. Code at github.com/ShuHuang/batterydatabase.
+- Methods: Text-Mining
+- Observables: energy, battery-cycling
+- Size: 292,313 records | Formats: JSON, CSV, SQLite
+- Access: open-direct | License: Not-Stated | Released: 2020-08
+- Data URL: https://doi.org/10.6084/m9.figshare.11888115
+- Verification: Tier 2 (verified 2026-12-14)
+
+### BatteryLife (`batterylife`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Harmonized battery-degradation benchmark (KDD 2025) that merges 16 lab and industrial cycling datasets, including MATR/Severson, CALCE, HUST and RWTH, into one schema with life labels (990 cells: 837 Li-ion, 95 Zn-ion, 31 Na-ion, 27 industrial CALB).
+- Methods: Benchmark
+- Observables: battery-cycling
+- Size: 16 datasets / 990+ cells | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2025-02
+- Data URL: https://github.com/Ruifeng-Tan/BatteryLife
+- Verification: Tier 2 (verified 2026-12-14)
+
+### CALiSol-23 (`calisol-23`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Largest open compilation of experimentally measured liquid-electrolyte conductivities, the standard training set for electrolyte formulation and conductivity models.
+- Methods: TEM
+- Observables: experimental-properties
+- Size: 13,825 measurements | Formats: CSV
+- Access: open-direct | License: Not-Stated | Released: 2024-07
+- Data URL: https://doi.org/10.11583/DTU.c.6929599.v1
+- Verification: Tier 2 (verified 2026-12-14)
 
 ### Crystallography Open Database (COD) (`cod`)
 - Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
@@ -211,6 +978,149 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Caveats: Excludes biopolymers; structures can contain partial occupancies or disorder requiring preprocessing for DFT.
 - Verification: Tier 2 (verified 2026-12-14)
 
+### Curie/Néel Temperature DB (ChemDataExtractor) (`curie-n-el-temperature-db`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: hybrid
+- Summary: First large auto-generated magnetic transition database (semi-supervised Snowball extraction, ~73% precision), widely used for Curie temperature ML; code at github.com/cjcourt/magdb.
+- Methods: CFD-RANS, TEM, SEM
+- Observables: magnetism
+- Size: 39,822 records | Formats: JSON, CSV
+- Access: open-direct | License: Not-Stated | Released: 2018-06
+- Data URL: https://doi.org/10.6084/m9.figshare.c.3954418
+- Verification: Tier 2 (verified 2026-12-14)
+
+### DSC & PSC Solar Cell DBs (ChemDataExtractor) (`dsc-psc-solar-cell-dbs`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: hybrid
+- Summary: Auto-generated device-level PV databases (PCE, Voc, Jsc, FF plus dyes, perovskites, electrodes); DSC part at doi 10.6084/m9.figshare.13516220. Complements the manually curated Perovskite Database Project already listed.
+- Methods: Experimental
+- Observables: experimental-properties
+- Size: 660,881 records | Formats: JSON
+- Access: open-direct | License: Not-Stated | Released: 2022-06
+- Data URL: https://doi.org/10.6084/m9.figshare.13516238
+- Verification: Tier 2 (verified 2026-12-14)
+
+### EM3M (`em3m`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Raw SEM micrographs contributed by 60+ institutions with about 3 million expert instance-segmentation masks and structured text descriptions, supporting microstructure segmentation, captioning and text-to-image generation; paper revised July 2026.
+- Methods: CFD-LES, SEM
+- Observables: structures, microstructure
+- Size: 5,091 micrographs / ~3M masks | Formats: Parquet, PNG-TIFF
+- Access: open-direct | License: Not-Stated | Released: 2025-08
+- Data URL: https://huggingface.co/datasets/UniParser/EM3M
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Leash BELKA (`leash-belka`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Largest public protein-small-molecule binding dataset (Big Encoded Library for Chemical Assessment), released in full with read counts and controls after the NeurIPS 2024 Kaggle competition; key for large-scale binding and DEL-denoising models.
+- Methods: CFD-LES
+- Observables: experimental-properties
+- Size: ~133M molecules × 3 targets | Formats: Parquet
+- Access: open-direct | License: Not-Stated | Released: 2024-10
+- Data URL: https://polarishub.io/datasets/leash-bio/belka-v1
+- Verification: Tier 2 (verified 2026-12-14)
+
+### LeMat-Synth (`lemat-synth`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: hybrid
+- Summary: LLM/VLM-extracted synthesis protocols (text and figures) from arXiv, ChemRxiv and OMG papers, structured with an ontology covering 35 synthesis methods and 16 material classes; the authors call it the largest structured inorganic synthesis set. The HF.
+- Methods: LLM-Evaluation
+- Observables: structures, synthesis
+- Size: 58k procedures / 81k papers | Formats: Parquet
+- Access: open-registration | License: Not-Stated | Released: 2025-10
+- Data URL: https://huggingface.co/datasets/LeMaterial/LeMat-Synth
+- Caveats: Gated Hugging Face dataset; requires free account approval to download.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### LLM-Agent Thermoelectric Dataset (`llm-agent-thermoelectric-dataset`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: hybrid
+- Summary: Multi-agent GPT-4.1 extraction of thermoelectric properties together with crystal class, space group and doping, normalized to common units; published in Computational Materials Science vol. 265 (2026). Larger and richer in structure fields than the.
+- Methods: LLM-Evaluation
+- Observables: crystal-structure, structures
+- Size: 27,822 records | Formats: CSV, Web-API
+- Access: open-direct | License: Not-Stated | Released: 2025-09
+- Data URL: https://cmeg-iitr.github.io/thermoelectric_dataset
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MassBank (`massbank`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Open community mass-spectral library with versioned data releases on GitHub (v2026.03 in Apr 2026); a core public source behind MS/MS benchmarks and spectrum-to-structure models.
+- Methods: CFD-LES, Benchmark, Web-API
+- Observables: structures, spectra
+- Size: ~139k spectra | Formats: Web-API
+- Access: open-direct | License: Not-Stated | Released: 2025-01
+- Data URL: https://massbank.eu/MassBank/
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MassSpecGym (`massspecgym`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: NeurIPS 2024 benchmark built from curated experimental MS/MS libraries with scaffold-disjoint splits for de novo generation, retrieval and spectrum simulation; the reference benchmark for spectrum-to-structure models.
+- Methods: CFD-LES, Benchmark
+- Observables: structures, spectra
+- Size: 231k MS/MS spectra / 29k molecules | Formats: Parquet, CSV
+- Access: open-direct | License: Not-Stated | Released: 2024-10
+- Data URL: https://huggingface.co/datasets/roman-bushuiev/MassSpecGym
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MatKG (`matkg`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: hybrid
+- Summary: Largest open materials knowledge graph (Scientific Data 2024), linking materials to properties, applications, characterization and synthesis methods, with notebooks for Wikidata and Materials Project linking. A standard resource for KG-augmented LLMs.
+- Methods: CFD-LES, LLM-Evaluation
+- Observables: synthesis
+- Size: ~3.5M triples / 150k+ entities | Formats: CSV
+- Access: open-direct | License: Not-Stated | Released: 2023-11
+- Data URL: https://zenodo.org/records/10144972
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MOF-ChemUnity (`mof-chemunity`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: hybrid
+- Summary: LLM-built knowledge graph (JACS 2025) that resolves MOF names in papers to CSD crystal structures and joins synthesis, property and application statements with computed data; goes beyond L2M3 by cross-document linking. Full graph is withheld for.
+- Methods: CFD-LES, TEM, Literature-Mining, LLM-Evaluation
+- Observables: crystal-structure, structures, synthesis, materials-properties
+- Size: 15,000+ MOFs (samples public) | Formats: CSV
+- Access: open-direct | License: Not-Stated | Released: 2025-11
+- Data URL: https://github.com/AI4ChemS/MOF_ChemUnity
+- Caveats: Full dataset is withheld; only sample subset is publicly released.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MPEA Mechanical Properties (`mpea-mechanical-properties`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: The standard curated table of experimentally measured HEA/MPEA hardness, yield and ultimate strength, elongation and observed phases, with test temperature and processing; the usual benchmark for alloy property ML (GitHub mirror.
+- Methods: TEM, Benchmark
+- Observables: materials-properties
+- Size: 1,545 records / 630 alloys | Formats: CSV
+- Access: open-direct | License: Not-Stated | Released: 2020-12
+- Data URL: https://doi.org/10.6084/m9.figshare.12642953
+- Verification: Tier 2 (verified 2026-12-14)
+
+### NEMAD (`nemad`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: hybrid
+- Summary: LLM-extracted magnetic materials database (Nature Communications, Oct 2025) with ML-ready FM/AFM classification and Curie/Neel subsets at github.com/sumanitani/NEMAD-MagneticML; much larger and newer than the 2018 ChemDataExtractor Curie/Neel set.
+- Methods: TEM, LLM-Evaluation
+- Observables: magnetism
+- Size: 67,573 magnetic entries | Formats: CSV, Web-API
+- Access: subset-open | License: Not-Stated | Released: 2025-10
+- Data URL: https://www.nemad.org
+- Caveats: Only a public subset is openly downloadable.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### NIST Chemistry WebBook (`nist-chemistry-webbook`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Long-standing evaluated reference for gas-phase thermochemistry, reaction energetics, ion energetics and reference IR/EI-MS/UV-Vis spectra; widely scraped as ground truth for spectrum-to-structure and thermochemistry ML. Data last updated 2025.
+- Methods: Experimental
+- Observables: structures, spectra
+- Size: 40,000+ compounds | Formats: Web-API
+- Access: open-direct | License: Not-Stated | Released: 2025-01
+- Data URL: https://webbook.nist.gov/chemistry/
+- Verification: Tier 2 (verified 2026-12-14)
+
+### NIST ThermoML Archive (`nist-thermoml-archive`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: NIST TRC archive of experimentally measured densities, vapor pressures, phase equilibria, heat capacities and related properties in a standard machine-readable XML schema; a primary source for force-field fitting (e.g. OpenFF) and thermophysical.
+- Methods: Experimental
+- Observables: forces, pressure
+- Size: Journal-wide thermophysical data | Formats: XML
+- Access: open-direct | License: Not-Stated | Released: 2025-01
+- Data URL: https://trc.nist.gov/ThermoML/
+- Verification: Tier 2 (verified 2026-12-14)
+
 ### NIST TRC ThermoML Archive (`nist-thermoml`)
 - Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
 - Summary: IUPAC-standardized XML archive of critically evaluated experimental thermophysical and thermochemical property measurements (densities, enthalpies, phase equilibria, transport) for force-field validation.
@@ -222,8 +1132,320 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Paper URL: https://doi.org/10.1021/ci050469j
 - Verification: Tier 2 (verified 2026-12-14)
 
+### NIST/ARPA-E ISODB (`nist-arpa-e-isodb`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Curated literature compilation of measured adsorption isotherms with standardized adsorbent and adsorbate identifiers and a JSON API; the main experimental counterpart to simulated MOF adsorption data such as MOFX-DB and ODAC.
+- Methods: Literature-Mining, Web-API
+- Observables: adsorption
+- Size: ~40k isotherms | Formats: JSON, CSV, SQLite, Web-API
+- Access: open-direct | License: Not-Stated | Released: 2025-01
+- Data URL: https://adsorption.nist.gov/isodb/
+- Verification: Tier 2 (verified 2026-12-14)
+
+### nmrshiftdb2 (`nmrshiftdb2`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Long-running open, community-assigned NMR shift database; the classic training and test source for 13C/1H chemical-shift prediction and spectrum-to-structure models, complementary to the listed NMRexp.
+- Methods: CFD-LES, NMR
+- Observables: structures, spectra
+- Size: 70k measured spectra / 272k structures | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2025-01
+- Data URL: https://nmrshiftdb.nmr.uni-koeln.de/
+- Verification: Tier 2 (verified 2026-12-14)
+
+### OBELiX (`obelix`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Curated benchmark pairing experimentally measured Li-ion conductivities with crystal structures and fixed splits (NRC Canada and Mila); fills the gap of experimental transport labels for structure-based battery-materials ML.
+- Methods: CFD-RANS, Benchmark
+- Observables: crystal-structure, structures, battery-cycling
+- Size: 599 measured conductivities | Formats: CSV, CIF
+- Access: open-direct | License: Not-Stated | Released: 2025-02
+- Data URL: https://github.com/NRC-Mila/OBELiX
+- Verification: Tier 2 (verified 2026-12-14)
+
+### OpenADMET CYP Inhibition / TDI (`openadmet-cyp-inhibition-tdi`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Octant-generated pIC50 and time-dependent-inhibition data for CYP1A2, CYP2C9, CYP2D6 and CYP3A4 from one consistent assay platform, released for the OpenADMET CYP blind challenge (launched 17 Aug 2026; test labels unblinded after 3 Nov 2026).
+- Methods: Experimental
+- Observables: experimental-properties
+- Size: ~10k compounds, 4 CYP isoforms | Formats: Parquet, CSV
+- Access: open-direct | License: Not-Stated | Released: 2026-08
+- Data URL: https://huggingface.co/datasets/openadmet/cyp-challenge-train-test
+- Verification: Tier 2 (verified 2026-12-14)
+
+### OpenADMET PXR (`openadmet-pxr`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Largest open, single-assay PXR induction dataset (pEC50, Emax, counter-screen) plus 184 new PXR X-ray structures, released in full after the OpenADMET blind challenge closed on 1 Jul 2026; training split went public in Apr 2026. A rare prospective.
+- Methods: Experimental
+- Observables: crystal-structure, structures
+- Size: 11,362 compounds + 184 co-crystal structures | Formats: Parquet, CSV
+- Access: open-direct | License: Not-Stated | Released: 2026-03
+- Data URL: https://huggingface.co/datasets/openadmet/pxr-challenge-train-test
+- Verification: Tier 2 (verified 2026-12-14)
+
+### OpenADMET-ExpansionRx (`openadmet-expansionrx`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Real drug-discovery ADMET data from Expansion Therapeutics' RNA-targeting programs (LogD, KSOL, HLM/MLM CLint, Caco-2 Papp and efflux, plasma/brain/muscle protein binding), fully released on 27 Jan 2026 after a 370+ participant blind challenge.
+- Methods: CFD-LES
+- Observables: experimental-properties
+- Size: >7,000 molecules, 9 endpoints | Formats: CSV
+- Access: open-direct | License: Not-Stated | Released: 2026-01
+- Data URL: https://huggingface.co/datasets/openadmet/openadmet-expansionrx-challenge-data
+- Verification: Tier 2 (verified 2026-12-14)
+
+### ORD USPTO Grants (uspto-grants) (`ord-uspto-grants`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: hybrid
+- Summary: Resolves the USPTO-Reactions TODO. The Open Reaction Database merged its 489 monthly USPTO grant shards into one dataset (ord_dataset-1158e351757f315b93cbcbe7bc55f38e) in June 2026 and serves it from a Hugging Face mirror with per-reaction patent.
+- Methods: Experimental
+- Observables: experimental-properties
+- Size: 1.77M reactions | Formats: Parquet
+- Access: open-direct | License: Not-Stated | Released: 2026-06
+- Data URL: https://huggingface.co/datasets/open-reaction-database/ord-data/viewer/uspto-grants
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Papyrus (`papyrus`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Standardized, deduplicated aggregation of ChEMBL, ExCAPE-DB and other sources with quality tiers (Papyrus++ for reproducible assays), ready for proteochemometric and QSAR modeling at scale.
+- Methods: Experimental
+- Observables: experimental-properties
+- Size: ~60M activities / 1.27M compounds | Formats: CSV, SQLite
+- Access: open-direct | License: Not-Stated | Released: 2024-10
+- Data URL: https://zenodo.org/records/13787633
+- Verification: Tier 2 (verified 2026-12-14)
+
+### PERLA (Perovskite living DB) (`perla`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: hybrid
+- Summary: LLM-driven, self-updating extension of the Perovskite Database Project that continuously ingests new papers into NOMAD (code at github.com/FAIRmat-NFDI/perla), filling the post-2021 gap of the static Perovskite Database listed above.
+- Methods: Literature-Mining, LLM-Evaluation
+- Observables: experimental-properties
+- Size: ~17k device entries (NOMAD uploads, not yet formally published) | Formats: JSON
+- Access: open-direct | License: Not-Stated | Released: 2026-01
+- Data URL: https://nomad-lab.eu/prod/v1/gui/search/perovskite-solar-cells-database?upload_name=PERLA%20Seed&upload_name=PERLA%20Bot
+- Verification: Tier 2 (verified 2026-12-14)
+
+### PLINDER (`plinder`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Largest annotated protein-ligand dataset with leakage-controlled splits (PL50, TIME, ECOD) and linked apo/predicted structures; now the standard training and evaluation resource for ML docking and co-folding models.
+- Methods: TEM
+- Observables: structures
+- Size: 1.34M PLI systems | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2024-07
+- Data URL: https://www.plinder.sh/
+- Verification: Tier 2 (verified 2026-12-14)
+
+### PolyBench26 (`polybench26`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Unified open benchmark mixing experimental glass transition temperatures (PolyMetriX) with DFT and MD properties, with tasks for data scaling, repeat-unit complexity and transfer to unseen copolymer architectures.
+- Methods: DFT, CFD-RANS, CFD-LES, TEM
+- Observables: experimental-properties
+- Size: ~250k datapoints / 8 properties | Formats: CSV
+- Access: open-direct | License: Not-Stated | Released: 2026-09
+- Data URL: https://github.com/rlearsch/PolymerBenchmark2026
+- Verification: Tier 2 (verified 2026-12-14)
+
+### PoseBusters Benchmark (`posebusters-benchmark`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: De facto benchmark and validity test suite for ML docking and co-folding (AF3, Boltz, Chai all report PoseBusters success rates), checking physical plausibility in addition to RMSD.
+- Methods: Benchmark
+- Observables: experimental-properties
+- Size: 428 + 85 complexes | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2023-08
+- Data URL: https://zenodo.org/records/8278563
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Precursor Genome (A-Lab) (`precursor-genome`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Pairwise solid-state reactions run autonomously by the Berkeley A-Lab, each with raw XRD, thermal profiles, recovered masses and expert-graded automated Rietveld phase fractions; a rare open record of failed and partial outcomes for learning reaction.
+- Methods: CFD-LES, XRD
+- Observables: thermal-properties, synthesis
+- Size: 1,035 reactions / 1,351 XRD scans | Formats: JSON
+- Access: open-direct | License: Not-Stated | Released: 2026-07
+- Data URL: https://doi.org/10.5281/zenodo.21285546
+- Verification: Tier 2 (verified 2026-12-14)
+
+### ProteinGym (`proteingym`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Standard benchmark for protein language and fitness models with zero-shot and supervised leaderboards (v1.3 adds more baselines); complements the protein-design benchmarks already listed (PDBench, PDB-Struct).
+- Methods: Benchmark
+- Observables: experimental-properties
+- Size: ~2.7M variants / 217 DMS assays | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2023-12
+- Data URL: https://proteingym.org
+- Verification: Tier 2 (verified 2026-12-14)
+
+### RamanBench (`ramanbench`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Aggregates 74 public experimentally measured Raman datasets (16 released for the first time) behind one loader with standardized splits and a Hugging Face leaderboard; the companion raman-data package had grown to 93 datasets by its Sep 2026 release.
+- Methods: Spectroscopy
+- Observables: spectra
+- Size: 74 datasets / 325,668 spectra | Formats: Parquet
+- Access: open-direct | License: Not-Stated | Released: 2026-05
+- Data URL: https://github.com/ml-lab-htw/RamanBench
+- Verification: Tier 2 (verified 2026-12-14)
+
+### RECOB (`recob`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Optimization benchmark assembled only from physically measured campaign data, with provenance, constraints, validated learned oracles and measured-table replay; a successor to Olympus-style SDL benchmarks for evaluating Bayesian optimizers and agents.
+- Methods: CFD-LES, SEM, Benchmark
+- Observables: stress-strain
+- Size: 16 optimization tasks | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2026-09
+- Data URL: https://github.com/XieZikai/RECOB
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Refractive Index & Dielectric DB (ChemDataExtractor) (`refractive-index-dielectric-db`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: hybrid
+- Summary: Text-mined optical property set that fills a gap left by DFT databases for dielectric and optical materials screening.
+- Methods: DFT, Text-Mining
+- Observables: materials-properties
+- Size: ~110k records | Formats: JSON, CSV, SQLite
+- Access: open-direct | License: Not-Stated | Released: 2022-05
+- Data URL: https://doi.org/10.6084/m9.figshare.12781142
+- Verification: Tier 2 (verified 2026-12-14)
+
+### RhNet Gas Sorption in Polymers (`rhnet-gas-sorption-in-polymers`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Literature-compiled experimental uptake of gases and vapors in polymers over wide pressure and temperature ranges, each row traceable to a source DOI and with predefined validation/test pairs; previously on the TODO list; fills the gap of experimental.
+- Methods: TEM, Literature-Mining
+- Observables: pressure
+- Size: ~16k measurements / 107 polymers / 81 gases | Formats: EXTXYZ, CSV
+- Access: open-direct | License: Not-Stated | Released: 2024-02
+- Data URL: https://github.com/Shorku/rhnet/tree/main/data
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Runs N' Poses (`runs-n-poses`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: Time-split, similarity-stratified benchmark showing that AF3-class co-folding models degrade on ligands and pockets unlike their training data; includes predictions and PoseBusters checks for major co-folding methods (Zenodo v6, Jan 2026). Standard.
+- Methods: TEM, Benchmark
+- Observables: structures
+- Size: 2,600 PLI systems | Formats: Parquet, CSV
+- Access: open-direct | License: Not-Stated | Released: 2025-02
+- Data URL: https://zenodo.org/records/14794785
+- Verification: Tier 2 (verified 2026-12-14)
+
+### SciGlass (`sciglass`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: The largest compilation of measured glass properties (formerly a commercial product) now openly released; the standard training source for glass property models such as GlassNet and Tg/density/refractive index predictors.
+- Methods: Experimental
+- Observables: materials-properties
+- Size: ~422k glass compositions | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2025-01
+- Data URL: https://github.com/epam/SciGlass
+- Verification: Tier 2 (verified 2026-12-14)
+
+### SureChEMBL Bulk Data (`surechembl-bulk-data`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: hybrid
+- Summary: EMBL-EBI's open patent chemistry resource: compounds text- and image-mined from WIPO, USPTO, EPO, JPO and CNIPA full texts, linked to patents, sections and LeadMine gene/disease annotations. It now ships only as bulk snapshots (weekly since Aug 2026.
+- Methods: Experimental
+- Observables: experimental-properties
+- Size: Weekly snapshots (~17 GB Parquet + HDF5) | Formats: HDF5, Parquet, PNG-TIFF
+- Access: open-direct | License: Not-Stated | Released: 2026-10
+- Data URL: https://ftp.ebi.ac.uk/pub/databases/chembl/SureChEMBL/bulk_data/
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Thermoelectric DB (ChemDataExtractor) (`thermoelectric-db`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: hybrid
+- Summary: Rule-based counterpart to the 2026 LLM thermoelectric set; each property is tied to its measurement temperature, useful for comparing extraction methods.
+- Methods: TEM, LLM-Evaluation
+- Observables: materials-properties
+- Size: 22,805 records | Formats: JSON, CSV
+- Access: open-direct | License: Not-Stated | Released: 2022-10
+- Data URL: https://doi.org/10.6084/m9.figshare.19658787
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Toyota-Stanford-MIT Battery Cycle Life (`toyota-stanford-mit-battery-cycle-life`)
+- Category: Experimental Validation & Characterization Benchmarks | Scale: experimental | Modality: experimental
+- Summary: The canonical early-prediction battery lifetime benchmark: full voltage, current and temperature traces for fast-charged LFP cells cycled to failure, the basis for most cycle-life ML papers and included as MATR in BatteryLife and BatteryML.
+- Methods: TEM, Benchmark
+- Observables: battery-cycling
+- Size: 124+ LFP cells cycled to failure | Formats: CSV
+- Access: open-direct | License: MIT | Released: 2019-03
+- Data URL: https://data.matr.io/1/
+- Verification: Tier 2 (verified 2026-12-14)
+
 
 ## Programmatic APIs, Federation Standards & Live Databases
+
+### Atompack (LeMaterial) (`atompack`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: Hugging Face mirror of LeMat-Bulk, MatPES, MP-ALOE, MPtrj, OC20 S2EF and OMat24 in a single fast read-only format with a Python/Rust loader. Authors report about 24x faster shuffled reads than HDF5 and about 2.8x faster than packed LMDB, aimed at.
+- Methods: Materials-Platform
+- Observables: materials-properties
+- Size: 553 GB (OMat24, MPtrj, MatPES, OC20, ...) | Formats: HDF5, LMDB
+- Access: open-direct | License: Not-Stated | Released: 2026-02
+- Data URL: https://huggingface.co/datasets/LeMaterial/Atompack
+- Verification: Tier 2 (verified 2026-12-14)
+
+### CAS Common Chemistry (`cas-common-chemistry`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: Open subset of the CAS Registry (listed only as proprietary) with a free API for resolving CAS numbers, SMILES and InChI; handy for identifier normalization when building chemistry datasets.
+- Methods: CFD-LES, Web-API
+- Observables: structures
+- Size: ~500k substances | Formats: Web-API
+- Access: open-registration | License: Not-Stated | Released: 2021-01
+- Data URL: https://commonchemistry.cas.org/
+- Caveats: Requires registration, login, or an API key to download or query.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Chemotion Repository (`chemotion-repository`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: KIT-hosted open repository of curated reactions with linked raw analytical spectra, each with a DOI; a growing source of experimental reaction and spectroscopy data for ML.
+- Methods: CFD-LES, Spectroscopy, NMR
+- Observables: spectra
+- Size: ~24k datasets | Formats: Web-API
+- Access: open-direct | License: Not-Stated | Released: 2020-09
+- Data URL: https://www.chemotion-repository.net/
+- Verification: Tier 2 (verified 2026-12-14)
+
+### ColabFit Exchange (`colabfit-exchange`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: Largest open hub of DFT/CC datasets for fitting interatomic potentials (OpenKIM project), with a uniform schema and Hugging Face mirrors that include OC20/OC22, ODAC25 and MSR-ACC collections plus hundreds of smaller sets. An official colabfit-mcp.
+- Methods: DFT, CFD-LES
+- Observables: materials-properties
+- Size: 500+ MLIP datasets | Formats: EXTXYZ, Parquet, Web-API
+- Access: open-direct | License: Not-Stated | Released: 2023-10
+- Data URL: https://materials.colabfit.org/
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Garden (Globus Labs) (`garden`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: NSF-funded hub for citable, runnable models; the first release focused on MLIPs (MACE, MatterSim, SevenNet) served through TorchSim on HPC endpoints such as ALCF. Complements the dataset hubs by giving one-line access to models for evaluating them.
+- Methods: Materials-Platform
+- Observables: materials-properties
+- Size: 100+ models | Formats: Web-API
+- Access: open-direct | License: Not-Stated | Released: 2025-10
+- Data URL: https://thegardens.ai/
+- Verification: Tier 2 (verified 2026-12-14)
+
+### ICDD PDF-5+ (`icdd-pdf-5`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: The industry-standard XRD phase-identification reference; the commercial baseline that open efforts such as opXRD, COD-derived simulated patterns and RRUFF are measured against.
+- Methods: XRD, Diffraction
+- Observables: diffraction
+- Size: ~1.15M entries | Formats: Web-API
+- Access: proprietary | License: Proprietary | Released: 2025-01
+- Data URL: https://www.icdd.com/pdf-5/
+- Caveats: Proprietary or commercial-tier resource; check provider terms for academic or free-subset access.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### ioChem-BD (`iochem-bd`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: ICIQ/URV platform where groups publish full quantum chemistry outputs converted to CML alongside papers, exposed through REST and OAI-PMH; a large source of published reaction and catalysis calculations.
+- Methods: Materials-Platform
+- Observables: catalysis
+- Size: Not stated | Formats: Web-API
+- Access: open-direct | License: Not-Stated | Released: 2014-12
+- Data URL: https://www.iochem-bd.org/
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Materials Commons (`materials-commons`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: University of Michigan (PRISMS Center, DOE BES) repository for storing, annotating and publishing materials research datasets with DOIs, plus a Python API and CLI; a common home for structural-materials experimental data.
+- Methods: Web-API
+- Observables: materials-properties
+- Size: 179 published datasets | Formats: Web-API
+- Access: open-direct | License: Not-Stated | Released: 2016-07
+- Data URL: https://materialscommons.org/
+- Verification: Tier 2 (verified 2026-12-14)
 
 ### Materials Project API (`materials-project-api`)
 - Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
@@ -237,6 +1459,88 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Caveats: Requires a free Materials Project account and API key for programmatic queries.
 - Verification: Tier 2 (verified 2026-12-14)
 
+### Materials Project API (mp-api + MCP server) (`materials-project-api-2`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: The MP dataset is listed, but its programmatic access is not: since mp-api v0.46.0 (Jan 2026) the official client ships an MCP server (search/fetch tools) so LLM agents can query MP directly. Database v2026.04.13 (live Jun 2026) moved core data.
+- Methods: CFD-LES, LLM-Evaluation, Web-API
+- Observables: materials-properties
+- Size: 280k+ materials / 577k+ molecules | Formats: JSON, Web-API
+- Access: open-direct | License: Not-Stated | Released: 2026-01
+- Data URL: https://api.materialsproject.org/docs
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MatNavi (NIMS) (`matnavi`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: NIMS umbrella portal whose structural-materials data sheets (creep, fatigue, corrosion) and CCT diagrams are among the few long-term experimental mechanical datasets for steels and superalloys; PoLyInfo (already listed) is one of its databases.
+- Methods: Materials-Platform
+- Observables: structures
+- Size: Not stated | Formats: Web-API
+- Access: proprietary | License: Proprietary | Released: 2025-01
+- Data URL: https://mits.nims.go.jp/en/
+- Caveats: Proprietary or commercial-tier resource; check provider terms for academic or free-subset access.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MolSSI QCArchive (`molssi-qcarchive`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: Server and client for storing and querying millions of QC results; its public ML server hosts ML training sets. QCPortal 0.71 released Oct 2026.
+- Methods: Materials-Platform
+- Observables: materials-properties
+- Size: Not stated | Formats: Web-API
+- Access: open-direct | License: Not-Stated | Released: 2020-07
+- Data URL: https://qcarchive.molssi.org/
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MPContribs (`mpcontribs`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: Materials Project's platform where groups publish tabular, structure and attachment data keyed to MP materials, with DOIs and a Python client; a source of many smaller curated ML datasets not otherwise listed.
+- Methods: Web-API
+- Observables: structures
+- Size: Not stated | Formats: Web-API
+- Access: open-direct | License: Not-Stated | Released: 2019-05
+- Data URL: https://contribs.materialsproject.org/
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MPDS / PAULING FILE (`mpds-pauling-file`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: Machine-readable access to the hand-curated PAULING FILE, the largest experimental inorganic database spanning structures, properties and phase diagrams; also sold by ASM International as the successor of its Alloy Phase Diagram Database and Pearson's.
+- Methods: Literature-Mining, Web-API
+- Observables: crystal-structure, structures
+- Size: 425k structures / 1.1M properties / 140k phase diagrams | Formats: Web-API
+- Access: proprietary | License: Proprietary | Released: 2025-01
+- Data URL: https://mpds.io
+- Caveats: Proprietary or commercial-tier resource; check provider terms for academic or free-subset access.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### NFDI4Chem Search Service (`nfdi4chem-search-service`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: Single entry point to MassBank spectra, Chemotion reactions, nmrXiv NMR and other NFDI chemistry repositories, useful for discovering experimental spectral data at scale.
+- Methods: NMR
+- Observables: spectra
+- Size: ~152k datasets | Formats: Web-API
+- Access: open-direct | License: Not-Stated | Released: 2025-01
+- Data URL: https://search.nfdi4chem.de/
+- Verification: Tier 2 (verified 2026-12-14)
+
+### NIST Interatomic Potentials Repository (`nist-interatomic-potentials-repository`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: Long-running NIST collection of potential files with computed reference properties (iprPy/atomman), a standard baseline set for comparing ML potentials against classical ones.
+- Methods: CFD-LES
+- Observables: materials-properties
+- Size: Not stated | Formats: Web-API
+- Access: open-direct | License: Not-Stated | Released: 2010-10
+- Data URL: https://www.ctcms.nist.gov/potentials/
+- Verification: Tier 2 (verified 2026-12-14)
+
+### NOMAD API / Oasis (`nomad-api-oasis`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: NOMAD is listed as a GUI link only; its v1 REST API and ArchiveQuery client allow bulk ML extraction of parsed DFT/MD/experimental archives, and Oasis lets labs run their own FAIR instance (nomad-lab 1.4.3, Jul 2026).
+- Methods: DFT, Web-API
+- Observables: materials-properties
+- Size: 19.4M entries | Formats: Web-API
+- Access: open-direct | License: Not-Stated | Released: 2023-10
+- Data URL: https://nomad-lab.eu/prod/v1/api/v1/extensions/docs
+- Verification: Tier 2 (verified 2026-12-14)
+
 ### NOMAD Repository & Archive (`nomad`)
 - Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
 - Summary: FAIRmat open repository and normalized schema archive hosting raw input/output files from 60+ atomistic and electronic-structure simulation codes (VASP, QE, FHI-aims, CP2K, LAMMPS) plus experimental ELN records.
@@ -246,6 +1550,16 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Access: open-direct | License: CC-BY-4.0 | Released: 2014-01
 - Data URL: https://about.nomad-lab.eu/
 - Paper URL: https://doi.org/10.21105/joss.05388
+- Verification: Tier 2 (verified 2026-12-14)
+
+### OpenKIM (`openkim`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: Curated, verified repository of classical and ML potentials with automated Crystal Genome property tests, useful as an evaluation reference for MLIPs. Active in 2026: MACE-MP-0a and PolyMLP portable models, new Gibbs free energy and thermal expansion.
+- Methods: MD-LAMMPS, Web-API
+- Observables: energy, crystal-structure, thermal-properties, materials-properties
+- Size: 1,532 models | Formats: ASE-DB, LAMMPS, Web-API
+- Access: open-direct | License: Not-Stated | Released: 2011-07
+- Data URL: https://openkim.org/
 - Verification: Tier 2 (verified 2026-12-14)
 
 ### OPTIMADE Federated Materials API (`optimade`)
@@ -260,8 +1574,71 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Caveats: Individual upstream providers apply their own data licenses and rate limits.
 - Verification: Tier 2 (verified 2026-12-14)
 
+### optimade-maker (`optimade-maker`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: Turns static CIF/structure archives into OPTIMADE-compliant APIs; the 2026 paper describes automatic APIs for contributed Materials Cloud Archive datasets and OPTIMADE pipelines for CSD and ICSD (Digital Discovery, preprint Mar 2026); v1.0.0 released.
+- Methods: Web-API
+- Observables: structures
+- Size: Not stated | Formats: JSON, CIF
+- Access: open-direct | License: Not-Stated | Released: 2026-05
+- Data URL: https://github.com/materialscloud-org/optimade-maker
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Pistachio (NextMove) (`pistachio`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: Reference only: the commercial successor to the open USPTO-Lowe extraction and the most common closed training set behind industrial retrosynthesis models; useful context next to Reaxys and CAS in the proprietary table.
+- Methods: Materials-Platform
+- Observables: synthesis
+- Size: 21M+ reactions | Formats: Web-API
+- Access: proprietary | License: Proprietary | Released: 2026-06
+- Data URL: https://www.nextmovesoftware.com/pistachio.html
+- Caveats: Proprietary or commercial-tier resource; check provider terms for academic or free-subset access.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### SpringerMaterials (`springermaterials`)
+- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
+- Summary: Expert-curated reference platform covering crystal structures, property values and binary/ternary phase diagrams, including the Landolt-Boernstein series and MSI Eureka collections; a common source of curated experimental values for alloy and.
+- Methods: Materials-Platform
+- Observables: crystal-structure, structures, materials-properties
+- Size: Not stated | Formats: Web-API
+- Access: proprietary | License: Proprietary | Released: 2025-01
+- Data URL: https://materials.springer.com
+- Caveats: Proprietary or commercial-tier resource; check provider terms for academic or free-subset access.
+- Verification: Tier 2 (verified 2026-12-14)
+
 
 ## AI Agents, Scientific LLM & Multimodal Simulation Benchmarks
+
+### AtomWorld (`atomworld`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Verifiable benchmark asking LLMs to add, move, remove, swap or rotate atoms and build supercells in CIF files, probing the structural reasoning needed for LLM-driven crystal generation.
+- Methods: CFD-LES, Benchmark, LLM-Evaluation
+- Observables: crystal-structure, structures
+- Size: 10 CIF-editing actions (generator) | Formats: HDF5, JSON, CSV, CIF
+- Access: open-direct | License: Not-Stated | Released: 2025-10
+- Data URL: https://github.com/theAfish/AtomWorldBench
+- Verification: Tier 2 (verified 2026-12-14)
+
+### AutoMat (`automat`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Tests whether coding agents can reproduce specific numerical claims from published computational materials papers end to end; the best agent setup reaches 54.1% success. Data on Hugging Face (jhu-clsp/AutoMat), revised in Sept 2026.
+- Methods: AI-Benchmark
+- Observables: benchmark-tasks
+- Size: 85 claims / 10 papers (74 public) | Formats: Parquet
+- Access: open-registration | License: Not-Stated | Released: 2026-05
+- Data URL: https://github.com/JHU-CLSP/AutoMat
+- Caveats: Requires registration, login, or an API key to download or query.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### ChEBI-20 (`chebi-20`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: The canonical molecule captioning and text-based molecule generation dataset used by MolT5, BioT5, Mol-Instructions and most chemistry LLM papers; a de facto standard.
+- Methods: LLM-Evaluation
+- Observables: benchmark-tasks
+- Size: 33,010 molecule-text pairs | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2021-11
+- Data URL: https://github.com/cnedwards/text2mol
+- Verification: Tier 2 (verified 2026-12-14)
 
 ### ChemBench (`chembench`)
 - Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
@@ -274,6 +1651,148 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Paper URL: https://arxiv.org/abs/2404.01475
 - Verification: Tier 2 (verified 2026-12-14)
 
+### ChemEval (`chemeval`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Four-level, 13-dimension chemistry evaluation (25 tasks adapted from public data, 37 built with domain experts), expanded with a multimodal split for its ICLR 2026 version.
+- Methods: CFD-LES, Benchmark
+- Observables: benchmark-tasks
+- Size: 62 tasks / 5,120 examples | Formats: Parquet
+- Access: open-direct | License: Not-Stated | Released: 2024-09
+- Data URL: https://huggingface.co/datasets/Ooo1/ChemEval
+- Verification: Tier 2 (verified 2026-12-14)
+
+### ChemIQ (`chemiq`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Short-answer (not multiple-choice) questions on graph interpretation, SMILES to IUPAC, NMR-based structure elucidation and SAR, each with an explicit verification method; a widely cited test of reasoning-model chemistry ability from Oxford OPIG.
+- Methods: CFD-LES, NMR
+- Observables: structures
+- Size: 816 questions | Formats: JSONL
+- Access: open-direct | License: Not-Stated | Released: 2025-05
+- Data URL: https://github.com/oxpig/ChemIQ
+- Verification: Tier 2 (verified 2026-12-14)
+
+### ChemRxivQuest (`chemrxivquest`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: ChemRxivQuest: Chem literature QA. Curated materials simulation dataset.
+- Methods: Literature-Mining
+- Observables: domain-qa
+- Size: 952 QA pairs (151 preprints) | Formats: JSONL, CSV
+- Access: open-direct | License: Not-Stated | Released: 2025-01
+- Data URL: https://huggingface.co/datasets/Bocklitz-Lab/ChemQuests
+- Verification: Tier 2 (verified 2026-12-14)
+
+### ChemToolBench (`chemtoolbench`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Training and evaluation data for LLM tool learning over 137 chemistry/materials tools (CheMatAgent); used as the standard testbed by later tool-RL papers such as arXiv 2608.30952.
+- Methods: LLM-Evaluation
+- Observables: benchmark-tasks
+- Size: 137 tools | Formats: JSON
+- Access: open-direct | License: Not-Stated | Released: 2025-06
+- Data URL: https://huggingface.co/datasets/RadiCat/ChemToolBench
+- Verification: Tier 2 (verified 2026-12-14)
+
+### CO2 Reduction Electrocatalyst Corpus (`co2-reduction-electrocatalyst-corpus`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: One of the few open text-mined catalysis datasets, pairing a human benchmark corpus with an LLM-extended corpus (doi 10.57760/sciencedb.13292) and structured catalyst synthesis steps (10.57760/sciencedb.13293).
+- Methods: Text-Mining, Benchmark, LLM-Evaluation
+- Observables: structures, catalysis, synthesis
+- Size: 6,985 expert records + LLM corpus | Formats: JSON, CSV
+- Access: open-direct | License: Not-Stated | Released: 2024-04
+- Data URL: https://doi.org/10.57760/sciencedb.13290
+- Verification: Tier 2 (verified 2026-12-14)
+
+### CrystaLLM CIF Corpus (`crystallm-cif-corpus`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Ready-to-use text corpus and benchmark splits for training autoregressive LLMs on the CIF format (CrystaLLM, Nature Communications 2024); a common baseline for LLM crystal-generation benchmarks.
+- Methods: Benchmark, LLM-Evaluation
+- Observables: crystal-structure, structures
+- Size: 2.28M CIFs | Formats: CIF
+- Access: open-direct | License: Not-Stated | Released: 2024-02
+- Data URL: https://zenodo.org/records/10642388
+- Verification: Tier 2 (verified 2026-12-14)
+
+### ether0 Benchmark (`ether0-benchmark`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: FutureHouse test set for the ether0 RL-trained chemistry model where every answer is a molecule checked by programmatic verifiers (reaction prediction, constrained design, solubility edits, IUPAC to SMILES, safety/ADME MCQs); reward functions are open.
+- Methods: CFD-LES, Benchmark
+- Observables: stress-strain
+- Size: 325 questions | Formats: Parquet
+- Access: open-direct | License: Not-Stated | Released: 2025-06
+- Data URL: https://huggingface.co/datasets/futurehouse/ether0-benchmark
+- Verification: Tier 2 (verified 2026-12-14)
+
+### FrontierScience (`frontierscience`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: OpenAI's expert-level science benchmark with an olympiad track (IChO-level problems) and a rubric-graded research track; chemistry is a large share of the open gold set and it is now a standard frontier-model reporting benchmark.
+- Methods: Benchmark
+- Observables: benchmark-tasks
+- Size: 160 gold questions | Formats: Parquet, JSON
+- Access: open-direct | License: Not-Stated | Released: 2025-12
+- Data URL: https://huggingface.co/datasets/openai/frontierscience
+- Verification: Tier 2 (verified 2026-12-14)
+
+### HLE Gold Bio/Chem (`hle-gold-bio-chem`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: FutureHouse audit found about 29% of HLE text-only chemistry/biology answers conflict with the literature; this gold subset keeps only questions that passed expert and agent validation, making it the cleaner way to report HLE chemistry.
+- Methods: Literature-Mining
+- Observables: benchmark-tasks
+- Size: Validated HLE subset | Formats: Parquet
+- Access: open-registration | License: Not-Stated | Released: 2025-07
+- Data URL: https://huggingface.co/datasets/futurehouse/hle-gold-bio-chem
+- Caveats: Requires registration, login, or an API key to download or query.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### JARVIS-Leaderboard (`jarvis-leaderboard`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: NIST community benchmark covering ML property prediction, electronic structure, force fields, quantum computing and experiments in one place. JARVIS-DFT and Matbench Discovery are listed, but this broader leaderboard is not.
+- Methods: DFT, Benchmark
+- Observables: forces, structures, materials-properties
+- Size: 322 benchmarks | Formats: JSON, CSV
+- Access: open-direct | License: Not-Stated | Released: 2024-05
+- Data URL: https://pages.nist.gov/jarvis_leaderboard/
+- Verification: Tier 2 (verified 2026-12-14)
+
+### LABBench2 (`labbench2`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Successor to the already listed LAB-Bench from Edison Scientific (FutureHouse spin-out) with new LitQA3, ProtocolQA2, FigQA2/TableQA2 (image and PDF variants), PatentQA and cloning tasks; biology-centred; listed as the LAB-Bench update.
+- Methods: CFD-LES, Literature-Mining
+- Observables: domain-qa
+- Size: ~1,900 tasks | Formats: Parquet, PNG-TIFF
+- Access: open-registration | License: Not-Stated | Released: 2026-02
+- Data URL: https://huggingface.co/datasets/EdisonScientific/labbench2
+- Caveats: Requires registration, login, or an API key to download or query.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### LabSafety Bench (`labsafety-bench`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Safety-critical evaluation for lab-assistant and self-driving-lab agents, published in Nature Machine Intelligence (doi:10.1038/s42256-025-01152-1) and updated in Feb 2026.
+- Methods: AI-Benchmark
+- Observables: benchmark-tasks
+- Size: 765 MCQs + 3,128 open tasks | Formats: Parquet
+- Access: open-direct | License: Not-Stated | Released: 2024-10
+- Data URL: https://huggingface.co/datasets/yujunzhou/LabSafety_Bench
+- Verification: Tier 2 (verified 2026-12-14)
+
+### LAMBench (`lambench`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Scores large atomistic models on force-field generalizability, domain property calculations, efficiency and MD stability. Complements the listed LAMBench-TrainingSet-v1.
+- Methods: CFD-LES, Benchmark
+- Observables: forces, catalysis, materials-properties
+- Size: Materials + molecules + catalysis | Formats: Web-API
+- Access: open-direct | License: Not-Stated | Released: 2025-04
+- Data URL: https://www.aissquare.com/openlam?tab=Benchmark
+- Verification: Tier 2 (verified 2026-12-14)
+
+### LeMat-GenBench (`lemat-genbench`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Standardized metrics (stability, novelty, diversity and related measures) and a public leaderboard for inorganic crystal generators; public leaderboard launched Feb 2026 (paper Dec 2025, v2 Jan 2026).
+- Methods: AI-Benchmark
+- Observables: crystal-structure
+- Size: 12+ generative models | Formats: Web-API
+- Access: open-direct | License: Not-Stated | Released: 2026-02
+- Data URL: https://huggingface.co/spaces/LeMaterial/LeMat-GenBench
+- Verification: Tier 2 (verified 2026-12-14)
+
 ### Matbench Discovery (`matbench-discovery`)
 - Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: atomistic | Modality: benchmark
 - Summary: Standardized evaluation framework and WBM test benchmark assessing universal MLIPs on high-throughput crystal stability discovery, geometry relaxation, and phonon thermal conductivity.
@@ -283,4 +1802,186 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Access: open-direct | License: MIT | Released: 2023-08
 - Data URL: https://github.com/janosh/matbench-discovery
 - Paper URL: https://doi.org/10.1038/s42256-025-01055-1
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MatCha (`matcha`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: EMNLP 2025 multimodal benchmark spanning four stages of materials research (microscopy, diffraction, spectra and more); shows large gaps between MLLMs and human experts on characterization images.
+- Methods: Diffraction, Benchmark, LLM-Evaluation
+- Observables: diffraction, spectra
+- Size: 1,500 questions / 21 tasks | Formats: JSON
+- Access: open-direct | License: Not-Stated | Released: 2025-09
+- Data URL: https://huggingface.co/datasets/FreedomIntelligence/MatCha
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MaterialFigBench (`materialfigbench`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Textbook-derived multimodal problems that require reading phase diagrams, stress-strain curves, Arrhenius plots and diffraction patterns, with expert-defined answer ranges for numerical answers.
+- Methods: Diffraction
+- Observables: stress, diffraction, stress-strain
+- Size: 137 problems | Formats: PNG-TIFF
+- Access: open-direct | License: Not-Stated | Released: 2026-03
+- Data URL: https://huggingface.co/datasets/omron-sinicx/MaterialFigBench
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MatQnA (`matqna`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Multiple-choice and open questions on interpreting real characterization data across ten techniques, complementing MaCBench for vision-language evaluation in materials.
+- Methods: XRD, TEM, SEM
+- Observables: domain-qa
+- Size: 4,968 QA pairs | Formats: Parquet
+- Access: open-direct | License: Not-Stated | Released: 2025-09
+- Data URL: https://huggingface.co/datasets/richardhzgg/matQnA
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MatSciFig (`matscifig`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Large multimodal corpus of figure sub-panels with sub-captions, a 19-class visualization taxonomy and LLM-written scientific summaries, built for training and evaluating vision-language models on materials literature; a companion MaterialScope.
+- Methods: Literature-Mining, LLM-Evaluation
+- Observables: benchmark-tasks
+- Size: 391,606 panel image-text pairs / 14,810 papers | Formats: Parquet
+- Access: open-registration | License: Not-Stated | Released: 2026-06
+- Data URL: https://huggingface.co/datasets/CMEG-IITR/MatSciFig
+- Caveats: Requires registration, login, or an API key to download or query.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MatSciKB (`matscikb`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Resolves the MatSciKB TODO. The knowledge base behind the HoneyComb agent (EMNLP 2024 Findings) is shipped as a 50 MB JSON in the BangLab repo; the public file holds about 28,000 entries across 15 categories (arXiv abstracts, textbook passages, QA.
+- Methods: AI-Benchmark
+- Observables: domain-qa
+- Size: ~28k entries | Formats: JSON
+- Access: open-direct | License: Not-Stated | Released: 2024-10
+- Data URL: https://github.com/BangLab-UdeM-Mila/NLP4MatSci-HoneyComb/blob/main/honeycomb_framework/recall_layer/databases/knowledge_base.json
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MatSKRAFT Knowledge Base (`matskraft-knowledge-base`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Table-mined database built with constraint-aware GNNs rather than LLMs, covering 18 properties and about 104K compositions missing from INTERGLAD/SciGlass; paper v2 appeared July 2026. Useful both as property training data and as a table-extraction.
+- Methods: CFD-LES, LLM-Evaluation
+- Observables: stress-strain, materials-properties
+- Size: 509,281 entries | Formats: CSV
+- Access: open-direct | License: Not-Stated | Released: 2025-09
+- Data URL: https://doi.org/10.5281/zenodo.17064278
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MatToolBench (`mattoolbench`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Real-environment benchmark where multimodal agents drive professional materials software (Jade, VESTA, DigitalMicrograph, Materials Studio, OriginPro) and query MP, OQMD and OPTIMADE inside a Windows VM; the public repo holds about 186 tasks (the.
+- Methods: Benchmark
+- Observables: benchmark-tasks
+- Size: 186 tasks across 10 tools | Formats: Other
+- Access: open-direct | License: Not-Stated | Released: 2026-09
+- Data URL: https://github.com/meiwu5/MatToolBench
+- Caveats: Some tasks or workflows depend on licensed third-party software.
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MatTools (`mattools`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Evaluates whether LLMs can answer pymatgen questions and write executable materials-simulation code verified by automatic checkers, a direct test of materials-coding competence.
+- Methods: LLM-Evaluation
+- Observables: domain-qa
+- Size: ~69k QA pairs + 138 tasks | Formats: JSON
+- Access: open-direct | License: Not-Stated | Released: 2025-05
+- Data URL: https://huggingface.co/datasets/SiyuLiu/MatTools
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MLIP Arena (`mlip-arena`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Open benchmark that tests foundation MLIPs on physical behaviour (reactivity, stability under extreme conditions, thermodynamic properties) rather than DFT error alone; NeurIPS 2025 Datasets and Benchmarks spotlight, package v0.2.0 in Mar 2026.
+- Methods: DFT, Benchmark
+- Observables: benchmark-tasks
+- Size: 7 task types | Formats: Web-API
+- Access: open-direct | License: Not-Stated | Released: 2025-09
+- Data URL: https://huggingface.co/spaces/atomind/mlip-arena
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MolDesignBench (`moldesignbench`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Scenario-grounded design tasks that mix narrative requirements with explicit property and functional-group constraints, including deliberately infeasible specs the agent must flag; the best model succeeds on roughly 43% of cases.
+- Methods: AI-Benchmark
+- Observables: stress-strain, materials-properties
+- Size: 2,000 tasks / 17 tools | Formats: JSONL
+- Access: open-direct | License: Not-Stated | Released: 2026-05
+- Data URL: https://huggingface.co/datasets/LG-AI-Research/MolDesignBench
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MolLangBench (`mollangbench`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: ICLR 2026 benchmark with deterministic, cheminformatics-checked labels that tests whether LLMs and VLMs can parse and manipulate molecular structure from text and images; frontier models still fail many simple editing and generation tasks.
+- Methods: CFD-LES, Benchmark, LLM-Evaluation
+- Observables: structures
+- Size: ~34.6k examples | Formats: Parquet
+- Access: open-direct | License: Not-Stated | Released: 2025-05
+- Data URL: https://huggingface.co/datasets/ChemFM/MolLangBench
+- Verification: Tier 2 (verified 2026-12-14)
+
+### MolPuzzle (`molpuzzle`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: NeurIPS 2024 staged benchmark that walks LLMs through formula analysis, spectrum interpretation and full molecule assembly, a key reference point for spectra-to-structure reasoning.
+- Methods: CFD-LES, SEM, NMR, Benchmark
+- Observables: structures, spectra, domain-qa
+- Size: 217 puzzles / 23,678 QA pairs | Formats: CSV
+- Access: open-direct | License: Not-Stated | Released: 2024-01
+- Data URL: https://huggingface.co/datasets/kguo2/MolPuzzle_data
+- Verification: Tier 2 (verified 2026-12-14)
+
+### ORDerly (`orderly`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Reproducible cleaning of the ~1.7M USPTO reactions in ORD into forward, retro and the first open reaction-condition prediction benchmark, with non-USPTO test sets for generalization; the pip-installable pipeline.
+- Methods: Benchmark
+- Observables: synthesis
+- Size: 3 benchmark tasks (cleaned USPTO-in-ORD) | Formats: Parquet
+- Access: open-direct | License: Not-Stated | Released: 2024-04
+- Data URL: https://figshare.com/articles/dataset/ORDerly_chemical_reactions_condition_benchmarks/23298467
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Polaris Hub (`polaris-hub`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Community hub that hosts curated, versioned drug-discovery benchmarks with standard splits and evaluation (e.g. BELKA-v1, Biogen ADME, RxRx3-core, Runs N' Poses, ASAP antiviral challenge), accessed through an open Python client.
+- Methods: Benchmark, Web-API
+- Observables: benchmark-tasks
+- Size: Not stated | Formats: Web-API
+- Access: open-direct | License: Not-Stated | Released: 2024-01
+- Data URL: https://polarishub.io/
+- Verification: Tier 2 (verified 2026-12-14)
+
+### PolyIE (`polyie`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: First expert-annotated SciIE benchmark for polymers (materials, properties, values, conditions plus relations), used to evaluate LLM extractors that build databases like Polymer Scholar.
+- Methods: Benchmark, LLM-Evaluation
+- Observables: benchmark-tasks
+- Size: 146 annotated papers | Formats: JSONL
+- Access: open-direct | License: Not-Stated | Released: 2024-06
+- Data URL: https://github.com/jerry3027/PolyIE
+- Verification: Tier 2 (verified 2026-12-14)
+
+### SciAgentGym (`sciagentgym`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Executable tool environment plus tiered SciAgentBench tasks for long-horizon scientific workflows, including chemistry and materials toolsets and multimodal cases; accepted at ICML 2026.
+- Methods: AI-Benchmark
+- Observables: benchmark-tasks
+- Size: 259 tasks / 1,780 tools | Formats: JSON
+- Access: open-direct | License: Not-Stated | Released: 2026-02
+- Data URL: https://github.com/CMarsRover/SciAgentGYM
+- Verification: Tier 2 (verified 2026-12-14)
+
+### Therapeutics Data Commons (TDC) (`therapeutics-data-commons`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Most widely used unified loader and leaderboard for molecular ADMET and drug-discovery tasks; its ADMET Benchmark Group is the standard comparison point for molecular property models.
+- Methods: Benchmark, Web-API
+- Observables: synthesis, materials-properties
+- Size: 66 datasets / 22 ADMET benchmarks | Formats: Web-API
+- Access: open-direct | License: Not-Stated | Released: 2021-02
+- Data URL: https://tdcommons.ai/
+- Verification: Tier 2 (verified 2026-12-14)
+
+### TOMG-Bench (`tomg-bench`)
+- Category: AI Agents, Scientific LLM & Multimodal Simulation Benchmarks | Scale: multiscale | Modality: benchmark
+- Summary: Covers molecule editing, optimization (LogP, MR, QED) and constraint-based custom generation scored with RDKit, plus an instruction-tuning set; widely used to compare chemistry LLMs on generation rather than retrieval.
+- Methods: CFD-LES, LLM-Evaluation
+- Observables: stress-strain
+- Size: 45k test samples | Formats: CSV
+- Access: open-direct | License: Not-Stated | Released: 2024-12
+- Data URL: https://huggingface.co/datasets/phenixace/S2-TOMG-Bench
 - Verification: Tier 2 (verified 2026-12-14)

@@ -1,0 +1,39 @@
+id: adszeo
+name: AdsZeo
+category: md-polymers-soft-matter
+scale: atomistic
+modality: computational
+summary: Unlike isotherm-only screening sets, it stores the equilibrium molecule and cation coordinates
+  behind each loading, enabling generative and density-estimation models of adsorbates in charged pores.
+physics_method:
+- Molecular-Dynamics
+observables:
+- pressure
+- adsorption
+size:
+  display: 4,775 frameworks × 13 pressures (12.4M frames)
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Other
+access: open-direct
+license: Not-Stated
+data_url: https://zenodo.org/records/21445386
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-07
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: zenodo
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

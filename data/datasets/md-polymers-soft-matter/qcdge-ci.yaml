@@ -1,0 +1,41 @@
+id: qcdge-ci
+name: QCDGE-CI
+category: md-polymers-soft-matter
+scale: atomistic
+modality: computational
+summary: First large-scale dataset of ground-state minima paired with S0/S1 minimum-energy conical-intersection
+  geometries (OM2/MRCI, benchmarked against CASSCF), a key missing ingredient for ML models of nonadiabatic
+  photochemistry. Extends the QCDGE.
+physics_method:
+- CFD-LES
+- Benchmark
+observables:
+- energy
+size:
+  display: '259,184 molecules (up to 10 heavy atoms: C, N, O, F)'
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- HDF5
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://langroup.site/QCDGE_CI
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-05
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: other
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

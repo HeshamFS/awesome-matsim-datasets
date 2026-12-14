@@ -1,0 +1,41 @@
+id: openadmet-pxr
+name: OpenADMET PXR
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: Largest open, single-assay PXR induction dataset (pEC50, Emax, counter-screen) plus 184 new PXR
+  X-ray structures, released in full after the OpenADMET blind challenge closed on 1 Jul 2026; training
+  split went public in Apr 2026. A rare prospective.
+physics_method:
+- Experimental
+observables:
+- crystal-structure
+- structures
+size:
+  display: 11,362 compounds + 184 co-crystal structures
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Parquet
+- CSV
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/openadmet/pxr-challenge-train-test
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-03
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

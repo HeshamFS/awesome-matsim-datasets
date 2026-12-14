@@ -1,0 +1,40 @@
+id: nmrshiftdb2
+name: nmrshiftdb2
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: Long-running open, community-assigned NMR shift database; the classic training and test source
+  for 13C/1H chemical-shift prediction and spectrum-to-structure models, complementary to the listed NMRexp.
+physics_method:
+- CFD-LES
+- NMR
+observables:
+- structures
+- spectra
+size:
+  display: 70k measured spectra / 272k structures
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Other
+access: open-direct
+license: Not-Stated
+data_url: https://nmrshiftdb.nmr.uni-koeln.de/
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-01
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

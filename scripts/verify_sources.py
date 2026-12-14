@@ -31,6 +31,7 @@ def http_fetch(
     method: str = "GET",
     timeout: int = 20,
     accept: str = "*/*",
+    max_bytes: int = 65536,
 ) -> tuple[int, str, bytes]:
     req = urllib.request.Request(
         url,
@@ -44,12 +45,20 @@ def http_fetch(
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             status = getattr(resp, "status", 200)
             final_url = resp.geturl()
-            body = resp.read(65536) if method == "GET" else b""
+            body = resp.read(max_bytes) if method == "GET" else b""
             return status, final_url, body
     except urllib.error.HTTPError as exc:
         return exc.code, exc.geturl(), b""
     except Exception as exc:
         return 0, str(exc), b""
+
+
+def parse_json_safe(body: bytes) -> dict:
+    try:
+        obj = json.loads(body.decode("utf-8", errors="ignore"))
+        return obj if isinstance(obj, dict) else {}
+    except Exception:
+        return {}
 
 
 def check_url_live(url: str, timeout: int = 20) -> dict:
@@ -74,9 +83,10 @@ def check_host_api(rec: dict, timeout: int = 20) -> dict:
             f"https://zenodo.org/api/records/{rid}",
             accept="application/json",
             timeout=timeout,
+            max_bytes=2_000_000,
         )
         if st == 200:
-            data = json.loads(body.decode("utf-8", errors="ignore"))
+            data = parse_json_safe(body)
             meta = data.get("metadata") or {}
             return {
                 "api": "zenodo",
@@ -94,9 +104,10 @@ def check_host_api(rec: dict, timeout: int = 20) -> dict:
             f"https://api.figshare.com/v2/articles/{rid}",
             accept="application/json",
             timeout=timeout,
+            max_bytes=2_000_000,
         )
         if st == 200:
-            data = json.loads(body.decode("utf-8", errors="ignore"))
+            data = parse_json_safe(body)
             return {
                 "api": "figshare",
                 "ok": True,
@@ -113,9 +124,10 @@ def check_host_api(rec: dict, timeout: int = 20) -> dict:
             f"https://huggingface.co/api/datasets/{ds_id}",
             accept="application/json",
             timeout=timeout,
+            max_bytes=2_000_000,
         )
         if st == 200:
-            data = json.loads(body.decode("utf-8", errors="ignore"))
+            data = parse_json_safe(body)
             return {
                 "api": "huggingface",
                 "ok": True,
@@ -134,9 +146,10 @@ def check_host_api(rec: dict, timeout: int = 20) -> dict:
                 f"https://api.github.com/repos/{owner_repo}",
                 accept="application/vnd.github+json",
                 timeout=timeout,
+                max_bytes=512_000,
             )
             if st == 200:
-                data = json.loads(body.decode("utf-8", errors="ignore"))
+                data = parse_json_safe(body)
                 return {
                     "api": "github",
                     "ok": not data.get("archived", False),
@@ -163,7 +176,7 @@ def check_doi_or_paper(rec: dict, timeout: int = 20) -> dict:
             timeout=timeout,
         )
         if st == 200:
-            data = json.loads(body.decode("utf-8", errors="ignore"))
+            data = parse_json_safe(body)
             msg = data.get("message") or {}
             titles = msg.get("title") or []
             return {
@@ -177,9 +190,10 @@ def check_doi_or_paper(rec: dict, timeout: int = 20) -> dict:
             f"https://api.datacite.org/dois/{doi}",
             accept="application/vnd.api+json",
             timeout=timeout,
+            max_bytes=512_000,
         )
         if st2 == 200:
-            data = json.loads(body2.decode("utf-8", errors="ignore"))
+            data = parse_json_safe(body2)
             attrs = (data.get("data") or {}).get("attributes") or {}
             titles = attrs.get("titles") or []
             return {

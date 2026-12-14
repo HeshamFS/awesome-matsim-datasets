@@ -1,0 +1,41 @@
+id: oc22
+name: OC22 (Open Catalyst 2022)
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: Oxide-surface sequel to OC20 trained on DFT total energies rather than adsorption energies (S2EF-Total,
+  IS2RE-Total, IS2RS tasks); a standard component of UMA, SevenNet-Omni and other multi-domain potentials.
+  OC20 and OC25 are listed but OC22 is missing.
+physics_method:
+- DFT
+- TEM
+observables:
+- adsorption
+- catalysis
+size:
+  display: ~62k oxide systems / 9.85M frames
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- LMDB
+access: open-direct
+license: Not-Stated
+data_url: https://github.com/facebookresearch/fairchem/blob/main/docs/catalysts/datasets/oc22.md
+paper_url: null
+code_url: https://github.com/facebookresearch/fairchem/blob/main/docs/catalysts/datasets/oc22.md
+doi: null
+release_date: 2022-06
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: github
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

@@ -1,0 +1,38 @@
+id: molssi-qcarchive
+name: MolSSI QCArchive
+category: apis-platforms-standards
+scale: platform
+modality: platform
+summary: Server and client for storing and querying millions of QC results; its public ML server hosts
+  ML training sets. QCPortal 0.71 released Oct 2026.
+physics_method:
+- Materials-Platform
+observables:
+- materials-properties
+size:
+  display: Not stated
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Web-API
+access: open-direct
+license: Not-Stated
+data_url: https://qcarchive.molssi.org/
+paper_url: null
+code_url: null
+doi: null
+release_date: 2020-07
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

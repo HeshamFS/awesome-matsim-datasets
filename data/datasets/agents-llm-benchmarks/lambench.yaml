@@ -1,0 +1,41 @@
+id: lambench
+name: LAMBench
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: Scores large atomistic models on force-field generalizability, domain property calculations,
+  efficiency and MD stability. Complements the listed LAMBench-TrainingSet-v1.
+physics_method:
+- CFD-LES
+- Benchmark
+observables:
+- forces
+- catalysis
+- materials-properties
+size:
+  display: Materials + molecules + catalysis
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Web-API
+access: open-direct
+license: Not-Stated
+data_url: https://www.aissquare.com/openlam?tab=Benchmark
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-04
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: other
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

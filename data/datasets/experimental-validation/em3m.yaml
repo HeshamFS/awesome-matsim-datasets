@@ -1,0 +1,42 @@
+id: em3m
+name: EM3M
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: Raw SEM micrographs contributed by 60+ institutions with about 3 million expert instance-segmentation
+  masks and structured text descriptions, supporting microstructure segmentation, captioning and text-to-image
+  generation; paper revised July 2026.
+physics_method:
+- CFD-LES
+- SEM
+observables:
+- structures
+- microstructure
+size:
+  display: 5,091 micrographs / ~3M masks
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Parquet
+- PNG-TIFF
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/UniParser/EM3M
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-08
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

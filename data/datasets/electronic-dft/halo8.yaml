@@ -1,0 +1,39 @@
+id: halo8
+name: Halo8
+category: electronic-dft
+scale: electronic
+modality: computational
+summary: Largest open reaction-pathway dataset with halogens, computed at ωB97X-3c, filling the halogen
+  gap left by Transition1x-style CHNO sets (Scientific Data, Oct 2025; correction Jan 2026). Directly
+  relevant to pharmaceutical and materials reactivity.
+physics_method:
+- CFD-RANS
+observables:
+- structures
+size:
+  display: ~20.1M structures / ~19k pathways
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- SQLite
+access: open-direct
+license: Not-Stated
+data_url: https://zenodo.org/records/16737590
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-08
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: zenodo
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

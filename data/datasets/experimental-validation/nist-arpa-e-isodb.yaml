@@ -1,0 +1,43 @@
+id: nist-arpa-e-isodb
+name: NIST/ARPA-E ISODB
+category: experimental-validation
+scale: experimental
+modality: experimental
+summary: Curated literature compilation of measured adsorption isotherms with standardized adsorbent and
+  adsorbate identifiers and a JSON API; the main experimental counterpart to simulated MOF adsorption
+  data such as MOFX-DB and ODAC.
+physics_method:
+- Literature-Mining
+- Web-API
+observables:
+- adsorption
+size:
+  display: ~40k isotherms
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- JSON
+- CSV
+- SQLite
+- Web-API
+access: open-direct
+license: Not-Stated
+data_url: https://adsorption.nist.gov/isodb/
+paper_url: null
+code_url: null
+doi: null
+release_date: 2025-01
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: nist
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

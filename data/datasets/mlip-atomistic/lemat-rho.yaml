@@ -1,0 +1,42 @@
+id: lemat-rho
+name: LeMat-Rho
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: LeMaterial r2SCAN recalculations of AFLOW/OQMD/MP structures with compressed CHGCAR/AECCAR densities,
+  Bader charges, forces and stresses; one of very few open charge-density sets for electron-density and
+  charge-aware ML (first posted Jun 2025, updated.
+physics_method:
+- DFT-r2SCAN
+observables:
+- forces
+- stress
+- crystal-structure
+- structures
+size:
+  display: 69,117 r2SCAN charge densities
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Parquet
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/LeMaterial/LeMat-Rho
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-06
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

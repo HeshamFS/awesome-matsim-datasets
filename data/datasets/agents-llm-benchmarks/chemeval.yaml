@@ -1,0 +1,39 @@
+id: chemeval
+name: ChemEval
+category: agents-llm-benchmarks
+scale: multiscale
+modality: benchmark
+summary: Four-level, 13-dimension chemistry evaluation (25 tasks adapted from public data, 37 built with
+  domain experts), expanded with a multimodal split for its ICLR 2026 version.
+physics_method:
+- CFD-LES
+- Benchmark
+observables:
+- benchmark-tasks
+size:
+  display: 62 tasks / 5,120 examples
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Parquet
+access: open-direct
+license: Not-Stated
+data_url: https://huggingface.co/datasets/Ooo1/ChemEval
+paper_url: null
+code_url: null
+doi: null
+release_date: 2024-09
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: huggingface
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

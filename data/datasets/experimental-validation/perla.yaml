@@ -1,0 +1,40 @@
+id: perla
+name: PERLA (Perovskite living DB)
+category: experimental-validation
+scale: experimental
+modality: hybrid
+summary: LLM-driven, self-updating extension of the Perovskite Database Project that continuously ingests
+  new papers into NOMAD (code at github.com/FAIRmat-NFDI/perla), filling the post-2021 gap of the static
+  Perovskite Database listed above.
+physics_method:
+- Literature-Mining
+- LLM-Evaluation
+observables:
+- experimental-properties
+size:
+  display: ~17k device entries (NOMAD uploads, not yet formally published)
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- JSON
+access: open-direct
+license: Not-Stated
+data_url: https://nomad-lab.eu/prod/v1/gui/search/perovskite-solar-cells-database?upload_name=PERLA%20Seed&upload_name=PERLA%20Bot
+paper_url: null
+code_url: null
+doi: null
+release_date: 2026-01
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: nomad
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

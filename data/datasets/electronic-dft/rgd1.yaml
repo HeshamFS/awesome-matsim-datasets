@@ -1,0 +1,44 @@
+id: rgd1
+name: RGD1
+category: electronic-dft
+scale: electronic
+modality: computational
+summary: Largest open CHNO TS dataset from graph-enumerated reactions at B3LYP-D3/TZVP with a CCSD(T)-F12
+  subset; standard training/OOD set for barrier prediction and TS generation, and source of HORM's OOD
+  split.
+physics_method:
+- DFT-B3LYP
+- CCSD(T)
+- CFD-RANS
+observables:
+- energy
+- crystal-structure
+size:
+  display: 176,992 reactions with TSs
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- HDF5
+- CSV
+access: subset-open
+license: Not-Stated
+data_url: https://doi.org/10.6084/m9.figshare.21066901
+paper_url: null
+code_url: null
+doi: 10.6084/m9.figshare.21066901
+release_date: 2023-03
+authors_or_org: See primary paper / repository
+caveats:
+- Only a public subset is openly downloadable.
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: figshare
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

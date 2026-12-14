@@ -1,0 +1,43 @@
+id: inconel-718-3d-microstructure-deformation
+name: Inconel 718 3D Microstructure + Deformation
+category: microstructure-phase-field
+scale: mesoscale
+modality: computational
+summary: TriBeam serial-sectioned 3D orientation map co-registered with high-resolution DIC strain and
+  slip fields under tension, plus voxel and FE meshes. A rare ground truth for validating crystal-plasticity
+  and microstructure-to-response ML models.
+physics_method:
+- EBSD
+observables:
+- crystal-structure
+- structures
+- microstructure
+- grain-structure
+- stress-strain
+size:
+  display: ~55 GB (3D EBSD + DIC)
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- Other
+access: open-direct
+license: BSD-3-Clause
+data_url: https://doi.org/10.5061/dryad.83bk3j9sj
+paper_url: null
+code_url: null
+doi: 10.5061/dryad.83bk3j9sj
+release_date: 2022-07
+authors_or_org: See primary paper / repository
+caveats: []
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked

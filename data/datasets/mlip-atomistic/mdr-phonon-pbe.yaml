@@ -1,0 +1,42 @@
+id: mdr-phonon-pbe
+name: MDR Phonon PBE (Alexandria)
+category: mlip-atomistic
+scale: atomistic
+modality: computational
+summary: PBE recalculation of the NIMS MDR phonon database used to show uMLIPs are 'ready for phonons';
+  a preprocessed 8,510-material Hessian subset for phonon fine-tuning (PFT, figshare 31049869) followed
+  in Jan 2026.
+physics_method:
+- DFT-PBE
+- CFD-LES
+observables:
+- phonons
+- crystal-structure
+size:
+  display: ~10k PBE phonon calculations
+  records: null
+  unit: null
+  disk_gb: null
+formats:
+- EXTXYZ
+access: subset-open
+license: Not-Stated
+data_url: https://alexandria.icams.rub.de/data/phonon_benchmark/
+paper_url: null
+code_url: null
+doi: null
+release_date: 2024-12
+authors_or_org: See primary paper / repository
+caveats:
+- Only a public subset is openly downloadable.
+loader_snippet: null
+verification:
+  tier: 2
+  last_verified: '2026-12-14'
+  verified_by: Hesham Salama
+  host_type: institutional
+  checks:
+  - schema-pass
+  - url-live
+  - license-checked
+  - format-checked
