@@ -2,7 +2,7 @@
 
 > Continuously verified multiscale datasets for computational materials science and simulation.
 
-Total verified datasets: 190
+Total verified datasets: 187
 Repository: https://github.com/HeshamFS/awesome-matsim-datasets
 Explorer: https://heshamfs.github.io/awesome-matsim-datasets/
 Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim-datasets/main/catalog/datasets.json
@@ -584,16 +584,6 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Size: 400k phase-field cases × 5 materials + 90k FDEM (~5.3 TB) | Formats: HDF5
 - Access: open-direct | License: Not-Stated | Released: 2025-12
 - Data URL: https://huggingface.co/datasets/smartFRACs/material_fracturing
-- Verification: Tier 2 (verified 2026-12-14)
-
-### Mechanical MNIST (collection) (`mechanical-mnist-2`)
-- Category: Microstructure, Phase-Field & Crystal Plasticity | Scale: mesoscale | Modality: computational
-- Summary: Boston University (Lejeune lab) family of FEniCS benchmarks mapping MNIST-style stiffness patterns to displacement, force and damage fields, including uniaxial/equibiaxial/shear, Cahn-Hilliard, crack-path, multi-fidelity and distribution-shift.
-- Methods: Phase-Field, Cahn-Hilliard, CFD-LES, Benchmark
-- Observables: forces, elastic-properties, fracture, crack-path
-- Size: 10 datasets (~70k samples each) | Formats: Other
-- Access: open-direct | License: Not-Stated | Released: 2019-12
-- Data URL: https://open.bu.edu/collections/61b965cd-064d-4e51-b31d-f7d784ee970b
 - Verification: Tier 2 (verified 2026-12-14)
 
 ### Mechanical MNIST Cahn-Hilliard (`mechanical-mnist-cahn-hilliard`)
@@ -1459,16 +1449,6 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Caveats: Requires a free Materials Project account and API key for programmatic queries.
 - Verification: Tier 2 (verified 2026-12-14)
 
-### Materials Project API (mp-api + MCP server) (`materials-project-api-2`)
-- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
-- Summary: The MP dataset is listed, but its programmatic access is not: since mp-api v0.46.0 (Jan 2026) the official client ships an MCP server (search/fetch tools) so LLM agents can query MP directly. Database v2026.04.13 (live Jun 2026) moved core data.
-- Methods: CFD-LES, LLM-Evaluation, Web-API
-- Observables: materials-properties
-- Size: 280k+ materials / 577k+ molecules | Formats: JSON, Web-API
-- Access: open-direct | License: Not-Stated | Released: 2026-01
-- Data URL: https://api.materialsproject.org/docs
-- Verification: Tier 2 (verified 2026-12-14)
-
 ### MatNavi (NIMS) (`matnavi`)
 - Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
 - Summary: NIMS umbrella portal whose structural-materials data sheets (creep, fatigue, corrosion) and CCT diagrams are among the few long-term experimental mechanical datasets for steels and superalloys; PoLyInfo (already listed) is one of its databases.
@@ -1529,16 +1509,6 @@ Machine-readable JSON: https://raw.githubusercontent.com/HeshamFS/awesome-matsim
 - Size: Not stated | Formats: Web-API
 - Access: open-direct | License: Not-Stated | Released: 2010-10
 - Data URL: https://www.ctcms.nist.gov/potentials/
-- Verification: Tier 2 (verified 2026-12-14)
-
-### NOMAD API / Oasis (`nomad-api-oasis`)
-- Category: Programmatic APIs, Federation Standards & Live Databases | Scale: platform | Modality: platform
-- Summary: NOMAD is listed as a GUI link only; its v1 REST API and ArchiveQuery client allow bulk ML extraction of parsed DFT/MD/experimental archives, and Oasis lets labs run their own FAIR instance (nomad-lab 1.4.3, Jul 2026).
-- Methods: DFT, Web-API
-- Observables: materials-properties
-- Size: 19.4M entries | Formats: Web-API
-- Access: open-direct | License: Not-Stated | Released: 2023-10
-- Data URL: https://nomad-lab.eu/prod/v1/api/v1/extensions/docs
 - Verification: Tier 2 (verified 2026-12-14)
 
 ### NOMAD Repository & Archive (`nomad`)
